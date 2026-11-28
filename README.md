@@ -29,6 +29,12 @@ AI-24-2026/
 └── web-kantinkilat/       ← landing page + GA4 + panduan deploy
 ```
 
+> **Catatan (diperbarui):** sebelumnya kedua folder `web-*` di repo ini
+> **kosong**. Sekarang sudah diisi salinan dari repo Rizki
+> (`Kelompok-2-AI/Heka/web-*`) supaya teman yang clone bisa langsung lihat
+> kodenya. **Sumber resmi tetap repo Rizki** — kalau ada perubahan kode,
+> edit di sana, lalu salin ulang ke sini.
+
 ---
 
 ## 3 repository yang dipakai
@@ -53,11 +59,14 @@ AI-24-2026/
 | 50 permasalahan + 5 konsep inti | ✅ Selesai, di `TUGAS BERSAMA/` repo Rizki |
 | Web LombaLink | ✅ Selesai, di `Heka/web-lombalink/` repo Rizki |
 | Web KantinKilat | ✅ Selesai, di `Heka/web-kantinkilat/` repo Rizki |
-| GA4 measurement ID | ⏳ Masih placeholder `G-XXXXXXXXXX` |
+| GA4 measurement ID | ✅ Terpasang — LombaLink `G-SPZGCQJBNF`, KantinKilat `G-CMEZGER79N` |
 | Formspree endpoint | ⏳ Masih placeholder |
 | Deploy Vercel | ⏳ Belum berhasil (repo Rizki punya Rizki — tinggal import dari dashboard) |
-| Video promosi | ⏳ Belum dibuat |
-| Upload ke IG / respons konsumen | ⏳ Belum |
+| Video promosi | ✅ Naskah selesai — `Heka/video-promosi/naskah-*.md` di repo Rizki |
+| Aset visual IG | ✅ 4 gambar 1080×1920 — `Heka/video-promosi/aset-ig/` |
+| Caption IG + link UTM | ✅ Selesai — `Heka/video-promosi/caption-ig.md` |
+| Render video (dari naskah) | ⏳ Belum |
+| Upload ke IG / respons konsumen | ⏳ Belum — tunggu GA4 + Formspree beres |
 
 ---
 
