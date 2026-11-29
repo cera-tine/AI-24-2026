@@ -1,12 +1,19 @@
 # Langkah Bikin GA4 Baru — 2 Property (LombaLink & KantinKilat)
 
+> ## ✅ SUDAH SELESAI (30 Nov 2026)
+>
+> Dokumen ini hanya catatan cara membuat property. **Jangan dibuat ulang.**
+> Property yang dipakai: LombaLink `G-SPZGCQJBNF`, KantinKilat `G-CMEZGER79N`,
+> keduanya di Account **Bantu Gambar (41708633)**. Property lama "Jasa Gam..."
+> tidak disentuh. Status terbaru: lihat `STATUS-GA4.md`.
+
 Struktur yang dipakai:
 
 ```
 Akun Google kamu
-└── GA4 Account: "Kelompok 2 AI 2026"
-    ├── Property 1: "LombaLink"   → Data Stream "LombaLink Web"   → ID: G-XXXXXXXXXX
-    └── Property 2: "KantinKilat" → Data Stream "KantinKilat Web" → ID: G-YYYYYYYYYY
+└── GA4 Account: "Bantu Gambar" (41708633)
+    ├── Property 1: "LombaLink"   → Data Stream "LombaLink Web"   → ID: G-SPZGCQJBNF
+    └── Property 2: "KantinKilat" → Data Stream "KantinKilat Web" → ID: G-CMEZGER79N
 ```
 
 Hasil akhir: kamu dapat **2 Measurement ID**, satu per web. Data tidak tercampur.

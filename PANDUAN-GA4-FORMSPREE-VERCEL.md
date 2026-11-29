@@ -1,5 +1,19 @@
 # Panduan Lengkap: GA4 + Formspree + Vercel (LombaLink & KantinKilat)
 
+> ## ✅ STATUS TERKINI (30 Nov 2026)
+>
+> Ini adalah **dokumen historis** (langkah saat membuat property/form).
+> GA4 dan Formspree **sudah terpasang** — jangan ulangi Bagian 1 & 2.
+>
+> - GA4: LombaLink `G-SPZGCQJBNF`, KantinKilat `G-CMEZGER79N`
+> - Formspree: `/f/myewvvlq`, `/f/mqpqjjwj`
+> - Posisi baris terbaru & validasi: lihat **`STATUS-GA4.md`**
+> - Deploy yang benar: lihat **`PANDUAN-DEPLOY-ULANG.md`**
+>
+> Nomor baris di bawah (13/18, 532/557) sudah bergeser.
+
+---
+
 Semua nomor baris di sini **sudah dicek** dan cocok dengan file asli
 di `Kelompok-2-AI/Heka/web-lombalink/index.html` dan
 `Kelompok-2-AI/Heka/web-kantinkilat/index.html`.

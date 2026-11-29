@@ -79,34 +79,37 @@ Keduanya **landing page promosi + CTA**, 1 file HTML (HTML+CSS+JS jadi satu), re
 - **KantinKilat:** hero + mockup HP → masalah → 4 fitur → cara kerja → manfaat dua sisi
   → CTA → form daftar.
 
-### GA4 (sudah terpasang, belum diisi ID)
-- Snippet gtag.js di **baris 13** (`src=...id=G-XXXXXXXXXX`) dan **baris 18** (`gtag('config', ...)`).
+### GA4 + Formspree (SUDAH terpasang)
+- GA4: LombaLink `G-SPZGCQJBNF`, KantinKilat `G-CMEZGER79N`
+  (2 property terpisah di Account **Bantu Gambar / 41708633**).
+  Posisi: baris **12** & **17** di tiap `index.html`.
+- Formspree: `/f/myewvvlq` (LombaLink, baris **529**) dan `/f/mqpqjjwj`
+  (KantinKilat, baris **555**). Endpoint sudah diuji HTTP 200, email masuk.
 - Event otomatis: `nav_daftar`, `hero_daftar`, `hero_lihat_fitur`/`hero_lihat_cara`,
   `cta_daftar`, `scroll_25/50/75/100`, `lihat_seksi`, `form_start`,
   `form_submit_attempt`, `form_success`, `form_error`.
 - Metrik paling penting: **`form_success`** = jumlah pendaftar nyata.
+- Detail lengkap: `STATUS-GA4.md`.
 
 ---
 
 ## 6. Yang BELUM dikerjakan (prioritas)
 
-1. **GA4 ID** — minta ke Rizki atau buat sendiri di analytics.google.com.
-   Ganti 2 baris di tiap `index.html`. Kalau dapat 2 ID, pakai ID berbeda per web.
-2. **Formspree** — daftar di formspree.io, ganti
-   `https://formspree.io/f/GANTI-DENGAN-ENDPOINT-KAMU` (baris 532 / 557).
-   Sebelum diganti, form sengaja menolak submit.
-3. **Deploy Vercel** — import `RizkiBSD/Kelompok-2-AI`, Root Directory
-   `Heka/web-lombalink` lalu `Heka/web-kantinkilat`, Framework Preset **Other**,
-   Build Command & Output Directory dikosongkan.
-4. **Tes GA4** — buka web, klik tombol, cek GA4 → Reports → **Realtime**.
-   Jangan sebar link sebelum ini lolos.
-5. **Cek tampilan HP** — traffic dari IG, jadi versi mobile yang paling penting.
-6. **Video promosi** — 2 video pendek 15–30 detik (teks animasi pakai AI sudah cukup).
-7. **Share ke IG/WA** — pakai UTM:
-   `?utm_source=instagram&utm_medium=social&utm_campaign=lombalink`
-8. **Push video + hasil prompting** ke folder `Heka/` di repo Rizki.
-9. **Lapor ke Rizki dengan angka** — contoh: "LombaLink 47 pendaftar, KantinKilat 22".
-   Ini penentu web mana yang dikembangkan bareng minggu depan.
+1. **Deploy ulang Vercel** dari repo ini (`cera-tine/AI-24-2026`, branch `main`),
+   Root Directory `web-lombalink` lalu `web-kantinkilat`, Framework Preset **Other**,
+   Build Command & Output Directory dikosongkan. Web live masih versi placeholder.
+   Panduan: `PANDUAN-DEPLOY-ULANG.md`.
+2. **Tes GA4** — buka web, klik tombol, cek **Realtime** (harus 1 user).
+   Matikan ad blocker / pakai incognito kalau perlu.
+3. **Tes form live** — pesan hijau + email notifikasi harus masuk.
+4. **Cek tampilan HP** — traffic dari IG, jadi versi mobile yang paling penting.
+5. **Render MP4** — naskah & 4 PNG sudah ada di `video-promosi/`. Generator AI
+   error `missing API key`, jadi render manual (CapCut/Canva/editor lain).
+6. **Share ke IG/WA** — caption + UTM ada di `video-promosi/caption-ig.md`.
+7. **Lapor ke Rizki dengan angka asli** — ambil dari `form_success` GA4 atau
+   `Submissions` Formspree. Jangan mengarang angka. Format ada di
+   `video-promosi/caption-ig.md`. Ini penentu web mana yang dikembangkan
+   bareng minggu depan.
 
 ---
 

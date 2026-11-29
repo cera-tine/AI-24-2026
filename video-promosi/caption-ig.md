@@ -85,7 +85,7 @@ Daftar gratis, link di bio 🔗
 ### Versi A (relatable, untuk feed)
 
 ```
-Jam istirahat 30 menit. Antri 12 menit. Sisa 18 menit buat makan
+Jam istirahat 15 menit. Antri 12 menit. Sisanya mepet buat makan
 dan balik ke kelas. 🏃
 
 KantinKilat bikin antri itu hilang:

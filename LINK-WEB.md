@@ -1,49 +1,53 @@
-# 🔗 Link website yang sudah live
+# Link website
 
-| Web | URL | Status |
+| Web | URL live | Status |
 |---|---|---|
-| **LombaLink** (file HTML dari chat ini) | https://lombalink-ten.vercel.app | ✅ Live, terverifikasi |
-| **KantinKilat** (file HTML dari chat ini) | https://kantinkilat.vercel.app | ✅ Live, terverifikasi |
+| **LombaLink** | https://lombalink-ten.vercel.app | Live, tapi **masih versi lama** |
+| **KantinKilat** | https://kantinkilat.vercel.app | Live, tapi **masih versi lama** |
 
-## Catatan penting
+⚠️ Kedua URL saat ini masih menayangkan kode placeholder
+(`G-XXXXXXXXXX` dan `GANTI-DENGAN-ENDPOINT-KAMU`), karena deploy dulunya
+lewat CLI, bukan Git integration.
 
-- `https://lombalink.vercel.app` **bukan** web kita — domain itu masih dipakai project lain
-  (React/Vite) yang tidak ada di akun Vercel `cera-tine`. Karena itu deploy kita dapat
-  alamat `lombalink-ten.vercel.app`.
-- Kalau project lama itu dihapus oleh pemiliknya, domain `lombalink.vercel.app` bisa
-  di-alias ke deployment kita.
-- ~~Kedua web masih memakai placeholder~~ → **SUDAH DIPERBAIKI**:
-  - GA4: LombaLink `G-SPZGCQJBNF`, KantinKilat `G-CMEZGER79N`
-  - Formspree: LombaLink `/f/myewvvlq`, KantinKilat `/f/mqpqjjwj`
-  - Detail: lihat `STATUS-GA4.md`
+**Jangan bagikan ke IG/WA sebelum deploy ulang + tes selesai.**
 
-## Cara edit manual lewat GitHub + OpenCode
+---
 
-1. Buka https://github.com/cera-tine/AI-24-2026
-2. Masuk folder `web-lombalink/` atau `web-kantinkilat/`
-3. Klik ikon pensil → edit `index.html` → **Commit changes**
-4. Vercel **tidak** otomatis deploy dari repo ini (karena deploy-nya dari CLI,
-   bukan Git integration). Setelah edit, jalankan ulang:
+## Deploy ulang dari repo ini (cara paling mudah)
 
-```cmd
-cd "C:\Users\Hype GLK\Downloads\web-lombalink"
-npx vercel deploy --prod --yes
-```
+Repo milik sendiri: **`cera-tine/AI-24-2026`**, branch **`main`**
 
-Atau buka folder project `AI-24-2026` di OpenCode, lalu paste `PROMPT-LANJUTAN.md`
-dan minta AI helps deploy ulang.
+| Project Vercel | Root Directory |
+|---|---|
+| LombaLink | `web-lombalink` |
+| KantinKilat | `web-kantinkilat` |
 
-## ⚠️ Penting: versi yang sedang live
+- Framework Preset: **Other**
+- Build Command: *(kosong)*
+- Output Directory: *(kosong)*
 
-Link di atas saat ini masih menayangkan **versi lama** (GA4 & Formspree placeholder),
-karena deploy-nya lewat CLI — bukan Git integration. Setelah kode di GitHub diperbarui,
-**wajib deploy ulang** supaya perbaikan ikut tayang:
+Langkah lengkap ada di `PANDUAN-DEPLOY-ULANG.md`.
 
-```cmd
-cd "C:\Users\Hype GLK\Downloads\web-lombalink"
-npx vercel deploy --prod --yes
-cd "C:\Users\Hype GLK\Downloads\web-kantinkilat"
-npx vercel deploy --prod --yes
-```
+Alternatif: fork `cera-tine/Kelompok-2-AI`, branch `heka-fix-ga4-formspree`,
+Root Directory `Heka/web-lombalink` dan `Heka/web-kantinkilat`.
 
-Atau： hubungkan project Vercel ke repo GitHub supaya auto-deploy saat ada push.
+---
+
+## Setelah deploy
+
+1. Buka web → **Ctrl+U** → **Ctrl+F**, cari:
+   - LombaLink: `G-SPZGCQJBNF` dan `myewvvlq`
+   - KantinKilat: `G-CMEZGER79N` dan `mqpqjjwj`
+2. GA4 → Realtime → harus muncul **1 user** + event klik
+3. Isi form → pesan hijau + email notifikasi masuk
+4. Update tabel URL di atas kalau alamatnya berubah
+5. Baru posting caption IG dengan UTM (lihat `video-promosi/caption-ig.md`)
+
+---
+
+## Catatan domain
+
+- `https://lombalink.vercel.app` **bukan** web kita — domain itu dipakai
+  project React/Vite lain yang tidak ada di akun `cera-tine`.
+- Kalau project lama itu dihapus pemiliknya, domain bisa di-alias ke deployment kita.
+- Detail GA4 & Formspree: `STATUS-GA4.md`.

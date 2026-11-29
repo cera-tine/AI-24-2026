@@ -29,11 +29,11 @@
 
 **Teks layar:**
 ```
-Jam makan cuma 30 menit.
+Jam istirahat cuma 15 menit.
 Antri 12 menit.
 ```
 
-**Voice over:** *"Jam istirahat kamu cuma tiga puluh menit, tapi dua belas menitnya habis buat antri?"*
+**Voice over:** *"Jam istirahat kamu cuma lima belas menit, tapi dua belas menitnya habis buat antri?"*
 
 **Visual:** Jam dinding berdetak. Antrian panjang di kantin, animasi cepat.
 

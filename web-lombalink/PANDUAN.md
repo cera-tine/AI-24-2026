@@ -2,6 +2,18 @@
 
 Panduan singkat mengubah, mengedit manual, men-deploy ke Vercel, dan memasang GA4.
 
+> ## ✅ STATUS TERKINI (30 Nov 2026) — baca ini dulu
+>
+> **Bagian 2 dan 3 di bawah ini sudah basi.** Jangan pasang GA4/Formspree ulang.
+>
+> - GA4 LombaLink: `G-SPZGCQJBNF` — `index.html` **baris 12 & 17**
+> - Formspree LombaLink: `/f/myewvvlq` — `index.html` **baris 529**
+> - Deploy: import **`cera-tine/AI-24-2026`**, branch **`main`**, Root Directory
+>   **`web-lombalink`**, Framework **Other**, Build/Output **kosong**
+> - Detail: `../STATUS-GA4.md` dan `../PANDUAN-DEPLOY-ULANG.md`
+>
+> Path lama `TUGAS BERSAMA/web-*` dan `RizkiBSD/Kelompok-2-AI` tidak dipakai lagi.
+
 ---
 
 ## 1. Isi folder

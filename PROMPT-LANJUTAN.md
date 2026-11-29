@@ -5,44 +5,48 @@ Buka file ini, Ctrl+A, Ctrl+C, lalu paste ke chat OpenCode di folder project `AI
 ---
 
 ```text
-Halo. Aku adalah anggota Kelompok 2 (AI angkatan 2026). Baca dulu
-KONTEKS.md dan README.md di folder project ini sebelum menjawab apa pun.
-Jangan tanya ulang hal-hal yang sudah ada di sana.
+Halo. Aku Heka / GitHub cera-tine, anggota Kelompok 2 (AI angkatan 2026).
+Repo ini punyaku sendiri. Baca dulu README.md, KONTEKS.md, STATUS-GA4.md,
+dan PANDUAN-DEPLOY-ULANG.md sebelum menjawab. Jangan tanya ulang hal yang
+sudah ada di sana.
 
 Ringkasnya:
-- Aku = Heka / GitHub cera-tine. Project ini punyaku, bukan orang asing.
-- Tugas: buat web + promosi untuk konsep bisnis pilihan kelompok.
 - Aku pegang 2 konsep: LombaLink (skor 4,30) dan KantinKilat (skor 3,75).
-- Keduanya sudah jadi landing page 1 file HTML di repo Rizki:
-  RizkiBSD/Kelompok-2-AI → Heka/web-lombalink/ dan Heka/web-kantinkilat/
-- Aku sudah jadi contributor di repo Rizki dan repo Anshar.
-- Folder Anshar sudah dihapus dari repo Rizki (Anshar bukan anggota kelompok).
+- Kedua web sudah jadi landing page 1 file HTML di folder web-lombalink/
+  dan web-kantinkilat/ repo ini.
+- GA4 SUDAH terpasang: LombaLink G-SPZGCQJBNF, KantinKilat G-CMEZGER79N
+  (2 property terpisah di Account Bantu Gambar).
+- Formspree SUDAH terpasang: /f/myewvvlq dan /f/mqpqjjwj. Endpoint sudah
+  diuji HTTP 200 dan email notifikasi masuk.
+- Naskah video, caption IG + UTM, dan 4 PNG 1080x1920 juga sudah selesai.
+- Web live (lombalink-ten.vercel.app & kantinkilat.vercel.app) MASIH versi
+  lama/placeholder karena deploy dulunya lewat CLI, bukan Git integration.
 
-Yang belum selesai, kerjakan sesuai urutan ini:
-1. Bantu aku dapatkan / pasang GA4 Measurement ID. Ganti G-XXXXXXXXXX
-   di baris 13 dan 18 di kedua index.html. Ingatkan aku kalau sebaiknya
-   pakai 2 ID terpisah supaya datanya tidak tercampur.
-2. Bantu aku pasang Formspree: ganti endpoint placeholder di baris 532
-   (LombaLink) dan 557 (KantinKilat).
-3. Bantu aku deploy ke Vercel dari repo Rizki (bukan repo pribadiku),
-   dengan Root Directory Heka/web-lombalink dan Heka/web-kantinkilat,
-   Framework Preset Other, Build Command dan Output Directory kosong.
-4. Bantu aku cek GA4 pakai Realtime sebelum link dibagikan.
-5. Bantu aku buat 2 naskah video promosi pendek (15-30 detik) untuk AI
-   animasi: satu untuk LombaLink, satu untuk KantinKilat. Sertakan hook,
-   teks layar, dan CTA. Pakai data 80% / 48% untuk LombaLink dan
-   "antri 12 menit" untuk KantinKilat. Jangan mengarang angka baru.
-6. Bantu aku susun caption Instagram + link dengan UTM supaya responsnya
-   bisa diukur. Tujuannya: aku harus bisa lapor ke Rizki dengan angka
-   jumlah pendaftar, karena web dengan respons konsumen terbanyak yang
-   akan dikembangkan bareng minggu depan.
+Yang belum selesai, kerjakan sesuai urutan:
+1. Bantu aku deploy ulang dari browser Microsoft Edge (tanpa terminal).
+   Import repo cera-tine/AI-24-2026, branch main, Root Directory
+   web-lombalink lalu web-kantinkilat, Framework Preset Other, Build Command
+   dan Output Directory kosong.
+2. Cek Ctrl+U di web hasil deploy: harus ada G-SPZGCQJBNF + myewvvlq di
+   LombaLink, dan G-CMEZGER79N + mqpqjjwj di KantinKilat.
+3. Cek GA4 Realtime: harus muncul 1 user dan event klik. Matikan ad blocker
+   kalau perlu.
+4. Tes submit form di web live: pesan hijau harus muncul dan email masuk.
+5. Cek tampilan HP. Setelah semua lolos, baru boleh share link ke IG/WA.
+6. Bantu render MP4 dari naskah di video-promosi/ (generator AI gagal -
+   missing API key). Kalau tidak bisa, siapkan langkah render manual.
+7. Bantu aku lapor ke Rizki dengan angka pendaftar dari event form_success
+   GA4 / Formspree Submissions. Format ada di video-promosi/caption-ig.md.
 
 Aturan:
-- Jawab dalam Bahasa Indonesia, singkat dan konkret.
+- Jawab Bahasa Indonesia, singkat, konkret.
 - Kalau ada kode yang diganti, sebut path file + nomor barisnya.
+- Jangan pasang ulang GA4/Formspree yang sudah benar.
 - Jangan install payment gateway, jangan pindah ke Next.js, jangan
-  mengembalikan file/folder yang sengaja kuhapus.
-- Kalau kamu butuh info tambahan, tanya satu per satu, jangan sekaligus.
+  mengembalikan file/folder yang sengaja dihapus (mis. folder Anshar).
+- Angka yang boleh dipakai: 80%, 350 mahasiswa, 48%, antri 12 menit,
+  istirahat 15 menit. Jangan mengarang angka baru.
+- Kalau butuh info tambahan, tanya satu per satu, jangan sekaligus.
 ```
 
 ---
@@ -50,11 +54,13 @@ Aturan:
 ## Versi singkat (kalau chat-nya terbatas)
 
 ```text
-Baca KONTEKS.md + README.md di folder ini dulu. Aku = Heka, Kelompok 2 AI 2026.
-Aku pegang 2 web: LombaLink & KantinKilat, sudah jadi di repo Rizki
-(Heka/web-lombalink, Heka/web-kantinkilat). Yang belum: pasang GA4 ID,
-Formspree, deploy Vercel, tes Realtime, bikin naskah video promosi 15-30 detik,
-dan caption IG + UTM. Bantu kerjakan urut. Jawab Bahasa Indonesia, sebut
-path + nomor baris kalau mengganti kode. Jangan install payment gateway,
-jangan pindah ke Next.js, jangan restore file yang kuhapus.
+Baca README.md + KONTEKS.md + STATUS-GA4.md + PANDUAN-DEPLOY-ULANG.md dulu.
+Aku = Heka, Kelompok 2 AI 2026. Repo ini punyaku. GA4 (G-SPZGCQJBNF /
+G-CMEZGER79N) dan Formspree (/f/myewvvlq / /f/mqpqjjwj) SUDAH terpasang,
+naskah + caption + 4 PNG juga selesai. Yang belum: deploy ulang Vercel
+lewat Edge dari repo cera-tine/AI-24-2026 branch main, root web-lombalink
+dan web-kantinkilat; tes Realtime; tes form; render MP4; lapor ke Rizki
+pakai angka form_success. Jawab Bahasa Indonesia, sebut path + baris kalau
+edit kode. Jangan install payment gateway, jangan pindah ke Next.js, jangan
+restore file yang kuhapus, jangan karang angka baru.
 ```

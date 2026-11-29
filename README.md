@@ -1,86 +1,103 @@
-# AI-24 (2026) — Project Kelompok 2
+# AI-24 (2026) — Project Kelompok 2 (Heka)
 
-🔗 **Website live:** [LombaLink](https://lombalink-ten.vercel.app) · [KantinKilat](https://kantinkilat.vercel.app) — lihat `LINK-WEB.md`.
+Repo ini adalah **sumber resmi yang paling lengkap** untuk bagian Heka.
+Kalau lanjut di laptop lain, cukup clone repo ini — tidak perlu akses repo Rizki.
 
-Folder project ini disiapkan supaya **teman bisa langsung lanjut mengerjakan di OpenCode**
-tanpa perlu bertanya lagi dari nol.
+```powershell
+git clone https://github.com/cera-tine/AI-24-2026.git
+cd AI-24-2026
+```
 
----
-
-## Cara lanjutin di OpenCode (untuk teman)
-
-1. **Copy / clone folder ini** ke laptop masing-masing.
-   - Kalau mau lewat GitHub: git clone repo kelompok dulu, lalu taruh folder ini di dalamnya.
-2. Buka **OpenCode** → **Open Project** / **New Session** → pilih folder `AI-24-2026`.
-3. Buka file **`PROMPT-LANJUTAN.md`**, copy isinya, paste ke chat OpenCode.
-4. AI akan langsung tahu: siapa kita, apa tugasnya, apa yang sudah jadi, dan apa yang harus dilakukan.
-
-> Kalau mau lanjut di folder repo aslinya, buka folder `Kelompok-2-AI` dan
-> copy juga file `KONTEKS.md` + `PROMPT-LANJUTAN.md` ke root-nya.
+Buka folder itu di OpenCode, lalu paste isi `PROMPT-LANJUTAN.md`.
 
 ---
 
-## Isi folder ini
+## Status singkat (30 Nov 2026)
+
+| Hal | Status |
+|---|---|
+| Web LombaLink | ✅ Selesai — `web-lombalink/index.html` |
+| Web KantinKilat | ✅ Selesai — `web-kantinkilat/index.html` |
+| GA4 (2 property terpisah) | ✅ `G-SPZGCQJBNF` / `G-CMEZGER79N` |
+| Formspree (2 form terpisah) | ✅ `/f/myewvvlq` / `/f/mqpqjjwj` |
+| Endpoint Formspree diuji | ✅ HTTP 200, email notifikasi masuk |
+| Deploy Vercel ulang | ⚠️ **Belum** — web live masih versi placeholder |
+| GA4 Realtime live | ⚠️ Belum diverifikasi |
+| Naskah video promosi | ✅ 2 naskah (28 detik & 25 detik) |
+| Aset visual IG | ✅ 4 PNG 1080×1920 |
+| Caption IG + UTM | ✅ `video-promosi/caption-ig.md` |
+| Render MP4 | ❌ Belum — generator AI error _missing API key_ |
+| Lapor ke Rizki | ⚠️ Belum — tunggu angka `form_success` / submissions |
+
+Detail: `STATUS-GA4.md`. Deploy: `PANDUAN-DEPLOY-ULANG.md`.
+Link live: `LINK-WEB.md`.
+
+---
+
+## Isi folder
 
 ```
 AI-24-2026/
-├── README.md              ← kamu baca ini
-├── KONTEKS.md             ← ringkasan lengkap: tugas, keputusan, status
-├── PROMPT-LANJUTAN.md     ← prompt siap copy-paste ke OpenCode
-├── web-lombalink/         ← landing page + GA4 + panduan deploy
-└── web-kantinkilat/       ← landing page + GA4 + panduan deploy
+├── README.md                       ← kamu baca ini
+├── MULAI-DI-LAPTOP-BARU.md         ← 3 langkah cepat
+├── KONTEKS.md                      ← tugas, keputusan, konteks lengkap
+├── PROMPT-LANJUTAN.md              ← prompt siap paste ke OpenCode
+├── STATUS-GA4.md                   ← status GA4 + Formspree
+├── PANDUAN-DEPLOY-ULANG.md         ← deploy Vercel lewat Edge
+├── PANDUAN-GA4-FORMSPREE-VERCEL.md ← panduan lengkap
+├── LANGKAH-BIKIN-GA4.md            ← cara bikin 2 property GA4
+├── LINK-WEB.md                     ← URL live + cara update
+├── web-lombalink/                  ← index.html + vercel.json + PANDUAN.md
+├── web-kantinkilat/                ← index.html + vercel.json + PANDUAN.md
+└── video-promosi/
+    ├── naskah-lombalink.md
+    ├── naskah-kantinkilat.md
+    ├── caption-ig.md
+    └── aset-ig/                    ← 4 PNG + source HTML
 ```
-
-> **Catatan (diperbarui):** sebelumnya kedua folder `web-*` di repo ini
-> **kosong**. Sekarang sudah diisi salinan dari repo Rizki
-> (`Kelompok-2-AI/Heka/web-*`) supaya teman yang clone bisa langsung lihat
-> kodenya. **Sumber resmi tetap repo Rizki** — kalau ada perubahan kode,
-> edit di sana, lalu salin ulang ke sini.
 
 ---
 
 ## 3 repository yang dipakai
 
-| Repo | Pemilik | Isi | Akses Heka |
-|---|---|---|---|
-| [`cera-tine/AI-s`](https://github.com/cera-tine/AI-s) | Heka (pribadi) | Chatbot + catatan riset pribadi | Owner |
-| [`RizkiBSD/Kelompok-2-AI`](https://github.com/RizkiBSD/Kelompok-2-AI) | Rizki | **Repo utama kelompok** — riset, 50 masalah, 5 konsep, dan 2 web HTML di `Heka/web-*` | Collaborator ✅ |
-| [`sharkeee-20/Ecommerce`](https://github.com/sharkeee-20/Ecommerce) | Anshar | Web Ecommerce (Next.js) milik Anshar | Collaborator ✅ |
+| Repo | Pemilik | Dipakai untuk |
+|---|---|---|
+| [`cera-tine/AI-24-2026`](https://github.com/cera-tine/AI-24-2026) | Heka (owner) | **Repo utama Heka** — semua kode + dokumen + aset |
+| [`cera-tine/Kelompok-2-AI`](https://github.com/cera-tine/Kelompok-2-AI) | Heka (fork) | Cadangan, branch `heka-fix-ga4-formspree` |
+| [`RizkiBSD/Kelompok-2-AI`](https://github.com/RizkiBSD/Kelompok-2-AI) | Rizki | Repo utama kelompok (riset, TUGAS BERSAMA, `Heka/`) |
 
-**Catatan penting:**
-- Anshar **bukan anggota kelompok**, jadi folder `Anshar/` di repo Rizki sudah **dihapus**.
-- Web HTML (LombaLink & KantinKilat) **cukup ada di repo Rizki**, di folder `Heka/`.
-- Kamu (Heka) sudah terdaftar sebagai **contributor** di repo Rizki **dan** repo Anshar.
-
----
-
-## Status singkat
-
-| Hal | Status |
-|---|---|
-| 50 permasalahan + 5 konsep inti | ✅ Selesai, di `TUGAS BERSAMA/` repo Rizki |
-| Web LombaLink | ✅ Selesai, di `Heka/web-lombalink/` repo Rizki |
-| Web KantinKilat | ✅ Selesai, di `Heka/web-kantinkilat/` repo Rizki |
-| GA4 measurement ID | ✅ Terpasang — LombaLink `G-SPZGCQJBNF`, KantinKilat `G-CMEZGER79N` |
-| Formspree endpoint | ⏳ Masih placeholder |
-| Deploy Vercel | ⏳ Belum berhasil (repo Rizki punya Rizki — tinggal import dari dashboard) |
-| Video promosi | ✅ Naskah selesai — `Heka/video-promosi/naskah-*.md` di repo Rizki |
-| Aset visual IG | ✅ 4 gambar 1080×1920 — `Heka/video-promosi/aset-ig/` |
-| Caption IG + link UTM | ✅ Selesai — `Heka/video-promosi/caption-ig.md` |
-| Render video (dari naskah) | ⏳ Belum |
-| Upload ke IG / respons konsumen | ⏳ Belum — tunggu GA4 + Formspree beres |
+Catatan:
+- Folder `Anshar/` sudah sengaja dihapus dari repo Rizki — **jangan dikembalikan**.
+- Web HTML sudah tersedia lokal di repo ini, jadi tidak perlu clone repo Rizki
+  hanya untuk deploy.
+- `https://lombalink.vercel.app` bukan web kita.
 
 ---
 
-## Yang paling sering ditanya teman
+## Angka yang boleh dipakai
 
-**Q: Kenapa aku pegang 2 web?**
-A: Kelompok cuma 4 orang, jadi aku ambil 2 konsep: LombaLink (skor 4,30) dan
-KantinKilat (skor 3,75). Nanti yang paling banyak respons konsumen yang dikembangkan bareng.
+**80%** dari **350 mahasiswa** FILKOM UB, **48%** kesulitan cari magang relevan,
+**antri 12 menit**, istirahat **15 menit**.
+
+Jangan mengarang angka baru. Jangan install payment gateway.
+Jangan pindah ke Next.js.
+
+---
+
+## Pertanyaan yang sering muncul
 
 **Q: GA4-nya sudah jalan?**
-A: Kodenya sudah, tapi ID-nya masih `G-XXXXXXXXXX`. Ganti di baris 13 & 18 tiap `index.html`.
+A: Kodenya sudah terpasang dan benar (2 ID terpisah). Yang belum adalah
+verifikasi **Realtime** setelah deploy ulang. Cek `STATUS-GA4.md`.
+
+**Q: Formspree sudah tersambung?**
+A: Sudah. Endpoint diuji HTTP 200 dan email notifikasi masuk yang belum
+adalah tes submit dari web yang sudah di-deploy ulang.
 
 **Q: Bisa deploy dari repo aku sendiri?**
-A: Bisa, tapi sebaiknya langsung dari repo Rizki karena kamu sudah collaborator di sana.
-Root directory: `Heka/web-lombalink` dan `Heka/web-kantinkilat`.
+A: Bisa, dan ini yang disarankan. Import `cera-tine/AI-24-2026` di Vercel,
+branch `main`, Root Directory `web-lombalink` / `web-kantinkilat`.
+
+**Q: Kenapa web live masih placeholder?**
+A: Deploy lama lewat CLI. Push ke GitHub tidak otomatis redeploy.
+Ikuti `PANDUAN-DEPLOY-ULANG.md`.

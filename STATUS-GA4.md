@@ -1,91 +1,69 @@
-# Catatan GA4 — Status Terpasang
+# Status GA4 + Formspree — SUDAH TERPASANG
 
-**Status: ✅ SUDAH TERPASANG**
+**Update terakhir: 30 Nov 2026**
 
-| Web | Measurement ID | Property GA4 |
-|---|---|---|
-| LombaLink | `G-SPZGCQJBNF` | property "LombaLink" |
-| KantinKilat | `G-CMEZGER79N` | property "KantinKilat" |
+| Web | GA4 Measurement ID | Formspree | Property GA4 |
+|---|---|---|---|
+| LombaLink | `G-SPZGCQJBNF` | `https://formspree.io/f/myewvvlq` | "LombaLink" |
+| KantinKilat | `G-CMEZGER79N` | `https://formspree.io/f/mqpqjjwj` | "KantinKilat" |
 
-Keduanya di dalam **Account: Bantu Gambar (41708633)**.
-Property lama **"Jasa Gam..."** tidak disentuh dan tetap terpisah.
+Keduanya di Account **Bantu Gambar (41708633)**. Property lama **"Jasa Gam..."**
+tidak disentuh dan tetap terpisah.
 
 ---
 
 ## Posisi kode sekarang
 
-Setelah komentar diperpendek, nomor barisnya **bergeser** dari 13/18 → **12/17**.
-Ini posisi yang benar sekarang:
-
 ### `web-lombalink/index.html`
-```
-baris 12: <script async src="https://www.googletagmanager.com/gtag/js?id=G-SPZGCQJBNF"></script>
-baris 17:   gtag('config', 'G-SPZGCQJBNF');
-```
+- baris **12**: loader `gtag/js?id=G-SPZGCQJBNF`
+- baris **17**: `gtag('config', 'G-SPZGCQJBNF');`
+- baris **529**: `action="https://formspree.io/f/myewvvlq"`
 
 ### `web-kantinkilat/index.html`
-```
-baris 12: <script async src="https://www.googletagmanager.com/gtag/js?id=G-CMEZGER79N"></script>
-baris 17:   gtag('config', 'G-CMEZGER79N');
-```
+- baris **12**: loader `gtag/js?id=G-CMEZGER79N`
+- baris **17**: `gtag('config', 'G-CMEZGER79N');`
+- baris **555**: `action="https://formspree.io/f/mqpqjjwj"`
 
-> Kalau nanti ada yang menyuruh ganti "baris 13 & 18" — itu info lama.
-> Cari saja `G-` dengan Ctrl+F, lebih aman daripada mengandalkan nomor baris.
+> Info lama "baris 13 & 18" dan "Formspree masih placeholder" **sudah tidak
+> berlaku**. String `GANTI-DENGAN-ENDPOINT` sengaja dipertahankan di komentar
+> dan safety-check agar pengecekan tetap ada — bukan placeholder aktif.
 
 ---
 
 ## Hasil validasi
-
-Kedua file lolos 9 pemeriksaan:
 
 | Cek | LombaLink | KantinKilat |
 |---|---|---|
 | Loader `gtag.js` benar | ✅ | ✅ |
 | `gtag('config', ...)` benar | ✅ | ✅ |
 | ID tidak tertukar antar-web | ✅ | ✅ |
-| Tidak ada `G-XXXXXXXXXX` sisa | ✅ | ✅ |
-| Tidak ada karakter rusak | ✅ | ✅ |
-| Tag `<script>` seimbang | ✅ | ✅ |
-| Fungsi `track()` ada | ✅ | ✅ |
+| `G-XXXXXXXXXX` di kode aktif | 0 | 0 |
+| Endpoint Formspree aktif | `/f/myewvvlq` | `/f/mqpqjjwj` |
+| Endpoint diuji HTTP 200 `{"next":"/thanks","ok":true}` | ✅ | ✅ |
+| Email notifikasi Formspree masuk | ✅ | ✅ |
 | Event `form_success` ada | ✅ | ✅ |
 
 ---
 
-## Yang BELUM: Formspree
+## Yang MASIH BELUM
 
-Form masih placeholder — sengaja menolak submit.
+- [ ] **Deploy ulang Vercel** — web live masih menayangkan versi lama
+- [ ] GA4 Realtime: 1 user + event klik (`hero_daftar`, `form_submit`, dll.)
+- [ ] Submit form di web live → pesan hijau + email masuk
+- [ ] Cek tampilan HP
+- [ ] Render video MP4 dari naskah (generator AI gagal —_missing API key_)
+- [ ] Lapor ke Rizki pakai angka `form_success` GA4 / Formspree submissions
 
-| Web | File | Baris |
-|---|---|---|
-| LombaLink | `web-lombalink/index.html` | **531** |
-| KantinKilat | `web-kantinkilat/index.html` | **556** |
-
-Cari `GANTI-DENGAN-ENDPOINT-KAMU`. Setelah diganti endpoint asli,
-form otomatis bisa submit (pengecekan di baris ~663 akan lolos).
-
----
-
-## Tes GA4 setelah deploy (WAJIB sebelum share IG)
-
-**Catatan:** tidak bisa dites lewat `file://` — GA4 hanya mengirim data
-dari domain http/https. Jadi **harus deploy Vercel dulu**.
-
-1. Buka URL Vercel di HP atau laptop
-2. Login GA4 → pilih property **LombaLink** → **Reports** → **Realtime**
-3. Kamu harus muncul sebagai **1 user** dalam ~10 detik
-4. Klik tombol CTA di web → cek event muncul di Realtime
-5. Scroll ke bawah → cek `scroll_25/50/75/100` muncul
-
-Kalau **tidak muncul**: cek apakah browser pakai ad blocker (matikan),
-atau coba mode incognito. Ad blocker memblokir gtag.
+Panduan deploy: `PANDUAN-DEPLOY-ULANG.md`.
+Urutan lengkap: `PANDUAN-GA4-FORMSPREE-VERCEL.md`.
+Cara lapor: `video-promosi/caption-ig.md`.
 
 ---
 
-## Jangan lupa
+## Catatan pengukuran
 
-- [ ] Formspree belum dipasang → form masih menolak submit
-- [ ] Belum deploy Vercel
-- [ ] Belum tes Realtime
-- [ ] **Jangan share link sebelum Realtime terbukti jalan**
-
-Urutan lengkap ada di `PANDUAN-GA4-FORMSPREE-VERCEL.md`.
+- `file://` **tidak** mengirim data ke GA4 — harus lewat `https://`.
+- Matikan ad blocker / pakai incognito saat tes Realtime.
+- Formspree gratis hanya **50 submit/bulan** — pantau menu Submissions.
+- Angka yang boleh dipakai: **80%**, **350 mahasiswa**, **48%**, **antri 12 menit**,
+  **istirahat 15 menit**. Jangan mengarang angka baru.
