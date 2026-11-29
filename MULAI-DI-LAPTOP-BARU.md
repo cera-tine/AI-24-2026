@@ -21,6 +21,7 @@ Buka folder `AI-24-2026` sebagai project, lalu paste isi
 | `PANDUAN-DEPLOY-ULANG.md` | Deploy Vercel lewat Microsoft Edge |
 | `LINK-WEB.md` | URL live + cara cek hasil deploy |
 | `video-promosi/caption-ig.md` | Caption + UTM + format lapor ke Rizki |
+| `AI-s/README.md` | Chatbot + catatan riset pribadi (salinan repo `cera-tine/AI-s`) |
 
 ---
 

@@ -26,6 +26,7 @@ Buka folder itu di OpenCode, lalu paste isi `PROMPT-LANJUTAN.md`.
 | Naskah video promosi | ✅ 2 naskah (28 detik & 25 detik) |
 | Aset visual IG | ✅ 4 PNG 1080×1920 |
 | Caption IG + UTM | ✅ `video-promosi/caption-ig.md` |
+| Chatbot + catatan AI-s | ✅ Disalin ke `AI-s/` dari repo `cera-tine/AI-s` |
 | Render MP4 | ❌ Belum — generator AI error _missing API key_ |
 | Lapor ke Rizki | ⚠️ Belum — tunggu angka `form_success` / submissions |
 
@@ -49,6 +50,7 @@ AI-24-2026/
 ├── LINK-WEB.md                     ← URL live + cara update
 ├── web-lombalink/                  ← index.html + vercel.json + PANDUAN.md
 ├── web-kantinkilat/                ← index.html + vercel.json + PANDUAN.md
+├── AI-s/                           ← chatbot + catatan riset pribadi (dari repo AI-s)
 └── video-promosi/
     ├── naskah-lombalink.md
     ├── naskah-kantinkilat.md
@@ -58,18 +60,19 @@ AI-24-2026/
 
 ---
 
-## 3 repository yang dipakai
+## 4 repository yang dipakai
 
 | Repo | Pemilik | Dipakai untuk |
 |---|---|---|
 | [`cera-tine/AI-24-2026`](https://github.com/cera-tine/AI-24-2026) | Heka (owner) | **Repo utama Heka** — semua kode + dokumen + aset |
+| [`cera-tine/AI-s`](https://github.com/cera-tine/AI-s) | Heka (owner) | Chatbot + catatan riset pribadi — **sudah disalin ke folder `AI-s/`** |
 | [`cera-tine/Kelompok-2-AI`](https://github.com/cera-tine/Kelompok-2-AI) | Heka (fork) | Cadangan, branch `heka-fix-ga4-formspree` |
 | [`RizkiBSD/Kelompok-2-AI`](https://github.com/RizkiBSD/Kelompok-2-AI) | Rizki | Repo utama kelompok (riset, TUGAS BERSAMA, `Heka/`) |
 
 Catatan:
 - Folder `Anshar/` sudah sengaja dihapus dari repo Rizki — **jangan dikembalikan**.
-- Web HTML sudah tersedia lokal di repo ini, jadi tidak perlu clone repo Rizki
-  hanya untuk deploy.
+- Web HTML dan chatbot sudah tersedia lokal di repo ini, jadi tidak perlu clone
+  repo Rizki atau `AI-s` hanya untuk lanjut di laptop lain.
 - `https://lombalink.vercel.app` bukan web kita.
 
 ---

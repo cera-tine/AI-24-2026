@@ -19,6 +19,8 @@ Ringkasnya:
 - Formspree SUDAH terpasang: /f/myewvvlq dan /f/mqpqjjwj. Endpoint sudah
   diuji HTTP 200 dan email notifikasi masuk.
 - Naskah video, caption IG + UTM, dan 4 PNG 1080x1920 juga sudah selesai.
+- Chatbot + catatan riset pribadi dari repo `cera-tine/AI-s` sudah disalin
+  ke folder `AI-s/` di repo ini. Tidak perlu clone repo `AI-s` lagi.
 - Web live (lombalink-ten.vercel.app & kantinkilat.vercel.app) MASIH versi
   lama/placeholder karena deploy dulunya lewat CLI, bukan Git integration.
 
