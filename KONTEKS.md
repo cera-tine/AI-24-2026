@@ -83,11 +83,14 @@ Keduanya **landing page promosi + CTA**, 1 file HTML (HTML+CSS+JS jadi satu), re
 - GA4: LombaLink `G-SPZGCQJBNF`, KantinKilat `G-CMEZGER79N`
   (2 property terpisah di Account **Bantu Gambar / 41708633**).
   Posisi: baris **12** & **17** di tiap `index.html`.
-- Formspree: `/f/myewvvlq` (LombaLink, baris **529**) dan `/f/mqpqjjwj`
-  (KantinKilat, baris **555**). Endpoint sudah diuji HTTP 200, email masuk.
+- Formspree: `/f/myewvvlq` (LombaLink, baris **575**) dan `/f/mqpqjjwj`
+  (KantinKilat, baris **601**). Endpoint sudah diuji HTTP 200, email masuk.
+- Midtrans Snap sudah dipasang: `window.HekaPay` di baris **641**/**662** dan
+  serverless `api/checkout.js` di tiap folder web. Key belum diisi pemilik.
 - Event otomatis: `nav_daftar`, `hero_daftar`, `hero_lihat_fitur`/`hero_lihat_cara`,
-  `cta_daftar`, `scroll_25/50/75/100`, `lihat_seksi`, `form_start`,
-  `form_submit_attempt`, `form_success`, `form_error`.
+  `cta_daftar`, `scroll_25/50/75/100`, `lihat_seksi`, `form_submit_attempt`
+  (dengan `paket`), `checkout_start`, `pembayaran_success`, `form_success`
+  (dengan `paket` + `order_id`), `form_error`, `pembayaran_error`.
 - Metrik paling penting: **`form_success`** = jumlah pendaftar nyata.
 - Detail lengkap: `STATUS-GA4.md`.
 
@@ -115,7 +118,10 @@ Keduanya **landing page promosi + CTA**, 1 file HTML (HTML+CSS+JS jadi satu), re
 
 ## 7. Keputusan yang sudah diambil (jangan diulang)
 
-- Install payment gateway (Midtrans/SumoPod) → **TIDAK**. Cukup mock checkout / pre-order.
+- Install payment gateway → **YA (diperbarui 30 Nov 2026)**. Aturan lama dicabut
+  karena dosen mewajibkan gateway. Pakai **Midtrans Snap** + Vercel serverless
+  function di `api/checkout.js` (tetap HTML satu file, bukan Next.js).
+  Server Key & Client Key disimpan di environment variable Vercel.
 - Next.js untuk 2 web ini → **TIDAK**. HTML satu file sengaja dipilih supaya gampang
   diedit manual & deploy tanpa build.
 - Menggabungkan repo Anshar ke repo Rizki → **TIDAK**. Tetap 3 repo terpisah;

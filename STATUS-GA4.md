@@ -17,12 +17,14 @@ tidak disentuh dan tetap terpisah.
 ### `web-lombalink/index.html`
 - baris **12**: loader `gtag/js?id=G-SPZGCQJBNF`
 - baris **17**: `gtag('config', 'G-SPZGCQJBNF');`
-- baris **529**: `action="https://formspree.io/f/myewvvlq"`
+- baris **575**: `action="https://formspree.io/f/myewvvlq"`
+- baris **603**: field `paket`; **641**: `window.HekaPay`; **782**: `/api/checkout`; **791**: `pembayaran_success`; **746**: `form_success`
 
 ### `web-kantinkilat/index.html`
 - baris **12**: loader `gtag/js?id=G-CMEZGER79N`
 - baris **17**: `gtag('config', 'G-CMEZGER79N');`
-- baris **555**: `action="https://formspree.io/f/mqpqjjwj"`
+- baris **601**: `action="https://formspree.io/f/mqpqjjwj"`
+- baris **627**: field `paket`; **662**: `window.HekaPay`; **801**: `/api/checkout`; **810**: `pembayaran_success`; **765**: `form_success`
 
 > Info lama "baris 13 & 18" dan "Formspree masih placeholder" **sudah tidak
 > berlaku**. String `GANTI-DENGAN-ENDPOINT` sengaja dipertahankan di komentar
@@ -53,8 +55,13 @@ tidak disentuh dan tetap terpisah.
 - [ ] Cek tampilan HP
 - [ ] Render video MP4 dari naskah (generator AI gagal —_missing API key_)
 - [ ] Lapor ke Rizki pakai angka `form_success` GA4 / Formspree submissions
+- [ ] Isi `MIDTRANS_CLIENT_KEY` di `window.HekaPay` tiap HTML + daftarkan
+      `MIDTRANS_SERVER_KEY` di Vercel, lalu tes sandbox
+- [ ] Ubah harga contoh di `window.HekaPay.harga` dan `api/checkout.js`
+      supaya sama di kedua file
 
 Panduan deploy: `PANDUAN-DEPLOY-ULANG.md`.
+Panduan uang: `PANDUAN-MIDTRANS.md` + `CARA-KERJA-WEBSITE-DAN-KEUNTUNGAN.docx`.
 Urutan lengkap: `PANDUAN-GA4-FORMSPREE-VERCEL.md`.
 Cara lapor: `video-promosi/caption-ig.md`.
 

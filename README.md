@@ -20,6 +20,8 @@ Buka folder itu di OpenCode, lalu paste isi `PROMPT-LANJUTAN.md`.
 | Web KantinKilat | ✅ Selesai — `web-kantinkilat/index.html` |
 | GA4 (2 property terpisah) | ✅ `G-SPZGCQJBNF` / `G-CMEZGER79N` |
 | Formspree (2 form terpisah) | ✅ `/f/myewvvlq` / `/f/mqpqjjwj` |
+| Midtrans Snap + `/api/checkout` | ✅ Kode terpasang, **key belum diisi** |
+| Docx cara kerja & keuntungan | ✅ `CARA-KERJA-WEBSITE-DAN-KEUNTUNGAN.docx` |
 | Endpoint Formspree diuji | ✅ HTTP 200, email notifikasi masuk |
 | Deploy Vercel ulang | ⚠️ **Belum** — web live masih versi placeholder |
 | GA4 Realtime live | ⚠️ Belum diverifikasi |
@@ -43,9 +45,12 @@ AI-24-2026/
 ├── MULAI-DI-LAPTOP-BARU.md         ← 3 langkah cepat
 ├── KONTEKS.md                      ← tugas, keputusan, konteks lengkap
 ├── PROMPT-LANJUTAN.md              ← prompt siap paste ke OpenCode
-├── STATUS-GA4.md                   ← status GA4 + Formspree
+├── STATUS-GA4.md                   ← status GA4 + Formspree + Midtrans
 ├── PANDUAN-DEPLOY-ULANG.md         ← deploy Vercel lewat Edge
-├── PANDUAN-GA4-FORMSPREE-VERCEL.md ← panduan lengkap
+├── PANDUAN-GA4-FORMSPREE-VERCEL.md ← panduan GA4/Formspree
+├── PANDUAN-MIDTRANS.md             ← isi key & tes pembayaran
+├── CARA-KERJA-WEBSITE-DAN-KEUNTUNGAN.docx ← docx untuk owner/dosen
+├── CARA-KERJA-WEBSITE-DAN-KEUNTUNGAN.md   ← versi markdown
 ├── LANGKAH-BIKIN-GA4.md            ← cara bikin 2 property GA4
 ├── LINK-WEB.md                     ← URL live + cara update
 ├── web-lombalink/                  ← index.html + vercel.json + PANDUAN.md
@@ -82,8 +87,9 @@ Catatan:
 **80%** dari **350 mahasiswa** FILKOM UB, **48%** kesulitan cari magang relevan,
 **antri 12 menit**, istirahat **15 menit**.
 
-Jangan mengarang angka baru. Jangan install payment gateway.
-Jangan pindah ke Next.js.
+Jangan mengarang angka baru. Payment gateway **Midtrans wajib** (aturan lama
+"tanpa gateway" sudah dicabut karena dosen mewajibkan). Server Key hanya di env
+Vercel, jangan di-commit. Jangan pindah ke Next.js.
 
 ---
 

@@ -18,6 +18,10 @@ Ringkasnya:
   (2 property terpisah di Account Bantu Gambar).
 - Formspree SUDAH terpasang: /f/myewvvlq dan /f/mqpqjjwj. Endpoint sudah
   diuji HTTP 200 dan email notifikasi masuk.
+- Midtrans Snap + `/api/checkout.js` sudah dipasang di kedua web (dosen
+  mewajibkan gateway). Key belum diisi: isi `clientKey` di HTML dan
+  `MIDTRANS_SERVER_KEY` di env Vercel. Lihat `PANDUAN-MIDTRANS.md`.
+- Docx cara kerja + cara owner dapat uang: `CARA-KERJA-WEBSITE-DAN-KEUNTUNGAN.docx`.
 - Naskah video, caption IG + UTM, dan 4 PNG 1080x1920 juga sudah selesai.
 - Chatbot + catatan riset pribadi dari repo `cera-tine/AI-s` sudah disalin
   ke folder `AI-s/` di repo ini. Tidak perlu clone repo `AI-s` lagi.
@@ -25,27 +29,28 @@ Ringkasnya:
   lama/placeholder karena deploy dulunya lewat CLI, bukan Git integration.
 
 Yang belum selesai, kerjakan sesuai urutan:
-1. Bantu aku deploy ulang dari browser Microsoft Edge (tanpa terminal).
-   Import repo cera-tine/AI-24-2026, branch main, Root Directory
-   web-lombalink lalu web-kantinkilat, Framework Preset Other, Build Command
-   dan Output Directory kosong.
-2. Cek Ctrl+U di web hasil deploy: harus ada G-SPZGCQJBNF + myewvvlq di
-   LombaLink, dan G-CMEZGER79N + mqpqjjwj di KantinKilat.
-3. Cek GA4 Realtime: harus muncul 1 user dan event klik. Matikan ad blocker
-   kalau perlu.
-4. Tes submit form di web live: pesan hijau harus muncul dan email masuk.
-5. Cek tampilan HP. Setelah semua lolos, baru boleh share link ke IG/WA.
-6. Bantu render MP4 dari naskah di video-promosi/ (generator AI gagal -
-   missing API key). Kalau tidak bisa, siapkan langkah render manual.
-7. Bantu aku lapor ke Rizki dengan angka pendaftar dari event form_success
-   GA4 / Formspree Submissions. Format ada di video-promosi/caption-ig.md.
+1. Isi Midtrans: `MIDTRANS_SERVER_KEY` di env Vercel kedua project; `clientKey`
+   di `web-lombalink/index.html` baris 642 dan `web-kantinkilat/index.html`
+   baris 662; samakan `isProduction` dan harga (lihat `PANDUAN-MIDTRANS.md`).
+2. Deploy ulang dari browser Microsoft Edge (tanpa terminal). Import repo
+   cera-tine/AI-24-2026, branch main, Root Directory web-lombalink lalu
+   web-kantinkilat, Framework Preset Other, Build Command & Output kosong.
+3. Cek Ctrl+U: harus ada G-SPZGCQJBNF+myewvvlq / G-CMEZGER79N+mqpqjjwj.
+4. Tes form gratis: pesan hijau + email Formspree. Tes paket berbayar di
+   sandbox Midtrans: Snap muncul, bayar sukses, `order_id` masuk ke Formspree,
+   GA4 dapat `checkout_start`/`pembayaran_success`/`form_success`.
+5. Cek tampilan HP. Setelah lolos, baru share link.
+6. Render MP4 dari naskah di video-promosi/ (generator AI gagal - missing API key).
+7. Lapor ke Rizki pakai angka `form_success` nyata. Format di
+   `video-promosi/caption-ig.md`.
 
 Aturan:
 - Jawab Bahasa Indonesia, singkat, konkret.
 - Kalau ada kode yang diganti, sebut path file + nomor barisnya.
 - Jangan pasang ulang GA4/Formspree yang sudah benar.
-- Jangan install payment gateway, jangan pindah ke Next.js, jangan
-  mengembalikan file/folder yang sengaja dihapus (mis. folder Anshar).
+- Payment gateway Midtrans **wajib** (aturan lama "jangan gateway" dicabut,
+  dosen mewajibkan). Jangan pindah ke Next.js, jangan mengembalikan
+  file/folder yang sengaja dihapus (mis. folder Anshar).
 - Angka yang boleh dipakai: 80%, 350 mahasiswa, 48%, antri 12 menit,
   istirahat 15 menit. Jangan mengarang angka baru.
 - Kalau butuh info tambahan, tanya satu per satu, jangan sekaligus.
@@ -63,6 +68,6 @@ naskah + caption + 4 PNG juga selesai. Yang belum: deploy ulang Vercel
 lewat Edge dari repo cera-tine/AI-24-2026 branch main, root web-lombalink
 dan web-kantinkilat; tes Realtime; tes form; render MP4; lapor ke Rizki
 pakai angka form_success. Jawab Bahasa Indonesia, sebut path + baris kalau
-edit kode. Jangan install payment gateway, jangan pindah ke Next.js, jangan
-restore file yang kuhapus, jangan karang angka baru.
+edit kode. Payment gateway Midtrans wajib (aturan lama dicabut), jangan pindah
+ke Next.js, jangan restore file yang kuhapus, jangan karang angka baru.
 ```

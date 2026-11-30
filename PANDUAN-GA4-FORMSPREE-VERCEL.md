@@ -101,22 +101,21 @@ dan kamu replace all, dua-duanya bisa ketuker. Ganti per baris.
 
 ### 3.2 Baris yang diganti
 
-| Web | File | Baris | Yang diganti |
+| Web | File | Baris sekarang | Endpoint aktif |
 |---|---|---|---|
-| LombaLink | `web-lombalink/index.html` | **532** | `action="https://formspree.io/f/GANTI-DENGAN-ENDPOINT-KAMU"` |
-| KantinKilat | `web-kantinkilat/index.html` | **557** | sama |
+| LombaLink | `web-lombalink/index.html` | **575** | `https://formspree.io/f/myewvvlq` |
+| KantinKilat | `web-kantinkilat/index.html` | **601** | `https://formspree.io/f/mqpqjjwj` |
 
-**Catatan:** baris **523** (LombaLink) dan **552** (KantinKilat) cuma
-komentar instruksi, tidak perlu diubah. Tapi **hati-hati**: jangan ubah
-string di komentar, karena kode di baris 664 mengecek:
+Tidak ada yang perlu diganti lagi di `action`. Field paket ada di baris
+**603**/**627**, konfigurasi Midtrans di **641**/**662**, dan pemanggilan
+`/api/checkout` di **782**/**801**.
 
-```js
-if (form.action.indexOf('GANTI-DENGAN-ENDPOINT') !== -1) {
-```
+**Catatan:** string `GANTI-DENGAN-ENDPOINT` sengaja tetap ada di komentar
+dan safety-check (`818`/`837`), tapi **bukan placeholder aktif**. Kalau
+tiba-tiba muncul pesan "Form belum tersambung", berarti `action` berubah,
+bukan karena komentar.
 
-Kalau di `action` masih ada `GANTI-DENGAN-ENDPOINT`, form **sengaja
-menolak submit** dan menampilkan "Form belum tersambung". Ini safety net,
-bukan bug. Setelah endpoint asli dipasang, pengecekan ini otomatis lolos.
+Untuk alur berbayar, lihat `PANDUAN-MIDTRANS.md`.
 
 ### 3.3 Tes Formspree
 

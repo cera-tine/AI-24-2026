@@ -60,20 +60,20 @@ baris 18:  gtag('config', 'G-AB12CD34EF');
 
 ### 2.2 Form — ganti endpoint Formspree
 
-Cari `GANTI-DENGAN-ENDPOINT-KAMU`. Ada di **1 baris**:
+Endpoint sudah terpasang (tidak perlu diganti lagi):
 
 ```
-baris 532 (LombaLink) / 557 (KantinKilat):
-action="https://formspree.io/f/GANTI-DENGAN-ENDPOINT-KAMU"
+baris 575:
+action="https://formspree.io/f/myewvvlq"
 ```
 
-Cara mendapat endpoint:
-1. Daftar gratis di https://formspree.io
-2. **New Form** → copy URL endpoint (contoh: `https://formspree.io/f/abcdwxyz`)
-3. Ganti baris di atas (biarkan teks `/f/` dan tanda kutipnya)
+Yang masih perlu diisi pemilik: `MIDTRANS_CLIENT_KEY` di baris **641**,
+`MIDTRANS_SERVER_KEY` di Vercel, dan harga di `api/checkout.js` baris **22–24**.
+Baca `../PANDUAN-MIDTRANS.md`.
 
-> Selama endpoint belum diganti, form akan menolak kirim dan menampilkan pesan
-> "Form belum tersambung" — ini **disengaja**, supaya tidak ada data yang
+> Kalau `action` berubah mengandung `GANTI-DENGAN-ENDPOINT`, form sengaja
+> menolak kirim dengan pesan "Form belum tersambung" — ini **disengaja**,
+> supaya tidak ada data yang
 > hilang diam-diam saat demo.
 
 ### 2.3 (Opsional) Nomor WhatsApp
