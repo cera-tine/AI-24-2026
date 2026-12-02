@@ -1,6 +1,6 @@
 # Status GA4 + Formspree — SUDAH TERPASANG
 
-**Update terakhir: 30 Nov 2026**
+**Update terakhir: 2 Des 2026**
 
 | Web | GA4 Measurement ID | Formspree | Property GA4 |
 |---|---|---|---|
@@ -17,14 +17,16 @@ tidak disentuh dan tetap terpisah.
 ### `web-lombalink/index.html`
 - baris **12**: loader `gtag/js?id=G-SPZGCQJBNF`
 - baris **17**: `gtag('config', 'G-SPZGCQJBNF');`
-- baris **575**: `action="https://formspree.io/f/myewvvlq"`
-- baris **603**: field `paket`; **641**: `window.HekaPay`; **782**: `/api/checkout`; **791**: `pembayaran_success`; **746**: `form_success`
+- baris **572**: `action="https://formspree.io/f/myewvvlq"`
+- baris **600**: field `paket` (mode daftar minat); **728**: `form_success`
+- Midtrans **tidak dipanggil** di live (ditunda); `api/checkout.js` disimpan untuk nanti
 
 ### `web-kantinkilat/index.html`
 - baris **12**: loader `gtag/js?id=G-CMEZGER79N`
 - baris **17**: `gtag('config', 'G-CMEZGER79N');`
-- baris **601**: `action="https://formspree.io/f/mqpqjjwj"`
-- baris **627**: field `paket`; **662**: `window.HekaPay`; **801**: `/api/checkout`; **810**: `pembayaran_success`; **765**: `form_success`
+- baris **598**: `action="https://formspree.io/f/mqpqjjwj"`
+- baris **624**: field `paket` (mode daftar minat); **747**: `form_success`
+- Midtrans **tidak dipanggil** di live (ditunda); `api/checkout.js` disimpan untuk nanti
 
 > Info lama "baris 13 & 18" dan "Formspree masih placeholder" **sudah tidak
 > berlaku**. String `GANTI-DENGAN-ENDPOINT` sengaja dipertahankan di komentar
@@ -42,26 +44,27 @@ tidak disentuh dan tetap terpisah.
 | `G-XXXXXXXXXX` di kode aktif | 0 | 0 |
 | Endpoint Formspree aktif | `/f/myewvvlq` | `/f/mqpqjjwj` |
 | Endpoint diuji HTTP 200 `{"next":"/thanks","ok":true}` | ✅ | ✅ |
-| Email notifikasi Formspree masuk | ✅ | ✅ |
-| Event `form_success` ada | ✅ | ✅ |
+| Submit form live HTTP 200 + pesan sukses | ✅ 2 Des | ✅ 2 Des |
+| Submission masuk Formspree | ✅ 2 Des | ✅ 2 Des |
+| Event `form_success` masuk `dataLayer` | ✅ | ✅ |
+| GA4 Realtime dashboard | ⚠️ butuh login | ⚠️ butuh login |
+| Inbox email `altzefaka@gmail.com` | ⚠️ butuh login | ⚠️ butuh login |
 
 ---
 
 ## Yang MASIH BELUM
 
-- [ ] **Deploy ulang Vercel** — web live masih menayangkan versi lama
-- [ ] GA4 Realtime: 1 user + event klik (`hero_daftar`, `form_submit`, dll.)
-- [ ] Submit form di web live → pesan hijau + email masuk
-- [ ] Cek tampilan HP
+- [ ] GA4 Realtime dashboard: login Google, cek 1 user + `form_success`
+- [ ] Inbox `altzefaka@gmail.com`: cek email notifikasi Formspree
+- [ ] Tes fisik di HP (layout, tombol, keyboard form)
+- [ ] Hapus/arsipkan 2 submission uji per form sebelum hitung pendaftar nyata
 - [ ] Render video MP4 dari naskah (generator AI gagal —_missing API key_)
 - [ ] Lapor ke Rizki pakai angka `form_success` GA4 / Formspree submissions
-- [ ] Isi `MIDTRANS_CLIENT_KEY` di `window.HekaPay` tiap HTML + daftarkan
-      `MIDTRANS_SERVER_KEY` di Vercel, lalu tes sandbox
-- [ ] Ubah harga contoh di `window.HekaPay.harga` dan `api/checkout.js`
-      supaya sama di kedua file
+- [ ] Midtrans **ditunda**; aktifkan lagi nanti kalau sudah siap
+      (`PANDUAN-MIDTRANS.md`)
 
 Panduan deploy: `PANDUAN-DEPLOY-ULANG.md`.
-Panduan uang: `PANDUAN-MIDTRANS.md` + `CARA-KERJA-WEBSITE-DAN-KEUNTUNGAN.docx`.
+Hasil tes: `HASIL-TES-LIVE.md`.
 Urutan lengkap: `PANDUAN-GA4-FORMSPREE-VERCEL.md`.
 Cara lapor: `video-promosi/caption-ig.md`.
 

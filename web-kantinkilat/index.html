@@ -526,17 +526,14 @@
     <div class="section-label">Berlangganan</div>
     <h2>Pesan tetap, atau jadi bagian dari solusi.</h2>
     <p class="section-sub">
-      Mahasiswa tetap bisa daftar gratis. Pemilik kantin dan mahasiswa yang ingin
-      mendukung bisa ambil paket berbayar. Pembayaran diproses aman lewat
-      <strong>Midtrans</strong> (QRIS, transfer bank, e-wallet, dll).
+      Mahasiswa tetap bisa daftar gratis. Paket berbayar untuk pemilik kantin masih
+      disiapkan — daftar minat dulu, dan kami kabari begitu pembayaran dibuka.
     </p>
 
     <!--
-      PENGATURAN PEMILIK — WAJIB diisi sebelum paket berbayar aktif:
-      - MIDTRANS_CLIENT_KEY: lihat konfigurasi window.HekaPay di bawah
-      - MIDTRANS_SERVER_KEY: diisi di Vercel > Settings > Environment Variables
-      - Harga contoh: Langganan Rp 10.000, Dukung Rp 5.000
-        (ubah di window.HekaPay.harga sesuai keputusanmu)
+      MONETISASI DITUNDA:
+      Paket berbayar masih berupa "daftar minat". Pembayaran (Midtrans)
+      bisa diaktifkan lagi nanti tanpa mengubah struktur form.
     -->
     <div class="fitur-grid">
       <div class="fitur-card reveal">
@@ -547,14 +544,14 @@
       </div>
       <div class="fitur-card reveal">
         <div class="fitur-icon">⚡</div>
-        <h3>Kartu Langganan <span class="tag-baru">BERLANGGANAN</span></h3>
-        <p>Prioritas pesanan dan dukungan biaya operasional. Bayar aman via Midtrans, langsung terdaftar.</p>
-        <a href="#daftar" class="btn btn-primary" data-ga="pilih_langganan">Ambil langganan</a>
+        <h3>Kartu Langganan <span class="tag-baru">SEGERA HADIR</span></h3>
+        <p>Prioritas pesanan dan dukungan biaya operasional. Pembayaran belum dibuka — daftar minat dulu, tanpa biaya.</p>
+        <a href="#daftar" class="btn btn-primary" data-ga="pilih_langganan">Daftar minat</a>
       </div>
     </div>
     <p class="hero-note">
-      Pembayaran diproses oleh Midtrans. Pemilik website menerima notifikasi pendaftaran
-      lewat Formspree setelah pembayaran berhasil.
+      Untuk sementara semua pendaftaran gratis. Data pendaftar masuk ke pemilik
+      website lewat Formspree.
     </p>
   </div>
 </section>
@@ -591,9 +588,9 @@
     -->
     <div class="form-box reveal" style="margin-bottom:20px">
       <p style="font-size:14px; color:var(--abu); margin:0">
-        <strong>Untuk paket berbayar:</strong> isi form ini, lalu halaman pembayaran
-        Midtrans akan muncul (QRIS / transfer / e-wallet). Setelah berhasil, data kamu
-        otomatis masuk ke pemilik website.
+        <strong>Untuk sementara semua paket gratis.</strong> Isi form ini untuk masuk
+        daftar tunggu atau menyatakan minat pada paket berbayar. Data langsung masuk
+        ke pemilik website lewat Formspree.
       </p>
     </div>
     <div class="form-box reveal">
@@ -627,10 +624,10 @@
           <select id="paket" name="paket" required>
             <option value="">— Pilih —</option>
             <option value="gratis">Gratis — daftar tunggu</option>
-            <option value="prioritas">Kartu Langganan (bayar via Midtrans)</option>
-            <option value="dukung">Dukung KantinKilat (via Midtrans)</option>
+            <option value="minat_langganan">Tertarik Kartu Langganan — kabari saat dibuka</option>
+            <option value="dukung">Dukung KantinKilat — kabari saat dibuka</option>
           </select>
-          <small>Paket berbayar memakai Midtrans. Setelah bayar, kamu otomatis terdaftar.</small>
+          <small>Paket berbayar belum dibuka. Pilih "tertarik" kalau mau dikabari lebih dulu.</small>
         </div>
         <button type="submit" class="btn btn-primary" data-ga="form_submit">Daftar Sekarang</button>
         <div class="form-msg" id="formMsg"></div>
@@ -651,21 +648,6 @@
     </div>
   </div>
 </footer>
-
-<!-- ============================================================
-     KONFIGURASI MIDTRANS — WAJIB diisi pemilik sebelum paket berbayar aktif
-     - Client Key: publik, ambil di Midtrans Dashboard > Settings > Access Keys
-     - isProduction: false = sandbox (tes), true = produksi (uang asli)
-     - harga: CONTOH, ubah sesuai keputusan pemilik
-     ============================================================ -->
-<script>
-window.HekaPay = {
-  clientKey: 'ISI_CLIENT_KEY_MIDTRANS_ANDA',
-  isProduction: false,
-  harga: { prioritas: 10000, dukung: 5000 },
-  namaPaket: { prioritas: 'KantinKilat Kartu Langganan', dukung: 'Dukung KantinKilat' }
-};
-</script>
 
 <script>
 /* ============================================================
@@ -754,7 +736,7 @@ document.addEventListener('click', function (e) {
   function kirimKePemilik(orderId, paket) {
     var data = new FormData(form);
     if (orderId) data.append('order_id', orderId);
-    data.append('status_pembayaran', paket === 'gratis' ? 'tidak_berlaku' : 'berhasil');
+    data.append('status_pembayaran', 'belum_berlaku');
 
     return fetch(form.action, {
       method: 'POST',
@@ -767,68 +749,10 @@ document.addEventListener('click', function (e) {
         form_name: 'daftar_kantinkilat',
         peran: data.get('peran') || 'tidak_diisi',
         paket: paket,
-        order_id: orderId || 'gratis'
+        order_id: orderId || 'tidak_ada'
       });
       tampilPesan('ok', 'Berhasil! Data kamu sudah masuk. Kami akan hubungi lewat email/WA.');
       form.reset();
-    });
-  }
-
-  function muatSnap(clientKey, isProduction) {
-    return new Promise(function (resolve, reject) {
-      if (typeof window.snap !== 'undefined') return resolve();
-      if (!clientKey || clientKey.indexOf('ISI_CLIENT_KEY') === 0) {
-        return reject(new Error('client_key_belum_diisi'));
-      }
-      var s = document.createElement('script');
-      s.src = isProduction
-        ? 'https://app.midtrans.com/snap/snap.js'
-        : 'https://app.sandbox.midtrans.com/snap/snap.js';
-      s.setAttribute('data-client-key', clientKey);
-      s.onload = resolve;
-      s.onerror = reject;
-      document.head.appendChild(s);
-    });
-  }
-
-  function bayarLaluKirim(paket) {
-    var cfg = window.HekaPay || {};
-    var nama = (document.getElementById('nama') || {}).value || '';
-    var email = (document.getElementById('email') || {}).value || '';
-    tampilPesan('ok', 'Menyiapkan pembayaran Midtrans...');
-    track('checkout_start', { event_category: 'pembayaran', paket: paket });
-
-    fetch('/api/checkout', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ nama: nama, email: email, paket: paket })
-    }).then(function (r) { return r.json(); }).then(function (d) {
-      if (!d.token) throw new Error(d.error || 'gateway_gagal');
-      return muatSnap(cfg.clientKey, cfg.isProduction).then(function () {
-        window.snap.pay(d.token, {
-          onSuccess: function () {
-            track('pembayaran_success', {
-              event_category: 'pembayaran',
-              paket: paket,
-              order_id: d.order_id
-            });
-            kirimKePemilik(d.order_id, paket).catch(function () {
-              tampilPesan('err', 'Pembayaran berhasil, tapi notifikasi gagal. Simpan order ID: ' + d.order_id);
-            });
-          },
-          onPending: function () {
-            tampilPesan('err', 'Pembayaran menunggu konfirmasi. Order ID: ' + d.order_id);
-          },
-          onError: function () {
-            track('pembayaran_error', { event_category: 'pembayaran', paket: paket });
-            tampilPesan('err', 'Pembayaran gagal. Coba lagi.');
-          },
-          onClose: function () { tampilPesan('err', 'Jendela pembayaran ditutup. Belum terdaftar.'); }
-        });
-      });
-    }).catch(function (err) {
-      track('pembayaran_error', { event_category: 'pembayaran', paket: paket, reason: err.message });
-      tampilPesan('err', 'Pembayaran belum tersedia. Hubungi pemilik website. (Midtrans belum dikonfigurasi)');
     });
   }
 
@@ -847,13 +771,9 @@ document.addEventListener('click', function (e) {
       paket: paket
     });
 
-    if (paket === 'gratis') {
-      kirimKePemilik(null, paket).catch(function () {
-        tampilPesan('err', 'Gagal mengirim. Coba lagi sebentar lagi.');
-      });
-      return;
-    }
-    bayarLaluKirim(paket);
+    kirimKePemilik(null, paket).catch(function () {
+      tampilPesan('err', 'Gagal mengirim. Coba lagi sebentar lagi.');
+    });
   });
 })();
 

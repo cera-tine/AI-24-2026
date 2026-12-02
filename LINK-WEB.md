@@ -2,14 +2,15 @@
 
 | Web | URL live | Status |
 |---|---|---|
-| **LombaLink** | https://lombalink-ten.vercel.app | Live, tapi **masih versi lama** |
-| **KantinKilat** | https://kantinkilat.vercel.app | Live, tapi **masih versi lama** |
+| **LombaLink** | https://lombalink-ten.vercel.app | ✅ Live, GA4 + Formspree + daftar minat |
+| **KantinKilat** | https://kantinkilat.vercel.app | ✅ Live, GA4 + Formspree + daftar minat |
 
-⚠️ Kedua URL saat ini masih menayangkan kode placeholder
-(`G-XXXXXXXXXX` dan `GANTI-DENGAN-ENDPOINT-KAMU`), karena deploy dulunya
-lewat CLI, bukan Git integration.
+Tidak ada lagi placeholder `G-XXXXXXXXXX` / `GANTI-DENGAN-ENDPOINT` di
+atribut aktif. Tes submit form live 2 Des 2026 berhasil (HTTP 200 + pesan
+sukses + submission Formspree masuk). Detail: `HASIL-TES-LIVE.md`.
 
-**Jangan bagikan ke IG/WA sebelum deploy ulang + tes selesai.**
+**Link siap dibagikan.** Sebelum hitung pendaftar, hapus/arsipkan 2 data uji
+per form di Formspree.
 
 ---
 
@@ -33,15 +34,16 @@ Root Directory `Heka/web-lombalink` dan `Heka/web-kantinkilat`.
 
 ---
 
-## Setelah deploy
+## Setelah deploy / tes berkala
 
 1. Buka web → **Ctrl+U** → **Ctrl+F**, cari:
    - LombaLink: `G-SPZGCQJBNF` dan `myewvvlq`
    - KantinKilat: `G-CMEZGER79N` dan `mqpqjjwj`
-2. GA4 → Realtime → harus muncul **1 user** + event klik
-3. Isi form → pesan hijau + email notifikasi masuk
-4. Update tabel URL di atas kalau alamatnya berubah
-5. Baru posting caption IG dengan UTM (lihat `video-promosi/caption-ig.md`)
+2. GA4 → Realtime → cek **1 user** + event `form_success`
+3. Isi form → pesan hijau + cek inbox `altzefaka@gmail.com`
+4. Tes tampilan di HP
+5. Update tabel URL di atas kalau alamatnya berubah
+6. Baru posting caption IG dengan UTM (lihat `video-promosi/caption-ig.md`)
 
 ---
 

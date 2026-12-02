@@ -1,8 +1,12 @@
 # Panduan Midtrans — LombaLink & KantinKilat
 
-Aturan lama "tanpa payment gateway" **dicabut 30 Nov 2026** karena dosen
-mewajibkan gateway. Implementasi: **Midtrans Snap** + Vercel serverless
-function `api/checkout.js`. Tetap HTML satu file, **bukan Next.js**.
+> **STATUS: DITUNDA (2 Des 2026).** Web live sekarang memakai **mode daftar
+> minat**; Midtrans tidak dipanggil. Panduan ini disimpan untuk nanti kalau
+> gateway mau diaktifkan. Jangan isi key/aktifkan sebelum siap tes sandbox.
+
+Aturan lama "tanpa payment gateway" sempat dicabut 30 Nov 2026, lalu
+implementasi **ditunda** 2 Des 2026. Kode: **Midtrans Snap** + Vercel
+serverless function `api/checkout.js`. Tetap HTML satu file, **bukan Next.js**.
 
 ## 1) Yang harus diisi pemilik
 

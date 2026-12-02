@@ -103,19 +103,18 @@ dan kamu replace all, dua-duanya bisa ketuker. Ganti per baris.
 
 | Web | File | Baris sekarang | Endpoint aktif |
 |---|---|---|---|
-| LombaLink | `web-lombalink/index.html` | **575** | `https://formspree.io/f/myewvvlq` |
-| KantinKilat | `web-kantinkilat/index.html` | **601** | `https://formspree.io/f/mqpqjjwj` |
+| LombaLink | `web-lombalink/index.html` | **572** | `https://formspree.io/f/myewvvlq` |
+| KantinKilat | `web-kantinkilat/index.html` | **598** | `https://formspree.io/f/mqpqjjwj` |
 
 Tidak ada yang perlu diganti lagi di `action`. Field paket ada di baris
-**603**/**627**, konfigurasi Midtrans di **641**/**662**, dan pemanggilan
-`/api/checkout` di **782**/**801**.
+**600**/**624**. Midtrans **tidak dipanggil** di HTML live (ditunda); file
+`web-*/api/checkout.js` masih disimpan untuk nanti.
 
-**Catatan:** string `GANTI-DENGAN-ENDPOINT` sengaja tetap ada di komentar
-dan safety-check (`818`/`837`), tapi **bukan placeholder aktif**. Kalau
-tiba-tiba muncul pesan "Form belum tersambung", berarti `action` berubah,
-bukan karena komentar.
+**Catatan:** string `GANTI-DENGAN-ENDPOINT` sengaja tetap ada di safety-check
+(`742`/`761`), tapi **bukan placeholder aktif**. Kalau tiba-tiba muncul pesan
+"Form belum tersambung", berarti `action` berubah, bukan karena komentar.
 
-Untuk alur berbayar, lihat `PANDUAN-MIDTRANS.md`.
+Untuk alur berbayar (nanti), lihat `PANDUAN-MIDTRANS.md`.
 
 ### 3.3 Tes Formspree
 

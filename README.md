@@ -12,28 +12,31 @@ Buka folder itu di OpenCode, lalu paste isi `PROMPT-LANJUTAN.md`.
 
 ---
 
-## Status singkat (30 Nov 2026)
+## Status singkat (2 Des 2026)
 
 | Hal | Status |
 |---|---|
-| Web LombaLink | ✅ Selesai — `web-lombalink/index.html` |
-| Web KantinKilat | ✅ Selesai — `web-kantinkilat/index.html` |
+| Web LombaLink | ✅ Live — https://lombalink-ten.vercel.app |
+| Web KantinKilat | ✅ Live — https://kantinkilat.vercel.app |
 | GA4 (2 property terpisah) | ✅ `G-SPZGCQJBNF` / `G-CMEZGER79N` |
 | Formspree (2 form terpisah) | ✅ `/f/myewvvlq` / `/f/mqpqjjwj` |
-| Midtrans Snap + `/api/checkout` | ✅ Kode terpasang, **key belum diisi** |
+| Submit form live | ✅ HTTP 200 + pesan sukses + submission masuk |
+| Monetisasi | ✅ Mode **daftar minat** (belum bayar) |
+| Midtrans | ⏸ **Ditunda** — kode tidak dipanggil live |
 | Docx cara kerja & keuntungan | ✅ `CARA-KERJA-WEBSITE-DAN-KEUNTUNGAN.docx` |
-| Endpoint Formspree diuji | ✅ HTTP 200, email notifikasi masuk |
-| Deploy Vercel ulang | ⚠️ **Belum** — web live masih versi placeholder |
-| GA4 Realtime live | ⚠️ Belum diverifikasi |
+| Deploy Vercel | ✅ Selesai, live bukan placeholder lagi |
+| GA4 Realtime dashboard | ⚠️ Belum dicek — browser belum login Google |
+| Email inbox Formspree | ⚠️ Belum dicek — Gmail belum login |
+| Tes tampilan HP | ⚠️ Struktur responsif ada; tes fisik belum |
 | Naskah video promosi | ✅ 2 naskah (28 detik & 25 detik) |
 | Aset visual IG | ✅ 4 PNG 1080×1920 |
 | Caption IG + UTM | ✅ `video-promosi/caption-ig.md` |
 | Chatbot + catatan AI-s | ✅ Disalin ke `AI-s/` dari repo `cera-tine/AI-s` |
 | Render MP4 | ❌ Belum — generator AI error _missing API key_ |
-| Lapor ke Rizki | ⚠️ Belum — tunggu angka `form_success` / submissions |
+| Lapor ke Rizki | ⚠️ Pendaftar nyata masih 0; data uji jangan dihitung |
 
-Detail: `STATUS-GA4.md`. Deploy: `PANDUAN-DEPLOY-ULANG.md`.
-Link live: `LINK-WEB.md`.
+Detail tes: `HASIL-TES-LIVE.md`. Detail GA4: `STATUS-GA4.md`.
+Deploy: `PANDUAN-DEPLOY-ULANG.md`. Link live: `LINK-WEB.md`.
 
 ---
 
@@ -45,10 +48,11 @@ AI-24-2026/
 ├── MULAI-DI-LAPTOP-BARU.md         ← 3 langkah cepat
 ├── KONTEKS.md                      ← tugas, keputusan, konteks lengkap
 ├── PROMPT-LANJUTAN.md              ← prompt siap paste ke OpenCode
-├── STATUS-GA4.md                   ← status GA4 + Formspree + Midtrans
+├── STATUS-GA4.md                   ← status GA4 + Formspree
+├── HASIL-TES-LIVE.md               ← hasil tes form/GA4/HP 2 Des 2026
 ├── PANDUAN-DEPLOY-ULANG.md         ← deploy Vercel lewat Edge
 ├── PANDUAN-GA4-FORMSPREE-VERCEL.md ← panduan GA4/Formspree
-├── PANDUAN-MIDTRANS.md             ← isi key & tes pembayaran
+├── PANDUAN-MIDTRANS.md             ← DITUNDA: panduan gateway untuk nanti
 ├── CARA-KERJA-WEBSITE-DAN-KEUNTUNGAN.docx ← docx untuk owner/dosen
 ├── CARA-KERJA-WEBSITE-DAN-KEUNTUNGAN.md   ← versi markdown
 ├── LANGKAH-BIKIN-GA4.md            ← cara bikin 2 property GA4
@@ -87,26 +91,26 @@ Catatan:
 **80%** dari **350 mahasiswa** FILKOM UB, **48%** kesulitan cari magang relevan,
 **antri 12 menit**, istirahat **15 menit**.
 
-Jangan mengarang angka baru. Payment gateway **Midtrans wajib** (aturan lama
-"tanpa gateway" sudah dicabut karena dosen mewajibkan). Server Key hanya di env
-Vercel, jangan di-commit. Jangan pindah ke Next.js.
+Jangan mengarang angka baru. Payment gateway **Midtrans ditunda** (2 Des 2026);
+live memakai mode daftar minat. Server Key hanya di env Vercel, jangan
+di-commit. Jangan pindah ke Next.js.
 
 ---
 
 ## Pertanyaan yang sering muncul
 
 **Q: GA4-nya sudah jalan?**
-A: Kodenya sudah terpasang dan benar (2 ID terpisah). Yang belum adalah
-verifikasi **Realtime** setelah deploy ulang. Cek `STATUS-GA4.md`.
+A: Kodenya aktif di live dan event sudah masuk `dataLayer`. Yang belum:
+verifikasi **Realtime** di dashboard (butuh login Google). Cek `STATUS-GA4.md`.
 
 **Q: Formspree sudah tersambung?**
-A: Sudah. Endpoint diuji HTTP 200 dan email notifikasi masuk yang belum
-adalah tes submit dari web yang sudah di-deploy ulang.
+A: Sudah. Submit form dari web live diuji 2 Des 2026: HTTP 200, pesan sukses,
+submission masuk. Yang belum: cek inbox email `altzefaka@gmail.com`.
 
 **Q: Bisa deploy dari repo aku sendiri?**
-A: Bisa, dan ini yang disarankan. Import `cera-tine/AI-24-2026` di Vercel,
-branch `main`, Root Directory `web-lombalink` / `web-kantinkilat`.
+A: Bisa, dan ini yang dipakai. `cera-tine/AI-24-2026`, branch `main`,
+Root Directory `web-lombalink` / `web-kantinkilat`.
 
-**Q: Kenapa web live masih placeholder?**
-A: Deploy lama lewat CLI. Push ke GitHub tidak otomatis redeploy.
-Ikuti `PANDUAN-DEPLOY-ULANG.md`.
+**Q: Web live masih placeholder?**
+A: Tidak. Per 2 Des 2026 live sudah memakai GA4 + Formspree asli dan lolos
+tes submit. Lihat `HASIL-TES-LIVE.md`.

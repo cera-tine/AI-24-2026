@@ -6,10 +6,11 @@ Dua URL yang sudah live:
 - https://lombalink-ten.vercel.app
 - https://kantinkilat.vercel.app
 
-Masih menayangkan **kode lama** (GA4 & Formspree placeholder). Deploy dulunya
-lewat CLI, jadi push ke GitHub tidak otomatis mengubah web.
+Per 2 Des 2026 keduanya **sudah memakai kode terbaru** (GA4 asli + Formspree
+asli + mode daftar minat), sudah diuji submit form dan lolos. Panduan ini
+disimpan untuk kalau nanti perlu deploy ulang setelah ada perubahan.
 
-**Jangan bagikan link ke IG/WA sebelum selesai.**
+**Link sudah siap dibagikan.**
 
 ---
 
@@ -61,7 +62,8 @@ Fork kamu `cera-tine/Kelompok-2-AI` sudah berisi branch perbaikan:
 | Production Branch | **`heka-fix-ga4-formspree`** ⚠️ |
 | Root Directory | `Heka/web-lombalink` / `Heka/web-kantinkilat` |
 
-Branch `main` di fork masih placeholder — jangan dipakai.
+Branch `main` di fork masih placeholder — jangan dipakai. Repo kanonik tetap
+`cera-tine/AI-24-2026` branch `main`.
 
 Repo asli `RizkiBSD/Kelompok-2-AI` belum bisa di-import kalau Vercel GitHub App
 belum diberi izin oleh Rizki. Untuk deploy, fork cukup.

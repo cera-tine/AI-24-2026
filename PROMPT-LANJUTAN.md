@@ -12,45 +12,40 @@ sudah ada di sana.
 
 Ringkasnya:
 - Aku pegang 2 konsep: LombaLink (skor 4,30) dan KantinKilat (skor 3,75).
-- Kedua web sudah jadi landing page 1 file HTML di folder web-lombalink/
-  dan web-kantinkilat/ repo ini.
+- Kedua web sudah live:
+  https://lombalink-ten.vercel.app
+  https://kantinkilat.vercel.app
 - GA4 SUDAH terpasang: LombaLink G-SPZGCQJBNF, KantinKilat G-CMEZGER79N
   (2 property terpisah di Account Bantu Gambar).
-- Formspree SUDAH terpasang: /f/myewvvlq dan /f/mqpqjjwj. Endpoint sudah
-  diuji HTTP 200 dan email notifikasi masuk.
-- Midtrans Snap + `/api/checkout.js` sudah dipasang di kedua web (dosen
-  mewajibkan gateway). Key belum diisi: isi `clientKey` di HTML dan
-  `MIDTRANS_SERVER_KEY` di env Vercel. Lihat `PANDUAN-MIDTRANS.md`.
+- Formspree SUDAH terpasang: /f/myewvvlq dan /f/mqpqjjwj. Submit form live
+  sudah diuji 2 Des 2026: HTTP 200 + pesan sukses + submission masuk.
+- Monetisasi sekarang **mode daftar minat** (belum bayar). Midtrans **ditunda**;
+  jangan setup/aktifkan Midtrans dulu.
 - Docx cara kerja + cara owner dapat uang: `CARA-KERJA-WEBSITE-DAN-KEUNTUNGAN.docx`.
 - Naskah video, caption IG + UTM, dan 4 PNG 1080x1920 juga sudah selesai.
 - Chatbot + catatan riset pribadi dari repo `cera-tine/AI-s` sudah disalin
   ke folder `AI-s/` di repo ini. Tidak perlu clone repo `AI-s` lagi.
-- Web live (lombalink-ten.vercel.app & kantinkilat.vercel.app) MASIH versi
-  lama/placeholder karena deploy dulunya lewat CLI, bukan Git integration.
+- Hasil tes lengkap: `HASIL-TES-LIVE.md`.
 
 Yang belum selesai, kerjakan sesuai urutan:
-1. Isi Midtrans: `MIDTRANS_SERVER_KEY` di env Vercel kedua project; `clientKey`
-   di `web-lombalink/index.html` baris 642 dan `web-kantinkilat/index.html`
-   baris 662; samakan `isProduction` dan harga (lihat `PANDUAN-MIDTRANS.md`).
-2. Deploy ulang dari browser Microsoft Edge (tanpa terminal). Import repo
-   cera-tine/AI-24-2026, branch main, Root Directory web-lombalink lalu
-   web-kantinkilat, Framework Preset Other, Build Command & Output kosong.
-3. Cek Ctrl+U: harus ada G-SPZGCQJBNF+myewvvlq / G-CMEZGER79N+mqpqjjwj.
-4. Tes form gratis: pesan hijau + email Formspree. Tes paket berbayar di
-   sandbox Midtrans: Snap muncul, bayar sukses, `order_id` masuk ke Formspree,
-   GA4 dapat `checkout_start`/`pembayaran_success`/`form_success`.
-5. Cek tampilan HP. Setelah lolos, baru share link.
-6. Render MP4 dari naskah di video-promosi/ (generator AI gagal - missing API key).
-7. Lapor ke Rizki pakai angka `form_success` nyata. Format di
+1. Login Google Analytics di browser, buka Realtime, cek 1 user +
+   event `form_success` untuk kedua property.
+2. Login Gmail `altzefaka@gmail.com`, cek email notifikasi Formspree
+   (termasuk Spam/Promotions).
+3. Tes tampilan di HP: section paket, form, tombol, keyboard.
+4. Hapus/arsipkan 2 submission uji per form di Formspree supaya hitungan
+   pendaftar bersih. Pendaftar nyata saat ini 0.
+5. Render MP4 dari naskah di video-promosi/ (generator AI gagal - missing API key).
+6. Lapor ke Rizki pakai angka `form_success` nyata. Format di
    `video-promosi/caption-ig.md`.
 
 Aturan:
 - Jawab Bahasa Indonesia, singkat, konkret.
 - Kalau ada kode yang diganti, sebut path file + nomor barisnya.
 - Jangan pasang ulang GA4/Formspree yang sudah benar.
-- Payment gateway Midtrans **wajib** (aturan lama "jangan gateway" dicabut,
-  dosen mewajibkan). Jangan pindah ke Next.js, jangan mengembalikan
-  file/folder yang sengaja dihapus (mis. folder Anshar).
+- Midtrans **ditunda** — jangan aktifkan/setup gateway dulu. Jangan pindah
+  ke Next.js, jangan mengembalikan file/folder yang sengaja dihapus
+  (mis. folder Anshar).
 - Angka yang boleh dipakai: 80%, 350 mahasiswa, 48%, antri 12 menit,
   istirahat 15 menit. Jangan mengarang angka baru.
 - Kalau butuh info tambahan, tanya satu per satu, jangan sekaligus.
@@ -61,13 +56,13 @@ Aturan:
 ## Versi singkat (kalau chat-nya terbatas)
 
 ```text
-Baca README.md + KONTEKS.md + STATUS-GA4.md + PANDUAN-DEPLOY-ULANG.md dulu.
-Aku = Heka, Kelompok 2 AI 2026. Repo ini punyaku. GA4 (G-SPZGCQJBNF /
-G-CMEZGER79N) dan Formspree (/f/myewvvlq / /f/mqpqjjwj) SUDAH terpasang,
-naskah + caption + 4 PNG juga selesai. Yang belum: deploy ulang Vercel
-lewat Edge dari repo cera-tine/AI-24-2026 branch main, root web-lombalink
-dan web-kantinkilat; tes Realtime; tes form; render MP4; lapor ke Rizki
-pakai angka form_success. Jawab Bahasa Indonesia, sebut path + baris kalau
-edit kode. Payment gateway Midtrans wajib (aturan lama dicabut), jangan pindah
-ke Next.js, jangan restore file yang kuhapus, jangan karang angka baru.
+Baca README.md + HASIL-TES-LIVE.md + STATUS-GA4.md dulu.
+Aku = Heka, Kelompok 2 AI 2026. Repo ini punyaku. Web live:
+lombalink-ten.vercel.app & kantinkilat.vercel.app. GA4 + Formspree sudah
+terpasang; submit form live sudah lolos. Monetisasi mode daftar minat,
+Midtrans ditunda. Yang belum: cek GA4 Realtime (butuh login), cek inbox
+altzefaka@gmail.com, tes HP, bersihkan data uji Formspree, render MP4,
+lapor ke Rizki pakai angka form_success nyata. Jawab Bahasa Indonesia,
+sebut path + baris kalau edit kode. Jangan aktifkan Midtrans, jangan pindah
+ke Next.js, jangan restore file yang kuhapus, jangan karang angka.
 ```

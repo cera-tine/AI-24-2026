@@ -18,7 +18,8 @@ Buka folder `AI-24-2026` sebagai project, lalu paste isi
 |---|---|
 | `README.md` | Status terkini + daftar isi |
 | `STATUS-GA4.md` | GA4 & Formspree sudah terpasang, posisi baris |
-| `PANDUAN-MIDTRANS.md` | Isi key Midtrans & tes pembayaran |
+| `HASIL-TES-LIVE.md` | Hasil tes form/GA4/HP 2 Des 2026 |
+| `PANDUAN-MIDTRANS.md` | Panduan gateway — **DITUNDA**, simpan untuk nanti |
 | `CARA-KERJA-WEBSITE-DAN-KEUNTUNGAN.docx` | Docx cara kerja + cara owner dapat uang |
 | `PANDUAN-DEPLOY-ULANG.md` | Deploy Vercel lewat Microsoft Edge |
 | `LINK-WEB.md` | URL live + cara cek hasil deploy |
@@ -43,11 +44,14 @@ Framework Preset **Other**, Build Command & Output Directory **kosong**.
 
 ## Yang belum selesai
 
-1. Isi Midtrans key (Client Key di HTML, Server Key di env Vercel)
-2. Deploy ulang (web live masih placeholder)
-3. Tes GA4 Realtime + submit form + tes pembayaran sandbox
-4. Render MP4 dari naskah
-5. Lapor jumlah pendaftar ke Rizki
+1. Cek GA4 Realtime (login Google) — pastikan 1 user + `form_success`
+2. Cek inbox `altzefaka@gmail.com` untuk email Formspree
+3. Tes tampilan di HP
+4. Hapus/arsipkan data uji Formspree (pendaftar nyata = 0)
+5. Render MP4 dari naskah
+6. Lapor jumlah pendaftar nyata ke Rizki
+
+Catatan: Midtrans **ditunda** — jangan isi key/aktifkan gateway dulu.
 
 ---
 

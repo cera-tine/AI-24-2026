@@ -2,15 +2,17 @@
 
 Panduan singkat mengubah, mengedit manual, men-deploy ke Vercel, dan memasang GA4.
 
-> ## ✅ STATUS TERKINI (30 Nov 2026) — baca ini dulu
+> ## ✅ STATUS TERKINI (2 Des 2026) — baca ini dulu
 >
 > **Bagian 2 dan 3 di bawah ini sudah basi.** Jangan pasang GA4/Formspree ulang.
 >
+> - Live: **https://kantinkilat.vercel.app** — sudah lolos tes submit form
 > - GA4 KantinKilat: `G-CMEZGER79N` — `index.html` **baris 12 & 17**
-> - Formspree KantinKilat: `/f/mqpqjjwj` — `index.html` **baris 555**
+> - Formspree KantinKilat: `/f/mqpqjjwj` — `index.html` **baris 598**
+> - Mode monetisasi: **daftar minat**; Midtrans **ditunda**, tidak dipanggil
 > - Deploy: import **`cera-tine/AI-24-2026`**, branch **`main`**, Root Directory
 >   **`web-kantinkilat`**, Framework **Other**, Build/Output **kosong**
-> - Detail: `../STATUS-GA4.md` dan `../PANDUAN-DEPLOY-ULANG.md`
+> - Detail: `../HASIL-TES-LIVE.md`, `../STATUS-GA4.md`, `../PANDUAN-DEPLOY-ULANG.md`
 >
 > Path lama `TUGAS BERSAMA/web-*` dan `RizkiBSD/Kelompok-2-AI` tidak dipakai lagi.
 
