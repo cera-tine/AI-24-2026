@@ -10,7 +10,8 @@ cd AI-24-2026
 git pull origin main
 ```
 
-Commit terbaru yang harus muncul: **`4429d05`** (cek dengan `git log --oneline -1`).
+Commit terbaru saat dokumen ini ditulis: **`6d3653b`** (kalau ada yang lebih
+baru, pakai yang terbaru — cek dengan `git log --oneline -1`).
 
 Kalau folder belum ada:
 
@@ -51,7 +52,7 @@ Buka folder `AI-24-2026` sebagai project, lalu paste isi
 
 | Repo | Commit terakhir | Isi |
 |---|---|---|
-| `cera-tine/AI-24-2026` | `4429d05` | Repo utama Heka |
+| `cera-tine/AI-24-2026` | `6d3653b` (atau lebih baru) | Repo utama Heka |
 | `RizkiBSD/Kelompok-2-AI` | `10f5c7c` | Folder `Heka/` sudah ikut diperbarui |
 
 Di PC, kalau folder `Kelompok-2-AI` juga ada:
