@@ -3,10 +3,13 @@
 **Dibuat: 2 Des 2026** · Status: **akun sudah dibuat**, 0 post, 0 follower.
 Tinggal isi profil + mulai posting.
 
-| Akun | Username | Kondisi (2 Des) |
+| Akun | Username | Kondisi (2 Des, dicek ulang) |
 |---|---|---|
-| LombaLink | `@lomba.link` | Ada, nama tampilan kosong, 0 post |
-| KantinKilat | `@kantinkilat` | Ada, nama tampilan kosong, 0 post |
+| LombaLink | `@lomba.link` | ✅ Nama, bio, link UTM, foto profil terpasang · 0 post |
+| KantinKilat | `@kantinkilat` | ✅ Nama, bio, link UTM, foto profil terpasang · 0 post |
+
+Yang belum bisa dicek dari luar (login): status **Creator** dan **2FA**.
+Cek sendiri di aplikasi.
 
 ---
 
@@ -139,8 +142,9 @@ karena tiap akun sudah punya link sendiri. Simpan saja untuk nanti.
 
 ## 6. Checklist
 
-- [ ] `@lomba.link` — nama, foto, bio, link, Creator
-- [ ] `@kantinkilat` — nama, foto, bio, link, Creator
+- [x] `@lomba.link` — nama, foto, bio, link
+- [x] `@kantinkilat` — nama, foto, bio, link
+- [ ] Creator mode aktif di dua akun (cek di aplikasi)
 - [ ] 2FA aktif di dua akun + kode cadangan disimpan
 - [ ] Post #1 terbit di dua akun
 - [ ] Link bio diklik → web terbuka → `form_success` bisa terjadi
