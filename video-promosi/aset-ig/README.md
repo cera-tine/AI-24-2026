@@ -1,6 +1,7 @@
-# Aset Visual Instagram (4 file, siap upload)
+# Aset Visual Instagram (6 file, siap upload)
 
-Semua aset ada di folder ini. Ukuran **1080 × 1920 px** (9:16, standar IG Feed & Story).
+Semua aset ada di folder ini. Feed/Story **1080 × 1920 px** (9:16), foto profil
+**1080 × 1080 px** (1:1).
 
 | File | Untuk | Isi |
 |---|---|---|
@@ -8,6 +9,8 @@ Semua aset ada di folder ini. Ukuran **1080 × 1920 px** (9:16, standar IG Feed 
 | `kantinkilat-feed-12menit.png` | Feed IG | Angka 12 menit + 3 langkah |
 | `lombalink-story.png` | Story IG | Hook + area kosong untuk stiker |
 | `kantinkilat-story.png` | Story IG | Hook + area kosong untuk stiker |
+| `profil-lombalink.png` | Foto profil (1:1) | Monogram "LL" putih di biru `#2563eb` |
+| `profil-kantinkilat.png` | Foto profil (1:1) | Monogram "KK" putih di oranye `#ea580c` |
 
 File `.html` adalah sumbernya (bisa diedit & di-render ulang, lihat bawah).
 

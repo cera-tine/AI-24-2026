@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1080px; overflow: hidden; }
+  body {
+    display: grid;
+    place-items: center;
+    background: #ea580c;
+    font-family: 'Segoe UI', Arial, sans-serif;
+  }
+  .cincin {
+    width: 880px; height: 880px;
+    border-radius: 50%;
+    background: #c2410c;
+    display: grid;
+    place-items: center;
+    position: relative;
+  }
+  .mono {
+    color: #fff;
+    font-size: 420px;
+    font-weight: 800;
+    letter-spacing: -0.06em;
+    line-height: 1;
+    padding-right: 0.06em;
+  }
+  .glyph {
+    position: absolute;
+    bottom: 178px;
+    width: 0; height: 0;
+    border-left: 44px solid transparent;
+    border-right: 44px solid transparent;
+    border-top: 132px solid #fff;
+  }
+</style>
+</head>
+<body>
+  <div class="cincin">
+    <div class="mono">KK</div>
+    <div class="glyph" aria-hidden="true"></div>
+  </div>
+</body>
+</html>
