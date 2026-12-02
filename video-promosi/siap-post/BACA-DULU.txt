@@ -1,0 +1,34 @@
+BAHAN POST INSTAGRAM — siap upload
+Update: 2 Des 2026
+
+GAMBAR ADA DI FOLDER SEBELAH
+Gambar tidak diduplikasi di sini supaya repo tidak bengkak. Ambil dari:
+
+  ..\aset-ig\lombalink-feed-80persen.png   -> Post #1 @lomba.link
+  ..\aset-ig\kantinkilat-feed-12menit.png  -> Post #1 @kantinkilat
+  ..\aset-ig\lombalink-story.png           -> Story LombaLink
+  ..\aset-ig\kantinkilat-story.png         -> Story KantinKilat
+  ..\aset-ig\profil-lombalink.png          -> Foto profil @lomba.link
+  ..\aset-ig\profil-kantinkilat.png        -> Foto profil @kantinkilat
+
+CARA PAKAI
+1. Kirim gambar ke HP (WhatsApp "pesan ke diri sendiri", Telegram, atau
+   buka lewat aplikasi OneDrive karena folder proyek ada di OneDrive).
+2. Buka aplikasi Instagram di HP.
+3. Post #1 @lomba.link    -> lombalink-feed-80persen.png  + caption-lombalink.txt
+   Post #1 @kantinkilat   -> kantinkilat-feed-12menit.png + caption-kantinkilat.txt
+4. Caption: copy semua teks di file .txt, tempel di kolom caption.
+
+ISI FOLDER INI
+caption-lombalink.txt     Caption + hashtag LombaLink
+caption-kantinkilat.txt   Caption + hashtag KantinKilat
+BACA-DULU.txt             File ini
+
+CATATAN
+- Video Reels (28 & 25 detik) BELUM ada file MP4-nya. Naskahnya ada di
+  video-promosi/naskah-lombalink.md dan naskah-kantinkilat.md; rekam/render
+  dulu baru bisa posting Reels.
+- Angka yang dipakai hanya: 80%, 350 mahasiswa, 48%, antri 12 menit,
+  istirahat 15 menit. Jangan ganti.
+- Jangan posting dua produk di satu akun. Akunnya sudah terpisah.
+- Link bio sudah ber-UTM; jangan diganti dengan link tanpa UTM.

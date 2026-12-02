@@ -24,6 +24,11 @@ Ringkasnya:
   atau aktifkan gateway kecuali aku minta lagi. Lihat `PANDUAN-MIDTRANS.md`.
 - Docx cara kerja + cara owner dapat uang: `CARA-KERJA-WEBSITE-DAN-KEUNTUNGAN.docx`.
 - Naskah video, caption IG + UTM, dan 4 PNG 1080x1920 juga sudah selesai.
+- Akun Instagram SUDAH dibuat: `@lomba.link` dan `@kantinkilat`. Nama, bio,
+  foto profil, dan link bio ber-UTM sudah terpasang; **0 post**. Bahan post #1
+  ada di `video-promosi/siap-post/` (caption .txt), gambarnya di
+  `video-promosi/aset-ig/`. Status Creator & 2FA belum dicek (butuh login).
+  Panduan: `video-promosi/PAKET-INSTAGRAM.md`.
 - Chatbot + catatan riset pribadi dari repo `cera-tine/AI-s` sudah disalin
   ke folder `AI-s/` di repo ini. Tidak perlu clone repo `AI-s` lagi.
 - Hasil tes lengkap: `HASIL-TES-LIVE.md`.
@@ -36,7 +41,8 @@ Yang belum selesai, kerjakan sesuai urutan:
 3. Tes tampilan di HP: section paket, form, tombol, keyboard.
 4. Hapus/arsipkan 2 submission uji per form di Formspree supaya hitungan
    pendaftar bersih. Pendaftar nyata saat ini 0.
-5. Share link + caption IG dengan UTM setelah HP lolos.
+5. Posting #1 di `@lomba.link` dan `@kantinkilat` (caption di
+   `video-promosi/siap-post/`), lalu Story dengan stiker tautan ber-UTM.
 6. Render MP4 dari naskah di video-promosi/ (generator AI gagal - missing API key).
 7. Lapor ke Rizki pakai angka `form_success` nyata. Format di
    `video-promosi/caption-ig.md`.

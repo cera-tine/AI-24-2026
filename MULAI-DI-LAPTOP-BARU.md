@@ -70,9 +70,41 @@ git pull origin main
 2. Cek inbox `altzefaka@gmail.com` untuk email Formspree
 3. Tes tampilan di HP
 4. Hapus/arsipkan data uji Formspree (pendaftar nyata = 0)
-5. Share link + caption IG dengan UTM
-6. Render MP4 dari naskah di `video-promosi/`
-7. Lapor jumlah pendaftar nyata ke Rizki
+5. Posting #1 di dua akun IG (bahan + caption sudah siap, lihat di bawah)
+6. Creator mode + 2FA di dua akun IG (cek di aplikasi HP)
+7. Render MP4 dari naskah di `video-promosi/`
+8. Lapor jumlah pendaftar nyata ke Rizki
+
+---
+
+## Akun Instagram (sudah dibuat 2 Des 2026)
+
+| Akun | Isi yang sudah terpasang |
+|---|---|
+| `@lomba.link` | Nama, bio, foto profil, link bio ber-UTM — **0 post** |
+| `@kantinkilat` | Nama, bio, foto profil, link bio ber-UTM — **0 post** |
+
+Belum bisa dicek dari luar: status Creator & 2FA. Cek di aplikasi HP.
+
+**Bahan post siap upload:** `video-promosi/siap-post/`
+
+| File | Isi |
+|---|---|
+| `caption-lombalink.txt` | Caption + hashtag post #1 LombaLink |
+| `caption-kantinkilat.txt` | Caption + hashtag post #1 KantinKilat |
+| `BACA-DULU.txt` | Urutan upload + aturan |
+
+Gambarnya tidak diduplikasi (biar repo ringan) — ambil dari
+`video-promosi/aset-ig/`:
+
+| Post | Gambar |
+|---|---|
+| #1 @lomba.link | `lombalink-feed-80persen.png` |
+| #1 @kantinkilat | `kantinkilat-feed-12menit.png` |
+| Story LombaLink | `lombalink-story.png` |
+| Story KantinKilat | `kantinkilat-story.png` |
+
+Panduan lengkap: `video-promosi/PAKET-INSTAGRAM.md`
 
 Catatan: tes submit form live **sudah lolos 2 Des 2026** (`HASIL-TES-LIVE.md`).
 

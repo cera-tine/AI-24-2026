@@ -1,0 +1,5 @@
+# Arsip / file besar yang tidak perlu masuk repo
+*.zip
+
+# Salinan gambar untuk upload (sumber aslinya di video-promosi/aset-ig/)
+video-promosi/siap-post/*.png
