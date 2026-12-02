@@ -2,15 +2,18 @@
 
 | Web | URL live | Status |
 |---|---|---|
-| **LombaLink** | https://lombalink-ten.vercel.app | ✅ Live, GA4 + Formspree + daftar minat |
-| **KantinKilat** | https://kantinkilat.vercel.app | ✅ Live, GA4 + Formspree + daftar minat |
+| **LombaLink** | https://lombalink-ten.vercel.app | ✅ Live — GA4 + Formspree asli |
+| **KantinKilat** | https://kantinkilat.vercel.app | ✅ Live — GA4 + Formspree asli |
+
+Mode monetisasi sekarang: **daftar minat** (paket berbayar "segera hadir",
+tanpa pembayaran). Midtrans ditunda sampai diminta lagi.
 
 Tidak ada lagi placeholder `G-XXXXXXXXXX` / `GANTI-DENGAN-ENDPOINT` di
 atribut aktif. Tes submit form live 2 Des 2026 berhasil (HTTP 200 + pesan
 sukses + submission Formspree masuk). Detail: `HASIL-TES-LIVE.md`.
 
 **Link siap dibagikan.** Sebelum hitung pendaftar, hapus/arsipkan 2 data uji
-per form di Formspree.
+per form di Formspree. GA4 Realtime tinggal dicek (butuh login Google).
 
 ---
 

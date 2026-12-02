@@ -1,6 +1,6 @@
 # Status GA4 + Formspree — SUDAH TERPASANG
 
-**Update terakhir: 2 Des 2026**
+**Update terakhir: 2 Des 2026** — Midtrans ditunda, mode "daftar minat".
 
 | Web | GA4 Measurement ID | Formspree | Property GA4 |
 |---|---|---|---|
@@ -18,15 +18,15 @@ tidak disentuh dan tetap terpisah.
 - baris **12**: loader `gtag/js?id=G-SPZGCQJBNF`
 - baris **17**: `gtag('config', 'G-SPZGCQJBNF');`
 - baris **572**: `action="https://formspree.io/f/myewvvlq"`
-- baris **600**: field `paket` (mode daftar minat); **728**: `form_success`
-- Midtrans **tidak dipanggil** di live (ditunda); `api/checkout.js` disimpan untuk nanti
+- baris **600**: field `paket` (mode daftar minat); **728**: `form_success`.
+  Midtrans sudah dilepas; `web-lombalink/api/checkout.js` disimpan untuk nanti.
 
 ### `web-kantinkilat/index.html`
 - baris **12**: loader `gtag/js?id=G-CMEZGER79N`
 - baris **17**: `gtag('config', 'G-CMEZGER79N');`
 - baris **598**: `action="https://formspree.io/f/mqpqjjwj"`
-- baris **624**: field `paket` (mode daftar minat); **747**: `form_success`
-- Midtrans **tidak dipanggil** di live (ditunda); `api/checkout.js` disimpan untuk nanti
+- baris **624**: field `paket` (mode daftar minat); **747**: `form_success`.
+  Midtrans sudah dilepas; `web-kantinkilat/api/checkout.js` disimpan untuk nanti.
 
 > Info lama "baris 13 & 18" dan "Formspree masih placeholder" **sudah tidak
 > berlaku**. String `GANTI-DENGAN-ENDPOINT` sengaja dipertahankan di komentar
@@ -54,14 +54,16 @@ tidak disentuh dan tetap terpisah.
 
 ## Yang MASIH BELUM
 
-- [ ] GA4 Realtime dashboard: login Google, cek 1 user + `form_success`
+- [x] **Deploy ulang Vercel** — live sudah versi terbaru (2 Des 2026)
+- [x] **Submit form di web live** — HTTP 200 + pesan hijau + submission masuk
+- [ ] Konfirmasi GA4 Realtime: login Google, cek 1 user + `form_success`
+  (event sudah terkirim ke `gtag` + collect 204)
 - [ ] Inbox `altzefaka@gmail.com`: cek email notifikasi Formspree
 - [ ] Tes fisik di HP (layout, tombol, keyboard form)
 - [ ] Hapus/arsipkan 2 submission uji per form sebelum hitung pendaftar nyata
 - [ ] Render video MP4 dari naskah (generator AI gagal —_missing API key_)
 - [ ] Lapor ke Rizki pakai angka `form_success` GA4 / Formspree submissions
-- [ ] Midtrans **ditunda**; aktifkan lagi nanti kalau sudah siap
-      (`PANDUAN-MIDTRANS.md`)
+- [ ] **Midtrans: DITUNDA** — jangan isi key dulu. Paket berbayar = daftar minat.
 
 Panduan deploy: `PANDUAN-DEPLOY-ULANG.md`.
 Hasil tes: `HASIL-TES-LIVE.md`.

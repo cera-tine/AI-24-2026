@@ -1,6 +1,18 @@
-# Mulai dari laptop lain (3 langkah)
+# Mulai di PC / laptop lain
 
-## 1. Clone repo milik sendiri
+**Status terakhir: 2 Des 2026** — Midtrans ditunda, kedua web live dengan
+GA4 + Formspree asli dan mode **daftar minat** (tanpa pembayaran).
+
+## 1. Kalau folder repo sudah ada di PC
+
+```powershell
+cd AI-24-2026
+git pull origin main
+```
+
+Commit terbaru yang harus muncul: **`4429d05`** (cek dengan `git log --oneline -1`).
+
+Kalau folder belum ada:
 
 ```powershell
 git clone https://github.com/cera-tine/AI-24-2026.git
@@ -19,7 +31,7 @@ Buka folder `AI-24-2026` sebagai project, lalu paste isi
 | `README.md` | Status terkini + daftar isi |
 | `STATUS-GA4.md` | GA4 & Formspree sudah terpasang, posisi baris |
 | `HASIL-TES-LIVE.md` | Hasil tes form/GA4/HP 2 Des 2026 |
-| `PANDUAN-MIDTRANS.md` | Panduan gateway — **DITUNDA**, simpan untuk nanti |
+| `PANDUAN-MIDTRANS.md` | **Ditunda** — simpan untuk nanti |
 | `CARA-KERJA-WEBSITE-DAN-KEUNTUNGAN.docx` | Docx cara kerja + cara owner dapat uang |
 | `PANDUAN-DEPLOY-ULANG.md` | Deploy Vercel lewat Microsoft Edge |
 | `LINK-WEB.md` | URL live + cara cek hasil deploy |
@@ -28,17 +40,26 @@ Buka folder `AI-24-2026` sebagai project, lalu paste isi
 
 ---
 
-## Kalau cuma mau deploy
+## Link live (sudah versi terbaru)
 
-Buka Microsoft Edge → https://vercel.com → **Add New → Project** →
-import `cera-tine/AI-24-2026`, branch `main`:
+- LombaLink: https://lombalink-ten.vercel.app
+- KantinKilat: https://kantinkilat.vercel.app
 
-| Project | Root Directory |
-|---|---|
-| LombaLink | `web-lombalink` |
-| KantinKilat | `web-kantinkilat` |
+---
 
-Framework Preset **Other**, Build Command & Output Directory **kosong**.
+## Repo yang sudah disinkronkan
+
+| Repo | Commit terakhir | Isi |
+|---|---|---|
+| `cera-tine/AI-24-2026` | `4429d05` | Repo utama Heka |
+| `RizkiBSD/Kelompok-2-AI` | `10f5c7c` | Folder `Heka/` sudah ikut diperbarui |
+
+Di PC, kalau folder `Kelompok-2-AI` juga ada:
+
+```powershell
+cd Kelompok-2-AI
+git pull origin main
+```
 
 ---
 
@@ -48,12 +69,11 @@ Framework Preset **Other**, Build Command & Output Directory **kosong**.
 2. Cek inbox `altzefaka@gmail.com` untuk email Formspree
 3. Tes tampilan di HP
 4. Hapus/arsipkan data uji Formspree (pendaftar nyata = 0)
-5. Render MP4 dari naskah
-6. Lapor jumlah pendaftar nyata ke Rizki
+5. Share link + caption IG dengan UTM
+6. Render MP4 dari naskah di `video-promosi/`
+7. Lapor jumlah pendaftar nyata ke Rizki
 
-Catatan: Midtrans **ditunda** — jangan isi key/aktifkan gateway dulu.
+Catatan: tes submit form live **sudah lolos 2 Des 2026** (`HASIL-TES-LIVE.md`).
 
----
-
-Tidak perlu clone / login ke repo Rizki untuk melanjutkan pekerjaan Heka.
-Semua yang dibutuhkan ada di repo ini.
+**Midtrans jangan diaktifkan dulu** kecuali diminta lagi. Paket berbayar
+sekarang hanya "daftar minat".

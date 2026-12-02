@@ -19,8 +19,9 @@ Ringkasnya:
   (2 property terpisah di Account Bantu Gambar).
 - Formspree SUDAH terpasang: /f/myewvvlq dan /f/mqpqjjwj. Submit form live
   sudah diuji 2 Des 2026: HTTP 200 + pesan sukses + submission masuk.
-- Monetisasi sekarang **mode daftar minat** (belum bayar). Midtrans **ditunda**;
-  jangan setup/aktifkan Midtrans dulu.
+- Midtrans **DITUNDA** (2 Des 2026). Paket berbayar sekarang mode "daftar
+  minat" tanpa pembayaran; kode Snap sudah dilepas dari HTML. Jangan isi key
+  atau aktifkan gateway kecuali aku minta lagi. Lihat `PANDUAN-MIDTRANS.md`.
 - Docx cara kerja + cara owner dapat uang: `CARA-KERJA-WEBSITE-DAN-KEUNTUNGAN.docx`.
 - Naskah video, caption IG + UTM, dan 4 PNG 1080x1920 juga sudah selesai.
 - Chatbot + catatan riset pribadi dari repo `cera-tine/AI-s` sudah disalin
@@ -35,15 +36,16 @@ Yang belum selesai, kerjakan sesuai urutan:
 3. Tes tampilan di HP: section paket, form, tombol, keyboard.
 4. Hapus/arsipkan 2 submission uji per form di Formspree supaya hitungan
    pendaftar bersih. Pendaftar nyata saat ini 0.
-5. Render MP4 dari naskah di video-promosi/ (generator AI gagal - missing API key).
-6. Lapor ke Rizki pakai angka `form_success` nyata. Format di
+5. Share link + caption IG dengan UTM setelah HP lolos.
+6. Render MP4 dari naskah di video-promosi/ (generator AI gagal - missing API key).
+7. Lapor ke Rizki pakai angka `form_success` nyata. Format di
    `video-promosi/caption-ig.md`.
 
 Aturan:
 - Jawab Bahasa Indonesia, singkat, konkret.
 - Kalau ada kode yang diganti, sebut path file + nomor barisnya.
 - Jangan pasang ulang GA4/Formspree yang sudah benar.
-- Midtrans **ditunda** — jangan aktifkan/setup gateway dulu. Jangan pindah
+- Payment gateway Midtrans **DITUNDA** — jangan aktifkan dulu. Jangan pindah
   ke Next.js, jangan mengembalikan file/folder yang sengaja dihapus
   (mis. folder Anshar).
 - Angka yang boleh dipakai: 80%, 350 mahasiswa, 48%, antri 12 menit,
