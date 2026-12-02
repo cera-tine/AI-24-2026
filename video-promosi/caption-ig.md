@@ -13,7 +13,7 @@ traffic dari IG vs WA vs grup, dan laporan kamu jadi lemah.
 
 ### LombaLink
 ```
-https://lombalink.vercel.app/?utm_source=instagram&utm_medium=social&utm_campaign=lombalink
+https://lombalink-ten.vercel.app/?utm_source=instagram&utm_medium=social&utm_campaign=lombalink
 ```
 
 ### KantinKilat
@@ -21,7 +21,8 @@ https://lombalink.vercel.app/?utm_source=instagram&utm_medium=social&utm_campaig
 https://kantinkilat.vercel.app/?utm_source=instagram&utm_medium=social&utm_campaign=kantinkilat
 ```
 
-> Ganti domain di atas dengan URL Vercel asli setelah deploy.
+> Domain sudah final (2 Des 2026). Jangan pakai `lombalink.vercel.app` — itu
+> bukan web kita.
 
 ### Variasi UTM yang perlu kamu buat
 
