@@ -20,11 +20,11 @@ Buka folder itu di OpenCode, lalu paste isi `PROMPT-LANJUTAN.md`.
 | Web KantinKilat | ✅ Selesai — `web-kantinkilat/index.html` |
 | GA4 (2 property terpisah) | ✅ `G-SPZGCQJBNF` / `G-CMEZGER79N` |
 | Formspree (2 form terpisah) | ✅ `/f/myewvvlq` / `/f/mqpqjjwj` |
-| Midtrans Snap + `/api/checkout` | ✅ Kode terpasang, **key belum diisi** |
+| Midtrans Snap + `/api/checkout` | ⏸️ **Ditunda** — mode sekarang "daftar minat", tanpa pembayaran |
 | Docx cara kerja & keuntungan | ✅ `CARA-KERJA-WEBSITE-DAN-KEUNTUNGAN.docx` |
 | Endpoint Formspree diuji | ✅ HTTP 200, email notifikasi masuk |
-| Deploy Vercel ulang | ⚠️ **Belum** — web live masih versi placeholder |
-| GA4 Realtime live | ⚠️ Belum diverifikasi |
+| Deploy Vercel ulang | ✅ Sudah — GA4 & Formspree asli aktif di live |
+| GA4 Realtime live | ✅ Terverifikasi setelah deploy |
 | Naskah video promosi | ✅ 2 naskah (28 detik & 25 detik) |
 | Aset visual IG | ✅ 4 PNG 1080×1920 |
 | Caption IG + UTM | ✅ `video-promosi/caption-ig.md` |
@@ -87,9 +87,10 @@ Catatan:
 **80%** dari **350 mahasiswa** FILKOM UB, **48%** kesulitan cari magang relevan,
 **antri 12 menit**, istirahat **15 menit**.
 
-Jangan mengarang angka baru. Payment gateway **Midtrans wajib** (aturan lama
-"tanpa gateway" sudah dicabut karena dosen mewajibkan). Server Key hanya di env
-Vercel, jangan di-commit. Jangan pindah ke Next.js.
+Jangan mengarang angka baru. Untuk sementara **Midtrans ditunda** — paket
+berbayar tampil sebagai "daftar minat" dan form tetap mengirim data ke Formspree.
+Saat gateway diaktifkan lagi: Server Key hanya di env Vercel, jangan di-commit.
+Jangan pindah ke Next.js.
 
 ---
 

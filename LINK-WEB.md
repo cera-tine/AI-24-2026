@@ -2,14 +2,13 @@
 
 | Web | URL live | Status |
 |---|---|---|
-| **LombaLink** | https://lombalink-ten.vercel.app | Live, tapi **masih versi lama** |
-| **KantinKilat** | https://kantinkilat.vercel.app | Live, tapi **masih versi lama** |
+| **LombaLink** | https://lombalink-ten.vercel.app | ✅ Live — GA4 + Formspree asli |
+| **KantinKilat** | https://kantinkilat.vercel.app | ✅ Live — GA4 + Formspree asli |
 
-⚠️ Kedua URL saat ini masih menayangkan kode placeholder
-(`G-XXXXXXXXXX` dan `GANTI-DENGAN-ENDPOINT-KAMU`), karena deploy dulunya
-lewat CLI, bukan Git integration.
+Mode monetisasi sekarang: **daftar minat** (paket berbayar "segera hadir",
+tanpa pembayaran). Midtrans ditunda sampai diminta lagi.
 
-**Jangan bagikan ke IG/WA sebelum deploy ulang + tes selesai.**
+**Aman dibagikan setelah tes form + GA4 Realtime lolos.**
 
 ---
 

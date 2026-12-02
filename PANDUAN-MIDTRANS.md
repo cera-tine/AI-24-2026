@@ -1,5 +1,11 @@
 # Panduan Midtrans — LombaLink & KantinKilat
 
+> **STATUS: DITUNDA (2 Des 2026).** Kedua web sekarang memakai mode
+> **"daftar minat"**: paket berbayar ditandai *segera hadir*, form tetap
+> mengirim data ke Formspree, dan **tidak ada pembayaran** yang diproses.
+> Kode Snap sudah dilepas dari HTML. Panduan di bawah disimpan untuk saat
+> gateway diaktifkan lagi.
+
 Aturan lama "tanpa payment gateway" **dicabut 30 Nov 2026** karena dosen
 mewajibkan gateway. Implementasi: **Midtrans Snap** + Vercel serverless
 function `api/checkout.js`. Tetap HTML satu file, **bukan Next.js**.
