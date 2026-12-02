@@ -730,7 +730,7 @@ document.addEventListener('click', function (e) {
         form_name: 'daftar_akses_awal',
         peran: data.get('peran') || 'tidak_diisi',
         paket: paket,
-        order_id: orderId || 'gratis'
+        order_id: orderId || 'tidak_ada'
       });
       tampilPesan('ok', 'Berhasil! Data kamu sudah masuk. Kami akan hubungi lewat email.');
       form.reset();
