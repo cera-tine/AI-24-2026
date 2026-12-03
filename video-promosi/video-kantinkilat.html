@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>KantinKilat — Video Promosi 25 detik</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #c2410c; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; color: #fff; }
+
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden;
+    background: linear-gradient(170deg, #ea580c 0%, #c2410c 100%); }
+
+  .grain { position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      radial-gradient(circle at 85% 12%, rgba(255,255,255,.12) 0, transparent 45%),
+      radial-gradient(circle at 10% 85%, rgba(255,255,255,.08) 0, transparent 40%); }
+
+  #prog { position: absolute; top: 0; left: 0; height: 8px; background: #fed7aa; width: 0; z-index: 50; }
+  #brand { position: absolute; top: 64px; right: 72px; font-size: 40px; font-weight: 800;
+    opacity: 0; z-index: 40; }
+  #brand .mark { color: #fed7aa; margin-right: 10px; }
+
+  .scene { position: absolute; inset: 0; display: flex; flex-direction: column;
+    justify-content: center; align-items: center; text-align: center;
+    padding: 140px 90px; opacity: 0; }
+
+  .big { font-size: 150px; font-weight: 900; line-height: 1; letter-spacing: -4px; }
+  .h1 { font-size: 96px; font-weight: 900; line-height: 1.1; letter-spacing: -2px; }
+  .h2 { font-size: 64px; font-weight: 700; line-height: 1.25; margin-top: 34px; color: #ffedd5; }
+  .small { font-size: 38px; font-weight: 600; color: #fed7aa; margin-top: 30px; line-height: 1.4; }
+  .accent { color: #fed7aa; }
+
+  /* jam */
+  .clock { width: 340px; height: 340px; border-radius: 50%; border: 14px solid rgba(255,255,255,.5);
+    position: relative; margin-bottom: 40px; }
+  .clock .hand { position: absolute; left: 50%; bottom: 50%; width: 10px; background: #fff;
+    border-radius: 6px; transform-origin: bottom center; margin-left: -5px; }
+  .clock .h-min { height: 118px; }
+  .clock .h-sec { height: 140px; width: 6px; margin-left: -3px; background: #fed7aa; }
+
+  /* baris masalah */
+  .rows { display: flex; flex-direction: column; gap: 28px; margin-top: 46px; width: 100%; }
+  .row { display: flex; align-items: center; gap: 26px; font-size: 50px; font-weight: 800;
+    background: rgba(255,255,255,.14); border: 2px solid rgba(255,255,255,.28);
+    border-radius: 34px; padding: 30px 34px; text-align: left; }
+  .row .ico { width: 62px; height: 62px; flex: 0 0 62px; }
+  .row .ico svg { width: 100%; height: 100%; display: block; }
+
+  /* mockup HP */
+  .phone { width: 640px; padding: 48px 44px; border-radius: 56px;
+    background: rgba(255,255,255,.14); border: 3px solid rgba(255,255,255,.35);
+    box-shadow: 0 30px 90px rgba(0,0,0,.28); }
+  .phone-title { font-size: 34px; font-weight: 800; color: #ffedd5; text-align: left; margin-bottom: 26px; }
+  .menu { display: flex; justify-content: space-between; align-items: center;
+    background: rgba(255,255,255,.16); border-radius: 24px; padding: 24px 26px; margin: 18px 0;
+    font-size: 38px; font-weight: 700; }
+  .menu .price { color: #ffedd5; font-weight: 800; }
+
+  /* langkah */
+  .steps { display: flex; flex-direction: column; gap: 30px; margin-top: 46px; width: 100%; }
+  .step { display: flex; align-items: center; gap: 30px; font-size: 50px; font-weight: 800;
+    background: rgba(255,255,255,.15); border: 2px solid rgba(255,255,255,.3);
+    border-radius: 34px; padding: 34px 36px; text-align: left; }
+  .step .num { width: 78px; height: 78px; flex: 0 0 78px; border-radius: 50%; background: #fff;
+    color: #c2410c; display: flex; align-items: center; justify-content: center; font-size: 44px; }
+
+  /* cta dua sisi */
+  .duo { display: flex; gap: 26px; margin-top: 50px; width: 100%; }
+  .duo .sisi { flex: 1; padding: 38px 24px; border-radius: 36px; background: rgba(255,255,255,.15);
+    border: 2px solid rgba(255,255,255,.3); font-size: 34px; font-weight: 700; line-height: 1.3; }
+  .duo .sisi strong { display: block; font-size: 44px; font-weight: 900; margin-bottom: 14px; }
+  .btn { margin-top: 50px; padding: 42px 74px; border-radius: 999px; background: #fff;
+    color: #c2410c; font-size: 54px; font-weight: 900; }
+  .ig { margin-top: 40px; font-size: 40px; font-weight: 700; color: #ffedd5; }
+
+  #sub { position: absolute; left: 60px; right: 60px; bottom: 130px; text-align: center;
+    font-size: 46px; font-weight: 800; line-height: 1.3;
+    background: rgba(0,0,0,.42); padding: 22px 26px; border-radius: 22px; opacity: 0; z-index: 40; }
+  #fade { position: absolute; inset: 0; background: #3b1206; opacity: 0; pointer-events: none; z-index: 60; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="grain"></div>
+  <div id="prog"></div>
+  <div id="brand"><span class="mark">⚡</span>KantinKilat</div>
+
+  <!-- 0–3s HOOK -->
+  <div class="scene" id="s1">
+    <div class="clock">
+      <div class="hand h-min" id="min"></div>
+      <div class="hand h-sec" id="sec"></div>
+    </div>
+    <div class="h1">Jam istirahat<br>cuma 15 menit.</div>
+    <div class="h2">Antri 12 menit.</div>
+  </div>
+
+  <!-- 3–9s MASALAH -->
+  <div class="scene" id="s2">
+    <div class="h1">Istirahat 15 menit</div>
+    <div class="rows">
+      <div class="row r1"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></span>12 menit antri</div>
+      <div class="row r2"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3"/><path d="M2 10h20v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8zM6 20v2M18 20v2"/></svg></span>rebutan tempat duduk</div>
+      <div class="row r3"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="4.5" r="2.5"/><path d="M11 21l2-5-3-3 1-5 4 3 3 1M4 12l4-3"/></svg></span>balik ke kelas telat</div>
+    </div>
+  </div>
+
+  <!-- 9–14s SOLUSI -->
+  <div class="scene" id="s3">
+    <div class="h1"><span class="accent">⚡</span> KantinKilat</div>
+    <div class="h2">Pesan dari HP<br>tanpa antri</div>
+    <div class="phone" style="margin-top:60px">
+      <div class="phone-title">Pesanan kamu</div>
+      <div class="menu"><span>Mie ayam</span><span class="price">Rp 12.000</span></div>
+      <div class="menu"><span>Es teh</span><span class="price">Rp 4.000</span></div>
+      <div class="menu" style="background:#fff;color:#c2410c"><span>Siap diambil</span><span class="price" style="color:#c2410c"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span></div>
+    </div>
+  </div>
+
+  <!-- 14–21s CARA KERJA -->
+  <div class="scene" id="s4">
+    <div class="h1">Cara kerjanya</div>
+    <div class="steps">
+      <div class="step st1"><span class="num">1</span>Scan QR di meja</div>
+      <div class="step st2"><span class="num">2</span>Pesan &amp; bayar</div>
+      <div class="step st3"><span class="num">3</span>Ambil saat siap</div>
+    </div>
+    <div class="small" id="notif">Pesanan siap diambil!</div>
+  </div>
+
+  <!-- 21–25s CTA -->
+  <div class="scene" id="s5">
+    <div class="h1">Daftar akses awal</div>
+    <div class="duo">
+      <div class="sisi"><strong>Mahasiswa</strong>Mau pesan lebih cepat?</div>
+      <div class="sisi"><strong>Pemilik kantin</strong>Mau antrian lebih rapi?</div>
+    </div>
+    <div class="btn">Daftar Sekarang</div>
+    <div class="ig">link di bio &middot; @kantinkilat</div>
+  </div>
+
+  <div id="sub"></div>
+  <div id="fade"></div>
+</div>
+
+<script>
+var DUR = 25;
+
+var SUB = [
+  [0.0, 2.9, 'Istirahat cuma 15 menit, tapi 12 menitnya habis buat antri'],
+  [3.0, 8.9, 'Antri 12 menit, rebutan tempat duduk, balik ke kelas telat'],
+  [9.0, 13.9, 'KantinKilat — pesan dari HP, nggak perlu ikut antri'],
+  [14.0, 20.9, 'Scan QR di meja, pesan, ambil waktu pesanan sudah siap'],
+  [21.0, 25.0, 'Mahasiswa atau pemilik kantin? Daftar gratis di link bio']
+];
+
+var SCENES = [
+  ['s1', 0.0, 3.0],
+  ['s2', 3.0, 9.0],
+  ['s3', 9.0, 14.0],
+  ['s4', 14.0, 21.0],
+  ['s5', 21.0, 25.0]
+];
+
+function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function eo(x) { x = clamp(x, 0, 1); return 1 - Math.pow(1 - x, 3); }
+
+function frame(t) {
+  window.t = t;
+  document.getElementById('prog').style.width = (t / DUR * 100) + '%';
+  document.getElementById('brand').style.opacity = t >= 3 ? 1 : 0;
+
+  SCENES.forEach(function (s) {
+    var el = document.getElementById(s[0]);
+    var st = s[1], en = s[2];
+    var op = 0, ty = 70;
+    if (t >= st - 0.3 && t <= en + 0.3) {
+      if (t < st) op = clamp((t - (st - 0.3)) / 0.3, 0, 1);
+      else if (t > en) op = 1 - clamp((t - en) / 0.3, 0, 1);
+      else op = 1;
+      ty = (1 - eo(clamp((t - st + 0.3) / 0.7, 0, 1))) * 70;
+    }
+    el.style.opacity = op;
+    el.style.transform = 'translateY(' + ty + 'px)';
+    el.style.display = op <= 0.001 ? 'none' : 'flex';
+  });
+
+  // jarum jam berputar cepat di scene 1
+  if (t <= 3.4) {
+    var sp = clamp(t / 3, 0, 1);
+    var min = document.getElementById('min');
+    var sec = document.getElementById('sec');
+    if (min) min.style.transform = 'rotate(' + (sp * 330) + 'deg)';
+    if (sec) sec.style.transform = 'rotate(' + (t * 720) + 'deg)';
+  }
+
+  // baris masalah muncul berurutan
+  [['r1', 3.5], ['r2', 4.4], ['r3', 5.3]].forEach(function (p) {
+    var el = document.querySelector('.' + p[0]);
+    if (!el) return;
+    var k = eo(clamp((t - p[1]) / 0.5, 0, 1));
+    el.style.opacity = k;
+    el.style.transform = 'translateX(' + ((1 - k) * -60) + 'px)';
+  });
+
+  // langkah muncul berurutan
+  [['st1', 14.6], ['st2', 16.0], ['st3', 17.4]].forEach(function (p) {
+    var el = document.querySelector('.' + p[0]);
+    if (!el) return;
+    var k = eo(clamp((t - p[1]) / 0.5, 0, 1));
+    el.style.opacity = k;
+    el.style.transform = 'translateX(' + ((1 - k) * -60) + 'px)';
+  });
+
+  // notifikasi siap
+  var nf = document.getElementById('notif');
+  if (nf) {
+    var k = eo(clamp((t - 18.8) / 0.5, 0, 1));
+    nf.style.opacity = k;
+    nf.style.transform = 'scale(' + (0.8 + 0.2 * k) + ')';
+  }
+
+  // subtitle
+  var sub = document.getElementById('sub');
+  var teks = '';
+  SUB.forEach(function (s) { if (t >= s[0] && t < s[1]) teks = s[2]; });
+  sub.textContent = teks;
+  sub.style.opacity = teks ? 1 : 0;
+
+  document.getElementById('fade').style.opacity = clamp((t - 24.2) / 0.8, 0, 1);
+  return t;
+}
+
+window.frame = frame;
+window.DURATION = DUR;
+frame(0);
+</script>
+</body>
+</html>
