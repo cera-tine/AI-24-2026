@@ -295,8 +295,10 @@
       <a href="#fitur">Fitur</a>
       <a href="#cara">Cara Kerja</a>
       <a href="#banding">Perbandingan</a>
+      <a href="#akun" id="navAkunLink">Masuk</a>
       <a href="#daftar" class="btn btn-primary btn-sm" data-ga="nav_daftar">Daftar Gratis</a>
     </div>
+    <a href="#akun" class="btn btn-outline btn-sm nav-cta" id="navAkunMobile" style="margin-right:8px">Masuk</a>
     <a href="#daftar" class="btn btn-primary btn-sm nav-cta" data-ga="nav_daftar_mobile">Daftar</a>
   </div>
 </nav>
@@ -614,6 +616,84 @@
   </div>
 </section>
 
+<!-- ======================= AKUN (Tahap 1) ======================= -->
+<section id="akun">
+  <div class="container" style="max-width:520px">
+    <div class="section-label" style="text-align:center">Akun</div>
+    <h2 style="text-align:center">Masuk atau buat akun.</h2>
+    <p class="section-sub" style="text-align:center; margin:0 auto 32px;">
+      Akun dipakai untuk menyimpan profil skill-mu dan menerima kabar lebih dulu.
+    </p>
+
+    <div class="form-box reveal" id="akunBelumSiap">
+      <p style="font-size:14px;color:var(--abu);margin:0">
+        Akun belum dibuka. Sementara ini cukup isi form
+        <a href="#daftar">Daftar</a> di atas — data kamu tetap kami simpan.
+      </p>
+    </div>
+
+    <div class="form-box reveal" id="akunPanel" hidden>
+      <div style="display:flex;gap:8px;margin-bottom:20px">
+        <button type="button" class="btn btn-sm" id="tabMasuk" data-ga="akun_tab_masuk">Masuk</button>
+        <button type="button" class="btn btn-outline btn-sm" id="tabDaftarAkun" data-ga="akun_tab_daftar">Buat akun</button>
+      </div>
+
+      <form id="formMasuk" hidden>
+        <div class="field">
+          <label for="masukEmail">Email</label>
+          <input type="email" id="masukEmail" required autocomplete="email" placeholder="nama@email.com">
+        </div>
+        <div class="field">
+          <label for="masukSandi">Kata sandi</label>
+          <input type="password" id="masukSandi" required autocomplete="current-password" minlength="6" placeholder="Minimal 6 karakter">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%" data-ga="akun_masuk">Masuk</button>
+        <div class="form-msg" id="msgMasuk"></div>
+      </form>
+
+      <form id="formBuatAkun" hidden>
+        <div class="field">
+          <label for="akunNama">Nama lengkap</label>
+          <input type="text" id="akunNama" required placeholder="Nama kamu">
+        </div>
+        <div class="field">
+          <label for="akunEmail">Email</label>
+          <input type="email" id="akunEmail" required autocomplete="email" placeholder="nama@email.com">
+        </div>
+        <div class="field">
+          <label for="akunSandi">Kata sandi</label>
+          <input type="password" id="akunSandi" required autocomplete="new-password" minlength="6" placeholder="Minimal 6 karakter">
+        </div>
+        <div class="field">
+          <label for="akunPeran">Skill utama</label>
+          <select id="akunPeran">
+            <option value="programmer">Programmer / Developer</option>
+            <option value="desainer">Desainer UI/UX</option>
+            <option value="analis">Analis / Peneliti</option>
+            <option value="penulis">Penulis / Presenter</option>
+            <option value="belum_tahu">Belum tahu, mau cari bareng</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="akunKampus">Kampus</label>
+          <input type="text" id="akunKampus" placeholder="Universitas kamu">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%" data-ga="akun_daftar">Buat akun</button>
+        <div class="form-msg" id="msgBuatAkun"></div>
+      </form>
+
+      <div id="panelAkun" hidden>
+        <p style="font-size:15px;margin:0 0 6px">Masuk sebagai <strong id="akunNamaTampil">—</strong></p>
+        <p style="font-size:13.5px;color:var(--abu);margin:0 0 18px" id="akunEmailTampil"></p>
+        <p style="font-size:13.5px;margin:0 0 18px">
+          Status pendaftaran: <strong id="akunStatusDaftar">—</strong>
+        </p>
+        <button type="button" class="btn btn-outline" id="btnKeluar" data-ga="akun_keluar">Keluar</button>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ======================= FOOTER ======================= -->
 <footer>
   <div class="container">
@@ -745,14 +825,50 @@ document.addEventListener('click', function (e) {
       return;
     }
 
-    var paket = (document.getElementById('paket') || {}).value || 'gratis';
+    var data = {
+      nama: (document.getElementById('nama') || {}).value || '',
+      email: (document.getElementById('email') || {}).value || '',
+      kampus: (document.getElementById('kampus') || {}).value || '',
+      peran: (document.getElementById('peran') || {}).value || '',
+      paket: (document.getElementById('paket') || {}).value || 'gratis'
+    };
     track('form_submit_attempt', {
       event_category: 'form',
       form_name: 'daftar_akses_awal',
-      paket: paket
+      paket: data.paket
     });
 
-    kirimKePemilik(null, paket).catch(function () {
+    var tombol = form.querySelector('button[type=submit]');
+    if (tombol) tombol.disabled = true;
+    tampilPesan('ok', 'Mengirim...');
+
+    function selesai() { if (tombol) tombol.disabled = false; }
+
+    if (window.HekaDB && HekaDB.konfigurasi.terisi) {
+      HekaDB.daftar(data).then(function () {
+        track('form_success', {
+          event_category: 'form',
+          form_name: 'daftar_akses_awal',
+          peran: data.peran || 'tidak_diisi',
+          paket: data.paket,
+          sumber: 'supabase'
+        });
+        tampilPesan('ok', 'Berhasil! Data kamu sudah masuk. Kami akan hubungi lewat email.');
+        form.reset();
+      }).catch(function (err) {
+        if (err && err.code === 'sudah_terdaftar') {
+          track('form_error', { event_category: 'form', reason: 'sudah_terdaftar' });
+          tampilPesan('err', 'Email ini sudah terdaftar untuk paket tersebut. Coba paket lain atau pakai email berbeda.');
+        } else {
+          track('form_error', { event_category: 'form', reason: 'supabase_gagal' });
+          tampilPesan('err', 'Gagal menyimpan. Coba lagi sebentar lagi.');
+        }
+      }).then(selesai);
+      return;
+    }
+
+    kirimKePemilik(null, data.paket).then(selesai).catch(function () {
+      selesai();
       tampilPesan('err', 'Gagal mengirim. Coba lagi sebentar lagi.');
     });
   });
@@ -775,6 +891,170 @@ document.addEventListener('click', function (e) {
     });
   }, { threshold: 0.12 });
   document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+})();
+</script>
+
+<!-- ============================================================
+     TAHAP 1 — Akun & database (Supabase)
+     Isi SUPABASE_URL dan SUPABASE_ANON_KEY di bawah setelah project
+     Supabase dibuat. Anon key AMAN dipublikasikan (dilindungi RLS).
+     JANGAN pernah menaruh service_role key di file ini.
+     ============================================================ -->
+<script src="heka-db.js"></script>
+<script>
+window.SUPABASE_URL = '';        // contoh: https://abcdefgh.supabase.co
+window.SUPABASE_ANON_KEY = '';   // contoh: eyJhbGciOi... (anon public)
+
+(function () {
+  var siap = !!(window.SUPABASE_URL && window.SUPABASE_ANON_KEY && window.HekaDB);
+  if (window.HekaDB) {
+    HekaDB.init({
+      url: window.SUPABASE_URL,
+      anonKey: window.SUPABASE_ANON_KEY,
+      aplikasi: 'lombalink'
+    });
+  }
+
+  var belumSiap = document.getElementById('akunBelumSiap');
+  var panel = document.getElementById('akunPanel');
+  if (!siap) {
+    if (belumSiap) belumSiap.hidden = false;
+    return;
+  }
+  if (belumSiap) belumSiap.hidden = true;
+  if (panel) panel.hidden = false;
+
+  var fMasuk = document.getElementById('formMasuk');
+  var fDaftar = document.getElementById('formBuatAkun');
+  var panelAkun = document.getElementById('panelAkun');
+  var tabMasuk = document.getElementById('tabMasuk');
+  var tabDaftar = document.getElementById('tabDaftarAkun');
+  var navLink = document.getElementById('navAkunLink');
+  var navMobile = document.getElementById('navAkunMobile');
+
+  function pesan(id, tipe, teks) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.className = 'form-msg ' + (tipe || '');
+    el.textContent = teks || '';
+  }
+
+  function tampilTab(mana) {
+    if (fMasuk) fMasuk.hidden = mana !== 'masuk';
+    if (fDaftar) fDaftar.hidden = mana !== 'daftar';
+    if (tabMasuk) tabMasuk.className = 'btn btn-sm' + (mana === 'masuk' ? '' : ' btn-outline');
+    if (tabDaftar) tabDaftar.className = 'btn btn-sm' + (mana === 'daftar' ? '' : ' btn-outline');
+  }
+  if (tabMasuk) tabMasuk.addEventListener('click', function () { tampilTab('masuk'); });
+  if (tabDaftar) tabDaftar.addEventListener('click', function () { tampilTab('daftar'); });
+
+  function tampilLogin(profil) {
+    if (panelAkun) panelAkun.hidden = false;
+    if (fMasuk) fMasuk.hidden = true;
+    if (fDaftar) fDaftar.hidden = true;
+    var bTabs = panel ? panel.querySelector('div[style*="gap:8px"]') : null;
+    if (bTabs) bTabs.style.display = 'none';
+    var n = document.getElementById('akunNamaTampil');
+    var e = document.getElementById('akunEmailTampil');
+    if (n) n.textContent = (profil && profil.nama) || 'Pengguna';
+    if (e) e.textContent = (profil && profil.email) || '';
+    var status = document.getElementById('akunStatusDaftar');
+    if (status) status.textContent = 'memuat...';
+    if (navLink) { navLink.textContent = 'Akun saya'; }
+    if (navMobile) { navMobile.textContent = 'Akun'; }
+
+    HekaDB.pendaftaranSaya().then(function (rows) {
+      if (!status) return;
+      if (!rows.length) {
+        status.textContent = 'belum terdaftar di form mana pun';
+      } else {
+        var peta = { gratis: 'Gratis', minat_prioritas: 'Tertarik Akses Prioritas', dukung: 'Pendukung' };
+        status.textContent = rows.map(function (r) {
+          return (peta[r.paket] || r.paket) + ' (' + (r.status || 'baru') + ')';
+        }).join(', ');
+      }
+    }).catch(function () {
+      if (status) status.textContent = 'tidak bisa dimuat';
+    });
+  }
+
+  function tampilBelumLogin() {
+    if (panelAkun) panelAkun.hidden = true;
+    var bTabs = panel ? panel.querySelector('div[style*="gap:8px"]') : null;
+    if (bTabs) bTabs.style.display = 'flex';
+    tampilTab('masuk');
+    if (navLink) navLink.textContent = 'Masuk';
+    if (navMobile) navMobile.textContent = 'Masuk';
+  }
+
+  HekaDB.sesiSekarang().then(function (sesi) {
+    if (!sesi) { tampilBelumLogin(); return; }
+    return HekaDB.profilSekarang().then(function (p) {
+      if (p) tampilLogin(p); else tampilBelumLogin();
+    });
+  }).catch(function () { tampilBelumLogin(); });
+
+  if (fMasuk) fMasuk.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var email = (document.getElementById('masukEmail') || {}).value || '';
+    var sandi = (document.getElementById('masukSandi') || {}).value || '';
+    var btn = fMasuk.querySelector('button[type=submit]');
+    if (btn) btn.disabled = true;
+    pesan('msgMasuk', 'ok', 'Memeriksa...');
+    track('akun_masuk_attempt', { event_category: 'akun' });
+    HekaDB.masuk(email, sandi).then(function () {
+      track('akun_masuk_success', { event_category: 'akun' });
+      return HekaDB.profilSekarang();
+    }).then(function (p) {
+      pesan('msgMasuk', 'ok', '');
+      tampilLogin(p);
+      fMasuk.reset();
+    }).catch(function (err) {
+      track('akun_masuk_error', { event_category: 'akun' });
+      pesan('msgMasuk', 'err', 'Gagal masuk: ' + (err.message || 'cek email & sandi'));
+    }).then(function () { if (btn) btn.disabled = false; });
+  });
+
+  if (fDaftar) fDaftar.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var data = {
+      nama: (document.getElementById('akunNama') || {}).value || '',
+      email: (document.getElementById('akunEmail') || {}).value || '',
+      sandi: (document.getElementById('akunSandi') || {}).value || '',
+      peran: (document.getElementById('akunPeran') || {}).value || 'belum_tahu',
+      kampus: (document.getElementById('akunKampus') || {}).value || ''
+    };
+    var btn = fDaftar.querySelector('button[type=submit]');
+    if (btn) btn.disabled = true;
+    pesan('msgBuatAkun', 'ok', 'Membuat akun...');
+    track('akun_daftar_attempt', { event_category: 'akun', peran: data.peran });
+    HekaDB.daftarAkun(data).then(function (res) {
+      track('akun_daftar_success', { event_category: 'akun', peran: data.peran });
+      var perluVerifikasi = !(res && res.session);
+      if (perluVerifikasi) {
+        pesan('msgBuatAkun', 'ok', 'Akun dibuat. Cek email kamu untuk konfirmasi, lalu masuk di sini.');
+        fDaftar.reset();
+        tampilTab('masuk');
+      } else {
+        return HekaDB.profilSekarang().then(function (p) {
+          pesan('msgBuatAkun', 'ok', '');
+          fDaftar.reset();
+          tampilLogin(p);
+        });
+      }
+    }).catch(function (err) {
+      track('akun_daftar_error', { event_category: 'akun' });
+      pesan('msgBuatAkun', 'err', 'Gagal membuat akun: ' + (err.message || 'coba lagi'));
+    }).then(function () { if (btn) btn.disabled = false; });
+  });
+
+  var btnKeluar = document.getElementById('btnKeluar');
+  if (btnKeluar) btnKeluar.addEventListener('click', function () {
+    HekaDB.keluar().then(function () {
+      track('akun_keluar', { event_category: 'akun' });
+      tampilBelumLogin();
+    });
+  });
 })();
 </script>
 </body>
