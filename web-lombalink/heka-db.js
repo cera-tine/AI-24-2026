@@ -129,19 +129,19 @@
 
   function profilSekarang() {
     return siap().then(function (sb) {
-      return sb.auth.getUser();
-    }).then(function (res) {
-      var user = res.data && res.data.user;
-      if (!user) return null;
-      return sb.from('profil').select('*').eq('id', user.id).maybeSingle().then(function (p) {
-        return {
-          id: user.id,
-          email: user.email,
-          nama: (p.data && p.data.nama) || (user.user_metadata && user.user_metadata.nama) || '',
-          peran: (p.data && p.data.peran) || 'mahasiswa',
-          kampus: (p.data && p.data.kampus) || '',
-          whatsapp: (p.data && p.data.whatsapp) || ''
-        };
+      return sb.auth.getUser().then(function (res) {
+        var user = res.data && res.data.user;
+        if (!user) return null;
+        return sb.from('profil').select('*').eq('id', user.id).maybeSingle().then(function (p) {
+          return {
+            id: user.id,
+            email: user.email,
+            nama: (p.data && p.data.nama) || (user.user_metadata && user.user_metadata.nama) || '',
+            peran: (p.data && p.data.peran) || 'mahasiswa',
+            kampus: (p.data && p.data.kampus) || '',
+            whatsapp: (p.data && p.data.whatsapp) || ''
+          };
+        });
       });
     });
   }

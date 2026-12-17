@@ -17,6 +17,11 @@
   gtag('config', 'G-SPZGCQJBNF');
 </script>
 
+<!-- ============================================================
+     Midtrans Snap (Production Mode)
+     ============================================================ -->
+<script type="text/javascript" src="https://app.midtrans.com/snap/snap.js" data-client-key="Mid-client-AB4GrtPtnkZkJNDS"></script>
+
 <style>
   :root {
     --biru: #2563eb;
@@ -602,10 +607,10 @@
           <select id="paket" name="paket" required>
             <option value="">— Pilih —</option>
             <option value="gratis">Gratis — daftar tunggu</option>
-            <option value="minat_prioritas">Tertarik Akses Prioritas — kabari saat dibuka</option>
-            <option value="dukung">Dukung pengembangan — kabari saat dibuka</option>
+            <option value="prioritas">Akses Prioritas — Rp 10.000</option>
+            <option value="dukung">Dukung LombaLink — Rp 5.000</option>
           </select>
-          <small>Paket berbayar belum dibuka. Pilih "tertarik" kalau mau dikabari lebih dulu.</small>
+          <small>Bayar dengan aman melalui Midtrans. Server kami tidak menyimpan data kartu.</small>
         </div>
         <button type="submit" class="btn btn-primary" data-ga="form_submit">
           Daftar Sekarang
@@ -797,7 +802,7 @@ document.addEventListener('click', function (e) {
   function kirimKePemilik(orderId, paket) {
     var data = new FormData(form);
     if (orderId) data.append('order_id', orderId);
-    data.append('status_pembayaran', 'belum_berlaku');
+    data.append('status_pembayaran', orderId ? 'berhasil' : 'belum_berlaku');
 
     return fetch(form.action, {
       method: 'POST',
@@ -814,6 +819,46 @@ document.addEventListener('click', function (e) {
       });
       tampilPesan('ok', 'Berhasil! Data kamu sudah masuk. Kami akan hubungi lewat email.');
       form.reset();
+    });
+  }
+
+  function bukaSnapBayar(data, callback) {
+    tampilPesan('ok', 'Menyiapkan pembayaran...');
+    fetch('/api/checkout', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ nama: data.nama, email: data.email, paket: data.paket })
+    })
+    .then(function (res) { return res.json(); })
+    .then(function (result) {
+      if (result.error) {
+        tampilPesan('err', 'Gagal memproses pembayaran: ' + result.error);
+        track('pembayaran_gagal', { event_category: 'payment', error: result.error });
+        return;
+      }
+      track('checkout_start', { event_category: 'payment', paket: data.paket, order_id: result.order_id });
+      window.snap.pay(result.token, {
+        onSuccess: function (snapRes) {
+          track('pembayaran_success', { event_category: 'payment', paket: data.paket, order_id: result.order_id });
+          callback(result.order_id, data.paket);
+        },
+        onPending: function (snapRes) {
+          tampilPesan('ok', 'Pembayaran menunggu konfirmasi. Cek instruksi di popup.');
+          track('pembayaran_pending', { event_category: 'payment', paket: data.paket, order_id: result.order_id });
+        },
+        onError: function (snapRes) {
+          tampilPesan('err', 'Pembayaran gagal. Coba lagi.');
+          track('pembayaran_error', { event_category: 'payment', paket: data.paket, order_id: result.order_id });
+        },
+        onClose: function () {
+          tampilPesan('err', 'Pembayaran dibatalkan.');
+          track('pembayaran_batal', { event_category: 'payment', paket: data.paket });
+        }
+      });
+    })
+    .catch(function (err) {
+      tampilPesan('err', 'Gagal menghubungi server pembayaran.');
+      track('pembayaran_network_error', { event_category: 'payment', error: String(err) });
     });
   }
 
@@ -844,7 +889,34 @@ document.addEventListener('click', function (e) {
 
     function selesai() { if (tombol) tombol.disabled = false; }
 
+    // Cek paket berbayar
+    var paketBerbayar = (data.paket === 'prioritas' || data.paket === 'dukung');
+
     if (window.HekaDB && HekaDB.konfigurasi.terisi) {
+      if (paketBerbayar) {
+        bukaSnapBayar(data, function (orderId, paket) {
+          HekaDB.daftar({ ...data, order_id: orderId, status_pembayaran: 'berhasil' }).then(function () {
+            track('form_success', {
+              event_category: 'form',
+              form_name: 'daftar_akses_awal',
+              peran: data.peran || 'tidak_diisi',
+              paket: paket,
+              sumber: 'supabase'
+            });
+            tampilPesan('ok', 'Berhasil! Data kamu sudah masuk. Kami akan hubungi lewat email.');
+            form.reset();
+          }).catch(function (err) {
+            if (err && err.code === 'sudah_terdaftar') {
+              track('form_error', { event_category: 'form', reason: 'sudah_terdaftar' });
+              tampilPesan('err', 'Email ini sudah terdaftar untuk paket tersebut. Coba paket lain atau pakai email berbeda.');
+            } else {
+              track('form_error', { event_category: 'form', reason: 'supabase_gagal' });
+              tampilPesan('err', 'Gagal menyimpan. Coba lagi sebentar lagi.');
+            }
+          }).then(selesai);
+        });
+        return;
+      }
       HekaDB.daftar(data).then(function () {
         track('form_success', {
           event_category: 'form',
@@ -864,6 +936,16 @@ document.addEventListener('click', function (e) {
           tampilPesan('err', 'Gagal menyimpan. Coba lagi sebentar lagi.');
         }
       }).then(selesai);
+      return;
+    }
+
+    if (paketBerbayar) {
+      bukaSnapBayar(data, function (orderId, paket) {
+        kirimKePemilik(orderId, paket).then(selesai).catch(function () {
+          selesai();
+          tampilPesan('err', 'Gagal mengirim. Coba lagi sebentar lagi.');
+        });
+      });
       return;
     }
 
