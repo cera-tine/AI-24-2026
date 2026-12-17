@@ -89,7 +89,7 @@
   .btn-lg { padding: 16px 34px; font-size: 16px; }
 
   /* ---------- HERO ---------- */
-  header {
+  header#top {
     padding: 76px 0 88px;
     background:
       radial-gradient(900px 400px at 50% -10%, #ffedd5 0%, transparent 70%),
@@ -293,30 +293,67 @@
   .form-msg.err { display: block; background: #fee2e2; color: #b91c1c; }
 
   /* ---------- APP VIEW: SIAP PESAN (setelah login) ---------- */
+  @keyframes appFadeIn { from { opacity: 0; } to { opacity: 1; } }
   .app-view {
     position: fixed; inset: 0; z-index: 150; overflow-y: auto;
     background: var(--abu-muda);
   }
+  .app-view:not([hidden]) { animation: appFadeIn .2s ease both; }
   .app-view[hidden] { display: none; }
   .app-header {
     position: sticky; top: 0; z-index: 10;
-    background: rgba(255,255,255,.94); backdrop-filter: blur(12px);
+    padding: 0;
+    background: rgba(255,255,255,.9); backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--garis);
+    box-shadow: 0 6px 20px -18px rgba(28,25,23,.32);
   }
   .app-header-inner {
     max-width: 1080px; margin: 0 auto; padding: 0 24px;
     height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
   }
-  .app-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .app-header .logo { flex: none; border-radius: 8px; }
+  .app-header .logo:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(234,88,12,.22); }
+  .app-nav { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; justify-content: flex-end; }
   .app-nav-btn {
-    border: 0; background: transparent; padding: 8px 12px; border-radius: 8px;
-    font: inherit; font-size: 14px; font-weight: 600; color: var(--abu); cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    height: 38px; padding: 0 12px; border-radius: 999px;
+    border: 1px solid transparent; background: transparent;
+    font: inherit; font-size: 13.5px; font-weight: 700; color: var(--abu);
+    cursor: pointer; white-space: nowrap;
+    transition: background .18s ease, color .18s ease, border-color .18s ease, box-shadow .18s ease, transform .12s ease;
   }
   .app-nav-btn:hover { background: var(--oranye-muda); color: var(--oranye-gelap); }
+  .app-nav-btn:active { transform: scale(.97); }
+  .app-nav-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(234,88,12,.22); }
+  .app-nav-icon { width: 16px; height: 16px; flex: none; }
+  .app-akun-btn {
+    padding: 4px 13px 4px 5px; background: #fff; border-color: var(--garis);
+    color: var(--teks); box-shadow: 0 1px 2px rgba(28,25,23,.04);
+  }
+  .app-akun-btn:hover { background: #fff; border-color: var(--oranye); color: var(--oranye-gelap); }
+  .app-avatar {
+    width: 28px; height: 28px; border-radius: 50%; flex: none;
+    display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--oranye), #f59e0b);
+    color: #fff; font-size: 10.5px; font-weight: 800; letter-spacing: .02em;
+  }
+  .app-cart-btn {
+    padding: 0 8px 0 12px; gap: 7px; background: var(--oranye); color: #fff;
+    box-shadow: 0 2px 8px rgba(234,88,12,.24);
+  }
+  .app-cart-btn:hover { background: var(--oranye-gelap); color: #fff; }
+  .app-cart-btn:focus-visible { box-shadow: 0 0 0 3px rgba(234,88,12,.28); }
+  .app-cart-count {
+    min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: rgba(255,255,255,.22); color: #fff;
+    font-size: 12px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums;
+    transition: background .18s ease, color .18s ease;
+  }
+  .app-cart-btn.has-items .app-cart-count { background: #fff; color: var(--oranye-gelap); }
   .app-nav-keluar { color: #b91c1c; }
   .app-nav-keluar:hover { background: #fee2e2; color: #b91c1c; }
-  .app-cart-btn { background: var(--oranye); color: #fff; }
-  .app-cart-btn:hover { background: var(--oranye-gelap); color: #fff; }
+  .app-nav-keluar:focus-visible { box-shadow: 0 0 0 3px rgba(185,28,28,.2); }
   .app-main { max-width: 1080px; margin: 0 auto; padding: 32px 24px 72px; }
   .app-hero {
     background: linear-gradient(135deg, #fff7ed 0%, #ffffff 60%, #fef3c7 100%);
@@ -413,17 +450,45 @@
     .app-grid { grid-template-columns: 1fr; }
     .app-hero { padding: 24px 20px; }
     .app-main { padding: 24px 16px 72px; }
-    .app-header-inner { padding: 0 16px; }
+    .app-header-inner { padding: 0 14px; gap: 8px; }
     .app-search-row { flex-direction: column; }
-    .app-nav-btn { padding: 7px 9px; font-size: 13px; }
+    .app-cart-btn .app-nav-label { display: none; }
+    .app-cart-btn { padding: 0 6px 0 8px; gap: 5px; }
+  }
+  @media (max-width: 560px) {
+    .app-header .logo { font-size: 17px; gap: 7px; }
+    .app-header .logo-mark { width: 28px; height: 28px; border-radius: 8px; font-size: 13px; }
+    .app-nav { gap: 4px; }
+    .app-nav-btn { height: 36px; padding: 0 8px; font-size: 12.5px; gap: 6px; }
+    .app-akun-btn { padding: 3px; border-color: transparent; background: transparent; box-shadow: none; }
+    .app-akun-btn:hover { background: var(--oranye-muda); }
+    .app-akun-btn .app-nav-label { display: none; }
+    .app-avatar { width: 30px; height: 30px; }
+    .app-cart-btn { padding: 0 5px 0 8px; gap: 5px; }
+  }
+  @media (max-width: 380px) {
+    .app-header-inner { padding: 0 10px; gap: 6px; }
+    .app-header .logo { font-size: 15.5px; gap: 6px; }
+    .app-header .logo-mark { width: 26px; height: 26px; font-size: 12px; }
+    .app-nav { gap: 2px; }
+    .app-nav-btn { padding: 0 6px; gap: 4px; }
+    .app-akun-btn { padding: 2px; }
+    .app-cart-btn { padding: 0 5px 0 7px; }
+    .app-nav-keluar .app-nav-label { font-size: 12px; }
   }
 
   /* ---------- AUTH (full-page, ala Sifela) ---------- */
+  @keyframes authFadeIn { from { opacity: 0; } to { opacity: 1; } }
   .auth-view {
     position: fixed; inset: 0; z-index: 300;
     background: #fff; overflow-y: auto;
   }
   .auth-view[hidden] { display: none; }
+  .auth-view:not([hidden]) { animation: authFadeIn .2s ease both; }
+  @media (prefers-reduced-motion: reduce) {
+    .app-view:not([hidden]), .auth-view:not([hidden]) { animation: none; }
+    .app-nav-btn { transition: none; }
+  }
   .auth-shell {
     display: grid; grid-template-columns: 1fr 1fr; min-height: 100%;
   }
@@ -897,11 +962,21 @@
 <div class="app-view" id="appView" hidden>
   <header class="app-header">
     <div class="app-header-inner">
-      <a href="#" class="logo" id="appLogo"><span class="logo-mark">⚡</span> KantinKilat</a>
+      <a href="#" class="logo" id="appLogo" title="Kembali ke atas"><span class="logo-mark">⚡</span> KantinKilat</a>
       <div class="app-nav">
-        <button type="button" class="app-nav-btn app-cart-btn" id="appKeranjangBtn">Keranjang (0)</button>
-        <button type="button" class="app-nav-btn" id="appAkunBtn">Akun saya</button>
-        <button type="button" class="app-nav-btn app-nav-keluar" id="appKeluarBtn">Keluar</button>
+        <button type="button" class="app-nav-btn app-cart-btn" id="appKeranjangBtn" aria-label="Keranjang (0)" title="Lihat keranjang">
+          <svg class="app-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span class="app-nav-label">Keranjang</span>
+          <span class="app-cart-count" id="appKeranjangCount" aria-hidden="true">0</span>
+        </button>
+        <button type="button" class="app-nav-btn app-akun-btn" id="appAkunBtn" aria-label="Akun saya" title="Buka akun saya">
+          <span class="app-avatar" id="appAvatar" aria-hidden="true">A</span>
+          <span class="app-nav-label">Akun saya</span>
+        </button>
+        <button type="button" class="app-nav-btn app-nav-keluar" id="appKeluarBtn" title="Keluar dari akun">
+          <svg class="app-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span class="app-nav-label">Keluar</span>
+        </button>
       </div>
     </div>
   </header>
@@ -1554,12 +1629,14 @@ window.SUPABASE_ANON_KEY = 'sb_publishable_K3ldJIP4_W0nAnpvkO1q4g_-t359KPI';   /
   var appLogo = document.getElementById('appLogo');
   var appKeranjang = document.getElementById('appKeranjang');
   var appKeranjangBtn = document.getElementById('appKeranjangBtn');
+  var appKeranjangCount = document.getElementById('appKeranjangCount');
   var appKeranjangList = document.getElementById('appKeranjangList');
   var appKeranjangTotal = document.getElementById('appKeranjangTotal');
   var appCatatan = document.getElementById('appCatatan');
   var appKirimPesanan = document.getElementById('appKirimPesanan');
   var appPesanMsg = document.getElementById('appPesanMsg');
   var appAkunBtn = document.getElementById('appAkunBtn');
+  var appAvatar = document.getElementById('appAvatar');
   var appKeluarBtn = document.getElementById('appKeluarBtn');
   var appData = [];
   var appKategori = 'Semua';
@@ -1577,6 +1654,13 @@ window.SUPABASE_ANON_KEY = 'sb_publishable_K3ldJIP4_W0nAnpvkO1q4g_-t359KPI';   /
     if (cls) n.className = cls;
     if (teks !== undefined && teks !== null) n.textContent = String(teks);
     return n;
+  }
+
+  function inisialNama(nama) {
+    var bagian = String(nama || '').trim().split(/\s+/).filter(Boolean);
+    if (!bagian.length) return 'P';
+    if (bagian.length === 1) return bagian[0].slice(0, 2).toUpperCase();
+    return (bagian[0].charAt(0) + bagian[1].charAt(0)).toUpperCase();
   }
 
   function rupiah(n) {
@@ -1650,9 +1734,6 @@ window.SUPABASE_ANON_KEY = 'sb_publishable_K3ldJIP4_W0nAnpvkO1q4g_-t359KPI';   /
       if (!btn.disabled) {
         btn.addEventListener('click', function () {
           tambahKeKeranjang(r);
-          if (appKeranjang && appKeranjangBtn) {
-            appKeranjangBtn.textContent = 'Keranjang (' + jumlahItem() + ')';
-          }
         });
       }
       foot.appendChild(btn);
@@ -1696,6 +1777,15 @@ window.SUPABASE_ANON_KEY = 'sb_publishable_K3ldJIP4_W0nAnpvkO1q4g_-t359KPI';   /
     return t;
   }
 
+  function perbaruiNavKeranjang() {
+    var n = jumlahItem();
+    if (appKeranjangCount) appKeranjangCount.textContent = n;
+    if (appKeranjangBtn) {
+      appKeranjangBtn.classList.toggle('has-items', n > 0);
+      appKeranjangBtn.setAttribute('aria-label', 'Keranjang (' + n + ')');
+    }
+  }
+
   function tambahKeKeranjang(menu) {
     if (!keranjang[menu.id]) {
       keranjang[menu.id] = {
@@ -1718,7 +1808,7 @@ window.SUPABASE_ANON_KEY = 'sb_publishable_K3ldJIP4_W0nAnpvkO1q4g_-t359KPI';   /
   }
 
   function renderKeranjang() {
-    if (appKeranjangBtn) appKeranjangBtn.textContent = 'Keranjang (' + jumlahItem() + ')';
+    perbaruiNavKeranjang();
     if (!appKeranjang || !appKeranjangList) return;
     var ids = Object.keys(keranjang);
     if (!ids.length) {
@@ -1755,7 +1845,9 @@ window.SUPABASE_ANON_KEY = 'sb_publishable_K3ldJIP4_W0nAnpvkO1q4g_-t359KPI';   /
 
   function tampilApp(profil) {
     if (!appView) return;
-    if (appNama) appNama.textContent = (profil && profil.nama) || 'Pengguna';
+    var namaTampil = (profil && profil.nama) || 'Pengguna';
+    if (appNama) appNama.textContent = namaTampil;
+    if (appAvatar) appAvatar.textContent = inisialNama(namaTampil);
     appView.hidden = false;
     kunciScroll();
     track('app_buka', { event_category: 'app', aplikasi: 'kantinkilat' });
