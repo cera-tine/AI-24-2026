@@ -62,7 +62,7 @@
       return Promise.reject(new Error('nama_email_wajib'));
     }
     return siap().then(function (sb) {
-      return sb.from('pendaftar').insert(baris).select('id').single();
+      return sb.from('pendaftar').insert(baris);
     }).then(function (res) {
       if (res.error) {
         // 23505 = email + paket sudah pernah daftar
@@ -73,7 +73,7 @@
         }
         throw new Error(res.error.message || 'gagal_simpan');
       }
-      return res.data;
+      return null;
     });
   }
 
