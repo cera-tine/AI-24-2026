@@ -603,8 +603,8 @@
           <small>Ini dipakai untuk mencarikan partner yang skill-nya melengkapi kamu.</small>
         </div>
         <div class="field">
-          <label for="paket">Paket akses</label>
-          <select id="paket" name="paket" required>
+          <label for="paketPilihan">Paket akses</label>
+          <select id="paketPilihan" name="paket" required>
             <option value="">— Pilih —</option>
             <option value="gratis">Gratis — daftar tunggu</option>
             <option value="prioritas">Akses Prioritas — Rp 10.000</option>
@@ -875,7 +875,7 @@ document.addEventListener('click', function (e) {
       email: (document.getElementById('email') || {}).value || '',
       kampus: (document.getElementById('kampus') || {}).value || '',
       peran: (document.getElementById('peran') || {}).value || '',
-      paket: (document.getElementById('paket') || {}).value || 'gratis'
+      paket: (document.getElementById('paketPilihan') || {}).value || 'gratis'
     };
     track('form_submit_attempt', {
       event_category: 'form',

@@ -627,8 +627,8 @@
           <small>Kalau kamu pemilik kantin, kami akan bantu pasang QR di meja.</small>
         </div>
         <div class="field">
-          <label for="paket">Paket</label>
-          <select id="paket" name="paket" required>
+          <label for="paketPilihan">Paket</label>
+          <select id="paketPilihan" name="paket" required>
             <option value="">— Pilih —</option>
             <option value="gratis">Gratis — daftar tunggu</option>
             <option value="prioritas">Kartu Langganan — Rp 10.000</option>
@@ -890,7 +890,7 @@ document.addEventListener('click', function (e) {
       email: (document.getElementById('email') || {}).value || '',
       kampus: (document.getElementById('kampus') || {}).value || '',
       peran: (document.getElementById('peran') || {}).value || '',
-      paket: (document.getElementById('paket') || {}).value || 'gratis'
+      paket: (document.getElementById('paketPilihan') || {}).value || 'gratis'
     };
   }
 
