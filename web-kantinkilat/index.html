@@ -292,6 +292,132 @@
   .form-msg.ok { display: block; background: #dcfce7; color: #15803d; font-weight: 600; }
   .form-msg.err { display: block; background: #fee2e2; color: #b91c1c; }
 
+  /* ---------- APP VIEW: SIAP PESAN (setelah login) ---------- */
+  .app-view {
+    position: fixed; inset: 0; z-index: 150; overflow-y: auto;
+    background: var(--abu-muda);
+  }
+  .app-view[hidden] { display: none; }
+  .app-header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(255,255,255,.94); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--garis);
+  }
+  .app-header-inner {
+    max-width: 1080px; margin: 0 auto; padding: 0 24px;
+    height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .app-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .app-nav-btn {
+    border: 0; background: transparent; padding: 8px 12px; border-radius: 8px;
+    font: inherit; font-size: 14px; font-weight: 600; color: var(--abu); cursor: pointer;
+  }
+  .app-nav-btn:hover { background: var(--oranye-muda); color: var(--oranye-gelap); }
+  .app-nav-keluar { color: #b91c1c; }
+  .app-nav-keluar:hover { background: #fee2e2; color: #b91c1c; }
+  .app-cart-btn { background: var(--oranye); color: #fff; }
+  .app-cart-btn:hover { background: var(--oranye-gelap); color: #fff; }
+  .app-main { max-width: 1080px; margin: 0 auto; padding: 32px 24px 72px; }
+  .app-hero {
+    background: linear-gradient(135deg, #fff7ed 0%, #ffffff 60%, #fef3c7 100%);
+    border: 1px solid var(--garis); border-radius: 20px;
+    padding: 32px; margin-bottom: 28px;
+  }
+  .app-eyebrow {
+    font-size: 12.5px; font-weight: 700; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--oranye); margin-bottom: 8px;
+  }
+  .app-hero h1 { font-size: clamp(26px, 4vw, 38px); margin-bottom: 8px; letter-spacing: -.03em; }
+  .app-hero p { font-size: 15.5px; color: var(--abu); max-width: 600px; }
+  .app-search-row { display: flex; gap: 10px; margin-top: 24px; max-width: 620px; }
+  .app-search-row input {
+    flex: 1; min-width: 0; padding: 12px 16px; font-size: 15px; font-family: inherit;
+    border: 1px solid var(--garis); border-radius: 10px; background: #fff; color: var(--teks);
+  }
+  .app-search-row input:focus {
+    outline: none; border-color: var(--oranye);
+    box-shadow: 0 0 0 3px rgba(234,88,12,.12);
+  }
+  .app-search-row .btn { padding: 12px 22px; font-size: 14.5px; }
+  .app-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+  .app-chip {
+    border: 1px solid var(--garis); background: #fff; color: var(--abu);
+    padding: 7px 14px; border-radius: 999px; font: inherit; font-size: 13px;
+    font-weight: 600; cursor: pointer;
+  }
+  .app-chip:hover { border-color: var(--oranye); color: var(--oranye); }
+  .app-chip.active { background: var(--oranye); border-color: var(--oranye); color: #fff; }
+  .app-status {
+    font-size: 14.5px; color: var(--abu); background: #fff; border: 1px solid var(--garis);
+    border-radius: 12px; padding: 18px 20px; margin-bottom: 20px;
+  }
+  .app-status.err { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
+  .app-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .app-card {
+    background: #fff; border: 1px solid var(--garis); border-radius: 16px;
+    padding: 22px; display: flex; flex-direction: column; gap: 10px;
+    box-shadow: 0 2px 10px rgba(15,23,42,.04);
+  }
+  .app-card-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .app-badge {
+    font-size: 11.5px; font-weight: 700;
+    background: var(--oranye-muda); color: var(--oranye-gelap);
+    padding: 4px 10px; border-radius: 999px;
+  }
+  .app-harga { font-size: 15px; font-weight: 800; color: var(--oranye-gelap); }
+  .app-card h3 { font-size: 17px; line-height: 1.3; letter-spacing: -.01em; }
+  .app-kantin { font-size: 13px; color: var(--abu); font-weight: 600; }
+  .app-deskripsi { font-size: 14px; color: #44403c; }
+  .app-card-foot { margin-top: auto; padding-top: 8px; display: flex; gap: 8px; }
+  .app-card-foot .btn { padding: 9px 18px; font-size: 13.5px; }
+  .app-card-foot .btn:disabled { opacity: .55; cursor: not-allowed; }
+  .app-cart {
+    background: #fff; border: 1px solid var(--garis); border-radius: 18px;
+    padding: 24px; margin-top: 28px; box-shadow: 0 4px 18px rgba(15,23,42,.05);
+  }
+  .app-cart[hidden] { display: none; }
+  .app-cart h3 { font-size: 19px; margin-bottom: 12px; }
+  .app-cart-row {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 0; border-bottom: 1px solid var(--garis);
+  }
+  .app-cart-row:last-of-type { border-bottom: 0; }
+  .app-cart-nama { flex: 1; font-size: 14.5px; font-weight: 600; }
+  .app-cart-harga { font-size: 13.5px; color: var(--abu); white-space: nowrap; }
+  .app-qty { display: flex; align-items: center; gap: 6px; }
+  .app-qty button {
+    width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--garis);
+    background: #fff; font: inherit; font-weight: 700; cursor: pointer; color: var(--teks);
+  }
+  .app-qty button:hover { border-color: var(--oranye); color: var(--oranye); }
+  .app-qty span { min-width: 20px; text-align: center; font-size: 14px; font-weight: 700; }
+  .app-cart-total {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 0 4px; font-weight: 800; font-size: 16px;
+  }
+  .app-cart-total strong { color: var(--oranye-gelap); }
+  .app-cart textarea {
+    width: 100%; min-height: 70px; padding: 11px 14px; border: 1px solid var(--garis);
+    border-radius: 10px; font: inherit; font-size: 14px; resize: vertical; margin: 8px 0 14px;
+  }
+  .app-cart textarea:focus {
+    outline: none; border-color: var(--oranye);
+    box-shadow: 0 0 0 3px rgba(234,88,12,.12);
+  }
+  .app-cart .btn { width: 100%; }
+  .app-cart-msg { font-size: 14px; margin-top: 10px; min-height: 20px; }
+  .app-cart-msg.ok { color: #15803d; }
+  .app-cart-msg.err { color: #b91c1c; }
+  @media (max-width: 900px) { .app-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 680px) {
+    .app-grid { grid-template-columns: 1fr; }
+    .app-hero { padding: 24px 20px; }
+    .app-main { padding: 24px 16px 72px; }
+    .app-header-inner { padding: 0 16px; }
+    .app-search-row { flex-direction: column; }
+    .app-nav-btn { padding: 7px 9px; font-size: 13px; }
+  }
+
   /* ---------- AUTH (full-page, ala Sifela) ---------- */
   .auth-view {
     position: fixed; inset: 0; z-index: 300;
@@ -767,6 +893,45 @@
   </div>
 </footer>
 
+<!-- ======================= APP VIEW: SIAP PESAN ======================= -->
+<div class="app-view" id="appView" hidden>
+  <header class="app-header">
+    <div class="app-header-inner">
+      <a href="#" class="logo" id="appLogo"><span class="logo-mark">⚡</span> KantinKilat</a>
+      <div class="app-nav">
+        <button type="button" class="app-nav-btn app-cart-btn" id="appKeranjangBtn">Keranjang (0)</button>
+        <button type="button" class="app-nav-btn" id="appAkunBtn">Akun saya</button>
+        <button type="button" class="app-nav-btn app-nav-keluar" id="appKeluarBtn">Keluar</button>
+      </div>
+    </div>
+  </header>
+  <main class="app-main">
+    <section class="app-hero">
+      <div class="app-eyebrow">Halo, <span id="appNama">—</span> · KantinKilat</div>
+      <h1>Siap pesan?</h1>
+      <p>Pilih menu dari kantin kampus, masukkan ke keranjang, lalu ambil saat pesanan siap.</p>
+      <div class="app-search-row">
+        <input type="search" id="appCari" placeholder="Cari menu, kantin, atau kategori..." aria-label="Cari menu">
+        <button type="button" class="btn btn-primary" id="appCariBtn">Cari</button>
+      </div>
+      <div class="app-chips" id="appChips"></div>
+    </section>
+
+    <div class="app-status" id="appStatus">Memuat menu...</div>
+    <div class="app-grid" id="appGrid" hidden></div>
+
+    <section class="app-cart" id="appKeranjang" hidden>
+      <h3>Keranjang pesanan</h3>
+      <div id="appKeranjangList"></div>
+      <div class="app-cart-total"><span>Total</span><strong id="appKeranjangTotal">Rp 0</strong></div>
+      <label for="appCatatan" class="app-kantin" style="display:block;margin-top:8px">Catatan (opsional)</label>
+      <textarea id="appCatatan" placeholder="Contoh: tanpa sambal, es teh kurang manis..."></textarea>
+      <button type="button" class="btn btn-primary" id="appKirimPesanan">Kirim pesanan</button>
+      <div class="app-cart-msg" id="appPesanMsg"></div>
+    </section>
+  </main>
+</div>
+
 <!-- ======================= AUTH OVERLAY (full-page) ======================= -->
 <div class="auth-view" id="authView" role="dialog" aria-modal="true" aria-label="Masuk atau daftar akun" hidden>
   <div class="auth-shell">
@@ -1193,7 +1358,7 @@ window.SUPABASE_ANON_KEY = 'sb_publishable_K3ldJIP4_W0nAnpvkO1q4g_-t359KPI';   /
   function bukaAuth(mana) {
     if (!authView) return;
     authView.hidden = false;
-    document.body.style.overflow = 'hidden';
+    kunciScroll();
     if (siap && !profilAktif && panel) {
       panel.hidden = false;
       tampilTab(mana || 'masuk');
@@ -1207,7 +1372,7 @@ window.SUPABASE_ANON_KEY = 'sb_publishable_K3ldJIP4_W0nAnpvkO1q4g_-t359KPI';   /
   function tutupAuth() {
     if (!authView) return;
     authView.hidden = true;
-    document.body.style.overflow = '';
+    kunciScroll();
     track('akun_tutup', { event_category: 'akun' });
   }
 
@@ -1276,10 +1441,16 @@ window.SUPABASE_ANON_KEY = 'sb_publishable_K3ldJIP4_W0nAnpvkO1q4g_-t359KPI';   /
     }).catch(function () {
       tulisStatus('tidak bisa dimuat');
     });
+
+    tampilApp(profil);
   }
 
   function tampilBelumLogin() {
     profilAktif = null;
+    if (appView) appView.hidden = true;
+    kunciScroll();
+    keranjang = {};
+    renderKeranjang();
     if (panelAkun) panelAkun.hidden = true;
     if (authTabs) authTabs.style.display = 'flex';
     if (panel) panel.hidden = false;
@@ -1320,6 +1491,7 @@ window.SUPABASE_ANON_KEY = 'sb_publishable_K3ldJIP4_W0nAnpvkO1q4g_-t359KPI';   /
       pesan('msgMasuk', 'ok', '');
       tampilLogin(p);
       fMasuk.reset();
+      tutupAuth();
     }).catch(function (err) {
       track('akun_masuk_error', { event_category: 'akun' });
       pesan('msgMasuk', 'err', 'Gagal masuk: ' + (err.message || 'cek email & sandi'));
@@ -1351,6 +1523,7 @@ window.SUPABASE_ANON_KEY = 'sb_publishable_K3ldJIP4_W0nAnpvkO1q4g_-t359KPI';   /
           pesan('msgBuatAkun', 'ok', '');
           fDaftar.reset();
           tampilLogin(p);
+          tutupAuth();
         });
       }
     }).catch(function (err) {
@@ -1369,6 +1542,275 @@ window.SUPABASE_ANON_KEY = 'sb_publishable_K3ldJIP4_W0nAnpvkO1q4g_-t359KPI';   /
   if (btnKeluar) btnKeluar.addEventListener('click', keluarAkun);
   var btnKeluarLanding = document.getElementById('btnKeluarLanding');
   if (btnKeluarLanding) btnKeluarLanding.addEventListener('click', keluarAkun);
+
+  /* ---------------- app view: Siap pesan ---------------- */
+  var appView = document.getElementById('appView');
+  var appNama = document.getElementById('appNama');
+  var appCari = document.getElementById('appCari');
+  var appCariBtn = document.getElementById('appCariBtn');
+  var appChips = document.getElementById('appChips');
+  var appStatus = document.getElementById('appStatus');
+  var appGrid = document.getElementById('appGrid');
+  var appLogo = document.getElementById('appLogo');
+  var appKeranjang = document.getElementById('appKeranjang');
+  var appKeranjangBtn = document.getElementById('appKeranjangBtn');
+  var appKeranjangList = document.getElementById('appKeranjangList');
+  var appKeranjangTotal = document.getElementById('appKeranjangTotal');
+  var appCatatan = document.getElementById('appCatatan');
+  var appKirimPesanan = document.getElementById('appKirimPesanan');
+  var appPesanMsg = document.getElementById('appPesanMsg');
+  var appAkunBtn = document.getElementById('appAkunBtn');
+  var appKeluarBtn = document.getElementById('appKeluarBtn');
+  var appData = [];
+  var appKategori = 'Semua';
+  var appDimuat = false;
+  var appMemuat = false;
+  var keranjang = {};
+
+  function kunciScroll() {
+    var perlu = (authView && !authView.hidden) || (appView && !appView.hidden);
+    document.body.style.overflow = perlu ? 'hidden' : '';
+  }
+
+  function el(tag, cls, teks) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (teks !== undefined && teks !== null) n.textContent = String(teks);
+    return n;
+  }
+
+  function rupiah(n) {
+    return 'Rp ' + (Number(n) || 0).toLocaleString('id-ID');
+  }
+
+  function gagalMuatMenu(err) {
+    if (!appStatus) return;
+    appStatus.hidden = false;
+    appStatus.className = 'app-status err';
+    appStatus.textContent = 'Data menu belum bisa dimuat. Pastikan tabel "menu_kantin" sudah dibuat di Supabase (jalankan supabase/schema-tahap-2-app.sql).' +
+      ((err && err.message) ? ' (' + err.message + ')' : '');
+    if (appGrid) appGrid.hidden = true;
+  }
+
+  function renderChipsMenu() {
+    if (!appChips) return;
+    var kategori = ['Semua'];
+    appData.forEach(function (r) {
+      if (r.kategori && kategori.indexOf(r.kategori) === -1) kategori.push(r.kategori);
+    });
+    appChips.innerHTML = '';
+    kategori.forEach(function (k) {
+      var b = el('button', 'app-chip' + (k === appKategori ? ' active' : ''), k);
+      b.type = 'button';
+      b.addEventListener('click', function () {
+        appKategori = k;
+        renderChipsMenu();
+        renderMenu();
+      });
+      appChips.appendChild(b);
+    });
+  }
+
+  function renderMenu() {
+    if (!appGrid) return;
+    var q = (appCari && appCari.value ? appCari.value : '').trim().toLowerCase();
+    var hasil = appData.filter(function (r) {
+      if (appKategori !== 'Semua' && r.kategori !== appKategori) return false;
+      if (!q) return true;
+      return [r.nama, r.kantin, r.kategori, r.deskripsi]
+        .join(' ').toLowerCase().indexOf(q) !== -1;
+    });
+    appGrid.innerHTML = '';
+    if (!hasil.length) {
+      if (appStatus) {
+        appStatus.hidden = false;
+        appStatus.className = 'app-status';
+        appStatus.textContent = appData.length
+          ? 'Tidak ada menu yang cocok dengan pencarianmu.'
+          : 'Belum ada data menu. Tambahkan lewat Supabase Table Editor.';
+      }
+      appGrid.hidden = true;
+      return;
+    }
+    if (appStatus) appStatus.hidden = true;
+    appGrid.hidden = false;
+    hasil.forEach(function (r) {
+      var card = el('article', 'app-card');
+      var top = el('div', 'app-card-top');
+      top.appendChild(el('span', 'app-badge', r.kategori || 'Menu'));
+      top.appendChild(el('span', 'app-harga', rupiah(r.harga)));
+      card.appendChild(top);
+      card.appendChild(el('h3', '', r.nama || 'Tanpa nama'));
+      card.appendChild(el('div', 'app-kantin', r.kantin || 'Kantin kampus'));
+      card.appendChild(el('p', 'app-deskripsi', r.deskripsi || ''));
+      var foot = el('div', 'app-card-foot');
+      var btn = el('button', 'btn btn-primary', r.tersedia === false ? 'Tidak tersedia' : 'Tambah ke keranjang');
+      btn.type = 'button';
+      btn.disabled = r.tersedia === false;
+      if (!btn.disabled) {
+        btn.addEventListener('click', function () {
+          tambahKeKeranjang(r);
+          if (appKeranjang && appKeranjangBtn) {
+            appKeranjangBtn.textContent = 'Keranjang (' + jumlahItem() + ')';
+          }
+        });
+      }
+      foot.appendChild(btn);
+      card.appendChild(foot);
+      appGrid.appendChild(card);
+    });
+  }
+
+  function muatMenu(force) {
+    if (appMemuat) return;
+    if (appDimuat && !force) { renderMenu(); return; }
+    appMemuat = true;
+    if (appStatus) {
+      appStatus.hidden = false;
+      appStatus.className = 'app-status';
+      appStatus.textContent = 'Memuat menu...';
+    }
+    HekaDB.daftarMenu().then(function (rows) {
+      appData = rows || [];
+      appDimuat = true;
+      appMemuat = false;
+      renderChipsMenu();
+      renderMenu();
+    }).catch(function (err) {
+      appMemuat = false;
+      gagalMuatMenu(err);
+    });
+  }
+
+  function jumlahItem() {
+    var n = 0;
+    Object.keys(keranjang).forEach(function (k) { n += keranjang[k].jumlah; });
+    return n;
+  }
+
+  function totalKeranjang() {
+    var t = 0;
+    Object.keys(keranjang).forEach(function (k) {
+      t += keranjang[k].harga * keranjang[k].jumlah;
+    });
+    return t;
+  }
+
+  function tambahKeKeranjang(menu) {
+    if (!keranjang[menu.id]) {
+      keranjang[menu.id] = {
+        id: menu.id,
+        nama: menu.nama,
+        harga: Number(menu.harga) || 0,
+        jumlah: 0
+      };
+    }
+    keranjang[menu.id].jumlah += 1;
+    renderKeranjang();
+  }
+
+  function ubahJumlah(id, delta) {
+    var it = keranjang[id];
+    if (!it) return;
+    it.jumlah += delta;
+    if (it.jumlah <= 0) delete keranjang[id];
+    renderKeranjang();
+  }
+
+  function renderKeranjang() {
+    if (appKeranjangBtn) appKeranjangBtn.textContent = 'Keranjang (' + jumlahItem() + ')';
+    if (!appKeranjang || !appKeranjangList) return;
+    var ids = Object.keys(keranjang);
+    if (!ids.length) {
+      appKeranjang.hidden = true;
+      appKeranjangList.innerHTML = '';
+      if (appPesanMsg) appPesanMsg.textContent = '';
+      return;
+    }
+    appKeranjang.hidden = false;
+    appKeranjangList.innerHTML = '';
+    ids.forEach(function (id) {
+      var it = keranjang[id];
+      var row = el('div', 'app-cart-row');
+      row.appendChild(el('div', 'app-cart-nama', it.nama));
+      row.appendChild(el('div', 'app-cart-harga', rupiah(it.harga * it.jumlah)));
+      var qty = el('div', 'app-qty');
+      var kurang = el('button', '', '−');
+      kurang.type = 'button';
+      kurang.setAttribute('aria-label', 'Kurangi ' + it.nama);
+      kurang.addEventListener('click', function () { ubahJumlah(id, -1); });
+      var jml = el('span', '', it.jumlah);
+      var tambah = el('button', '', '+');
+      tambah.type = 'button';
+      tambah.setAttribute('aria-label', 'Tambah ' + it.nama);
+      tambah.addEventListener('click', function () { ubahJumlah(id, 1); });
+      qty.appendChild(kurang);
+      qty.appendChild(jml);
+      qty.appendChild(tambah);
+      row.appendChild(qty);
+      appKeranjangList.appendChild(row);
+    });
+    if (appKeranjangTotal) appKeranjangTotal.textContent = rupiah(totalKeranjang());
+  }
+
+  function tampilApp(profil) {
+    if (!appView) return;
+    if (appNama) appNama.textContent = (profil && profil.nama) || 'Pengguna';
+    appView.hidden = false;
+    kunciScroll();
+    track('app_buka', { event_category: 'app', aplikasi: 'kantinkilat' });
+    muatMenu(false);
+  }
+
+  if (appCari) appCari.addEventListener('input', renderMenu);
+  if (appCariBtn) appCariBtn.addEventListener('click', renderMenu);
+  if (appLogo) appLogo.addEventListener('click', function (e) {
+    e.preventDefault();
+    if (appView) appView.scrollTop = 0;
+  });
+  if (appKeranjangBtn) appKeranjangBtn.addEventListener('click', function () {
+    if (appKeranjang && !appKeranjang.hidden) {
+      appKeranjang.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+  if (appAkunBtn) appAkunBtn.addEventListener('click', function () { bukaAuth('masuk'); });
+  if (appKeluarBtn) appKeluarBtn.addEventListener('click', keluarAkun);
+  if (appKirimPesanan) appKirimPesanan.addEventListener('click', function () {
+    var ids = Object.keys(keranjang);
+    if (!ids.length) return;
+    var items = ids.map(function (id) {
+      var it = keranjang[id];
+      return { id: it.id, nama: it.nama, harga: it.harga, jumlah: it.jumlah };
+    });
+    var total = totalKeranjang();
+    var catatan = (appCatatan && appCatatan.value ? appCatatan.value : '').trim();
+    appKirimPesanan.disabled = true;
+    if (appPesanMsg) {
+      appPesanMsg.className = 'app-cart-msg';
+      appPesanMsg.textContent = 'Mengirim pesanan...';
+    }
+    HekaDB.buatPesanan({
+      nama: (profilAktif && profilAktif.nama) || '',
+      email: (profilAktif && profilAktif.email) || '',
+      items: items,
+      total: total,
+      catatan: catatan
+    }).then(function () {
+      keranjang = {};
+      if (appCatatan) appCatatan.value = '';
+      renderKeranjang();
+      if (appPesanMsg) {
+        appPesanMsg.className = 'app-cart-msg ok';
+        appPesanMsg.textContent = 'Pesanan terkirim! Pesananmu akan segera disiapkan.';
+      }
+      track('pesanan_kirim', { event_category: 'app', total: total, jumlah_item: items.length });
+    }).catch(function (err) {
+      if (appPesanMsg) {
+        appPesanMsg.className = 'app-cart-msg err';
+        appPesanMsg.textContent = 'Gagal mengirim pesanan: ' + ((err && err.message) || 'coba lagi');
+      }
+    }).then(function () { appKirimPesanan.disabled = false; });
+  });
 })();
 </script>
 </body>

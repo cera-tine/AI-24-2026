@@ -271,6 +271,93 @@
   .form-msg.ok { display: block; background: #dcfce7; color: #15803d; font-weight: 600; }
   .form-msg.err { display: block; background: #fee2e2; color: #b91c1c; }
 
+  /* ---------- APP VIEW: SIAP CARI LOMBA (setelah login) ---------- */
+  .app-view {
+    position: fixed; inset: 0; z-index: 150; overflow-y: auto;
+    background: var(--abu-muda);
+  }
+  .app-view[hidden] { display: none; }
+  .app-header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(255,255,255,.94); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--garis);
+  }
+  .app-header-inner {
+    max-width: 1080px; margin: 0 auto; padding: 0 24px;
+    height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .app-nav { display: flex; align-items: center; gap: 8px; }
+  .app-nav-btn {
+    border: 0; background: transparent; padding: 8px 12px; border-radius: 8px;
+    font: inherit; font-size: 14px; font-weight: 600; color: var(--abu); cursor: pointer;
+  }
+  .app-nav-btn:hover { background: var(--biru-muda); color: var(--biru-gelap); }
+  .app-nav-keluar { color: #b91c1c; }
+  .app-nav-keluar:hover { background: #fee2e2; color: #b91c1c; }
+  .app-main { max-width: 1080px; margin: 0 auto; padding: 32px 24px 72px; }
+  .app-hero {
+    background: linear-gradient(135deg, #eff6ff 0%, #ffffff 60%, #f5f3ff 100%);
+    border: 1px solid var(--garis); border-radius: 20px;
+    padding: 32px; margin-bottom: 28px;
+  }
+  .app-eyebrow {
+    font-size: 12.5px; font-weight: 700; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--biru); margin-bottom: 8px;
+  }
+  .app-hero h1 { font-size: clamp(26px, 4vw, 38px); margin-bottom: 8px; letter-spacing: -.03em; }
+  .app-hero p { font-size: 15.5px; color: var(--abu); max-width: 600px; }
+  .app-search-row { display: flex; gap: 10px; margin-top: 24px; max-width: 620px; }
+  .app-search-row input {
+    flex: 1; min-width: 0; padding: 12px 16px; font-size: 15px; font-family: inherit;
+    border: 1px solid var(--garis); border-radius: 10px; background: #fff; color: var(--teks);
+  }
+  .app-search-row input:focus {
+    outline: none; border-color: var(--biru);
+    box-shadow: 0 0 0 3px rgba(37,99,235,.12);
+  }
+  .app-search-row .btn { padding: 12px 22px; font-size: 14.5px; }
+  .app-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+  .app-chip {
+    border: 1px solid var(--garis); background: #fff; color: var(--abu);
+    padding: 7px 14px; border-radius: 999px; font: inherit; font-size: 13px;
+    font-weight: 600; cursor: pointer;
+  }
+  .app-chip:hover { border-color: var(--biru); color: var(--biru); }
+  .app-chip.active { background: var(--biru); border-color: var(--biru); color: #fff; }
+  .app-status {
+    font-size: 14.5px; color: var(--abu); background: #fff; border: 1px solid var(--garis);
+    border-radius: 12px; padding: 18px 20px; margin-bottom: 20px;
+  }
+  .app-status.err { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
+  .app-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .app-card {
+    background: #fff; border: 1px solid var(--garis); border-radius: 16px;
+    padding: 22px; display: flex; flex-direction: column; gap: 10px;
+    box-shadow: 0 2px 10px rgba(15,23,42,.04);
+  }
+  .app-card.expired { opacity: .65; }
+  .app-card-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .app-badge {
+    font-size: 11.5px; font-weight: 700; letter-spacing: .02em;
+    background: var(--biru-muda); color: var(--biru-gelap);
+    padding: 4px 10px; border-radius: 999px;
+  }
+  .app-deadline { font-size: 12.5px; color: var(--abu); font-weight: 600; }
+  .app-deadline.expired { color: #b91c1c; }
+  .app-card h3 { font-size: 17.5px; line-height: 1.3; letter-spacing: -.01em; }
+  .app-penyelenggara { font-size: 13px; color: var(--abu); }
+  .app-deskripsi { font-size: 14px; color: #334155; }
+  .app-lokasi { font-size: 13px; color: var(--abu); }
+  .app-card-foot { margin-top: auto; padding-top: 8px; display: flex; gap: 8px; }
+  .app-card-foot .btn { padding: 9px 18px; font-size: 13.5px; }
+  @media (max-width: 760px) {
+    .app-grid { grid-template-columns: 1fr; }
+    .app-hero { padding: 24px 20px; }
+    .app-main { padding: 24px 16px 72px; }
+    .app-header-inner { padding: 0 16px; }
+    .app-search-row { flex-direction: column; }
+  }
+
   /* ---------- AUTH (full-page, ala Sifela) ---------- */
   .auth-view {
     position: fixed; inset: 0; z-index: 300;
@@ -747,6 +834,34 @@
   </div>
 </footer>
 
+<!-- ======================= APP VIEW: SIAP CARI LOMBA ======================= -->
+<div class="app-view" id="appView" hidden>
+  <header class="app-header">
+    <div class="app-header-inner">
+      <a href="#" class="logo" id="appLogo"><span class="logo-mark">◆</span> LombaLink</a>
+      <div class="app-nav">
+        <button type="button" class="app-nav-btn" id="appAkunBtn">Akun saya</button>
+        <button type="button" class="app-nav-btn app-nav-keluar" id="appKeluarBtn">Keluar</button>
+      </div>
+    </div>
+  </header>
+  <main class="app-main">
+    <section class="app-hero">
+      <div class="app-eyebrow">Halo, <span id="appNama">—</span> · LombaLink</div>
+      <h1>Siap cari lomba?</h1>
+      <p>Telusuri lomba yang cocok dengan minatmu, lalu temukan tim yang melengkapi skill-mu.</p>
+      <div class="app-search-row">
+        <input type="search" id="appCari" placeholder="Cari judul, penyelenggara, atau lokasi..." aria-label="Cari lomba">
+        <button type="button" class="btn btn-primary" id="appCariBtn">Cari</button>
+      </div>
+      <div class="app-chips" id="appChips"></div>
+    </section>
+
+    <div class="app-status" id="appStatus">Memuat data lomba...</div>
+    <div class="app-grid" id="appGrid" hidden></div>
+  </main>
+</div>
+
 <!-- ======================= AUTH OVERLAY (full-page) ======================= -->
 <div class="auth-view" id="authView" role="dialog" aria-modal="true" aria-label="Masuk atau daftar akun" hidden>
   <div class="auth-shell">
@@ -1169,7 +1284,7 @@ window.SUPABASE_ANON_KEY = 'sb_publishable_K3ldJIP4_W0nAnpvkO1q4g_-t359KPI';   /
   function bukaAuth(mana) {
     if (!authView) return;
     authView.hidden = false;
-    document.body.style.overflow = 'hidden';
+    kunciScroll();
     if (siap && !profilAktif && panel) {
       panel.hidden = false;
       tampilTab(mana || 'masuk');
@@ -1183,7 +1298,7 @@ window.SUPABASE_ANON_KEY = 'sb_publishable_K3ldJIP4_W0nAnpvkO1q4g_-t359KPI';   /
   function tutupAuth() {
     if (!authView) return;
     authView.hidden = true;
-    document.body.style.overflow = '';
+    kunciScroll();
     track('akun_tutup', { event_category: 'akun' });
   }
 
@@ -1252,10 +1367,14 @@ window.SUPABASE_ANON_KEY = 'sb_publishable_K3ldJIP4_W0nAnpvkO1q4g_-t359KPI';   /
     }).catch(function () {
       tulisStatus('tidak bisa dimuat');
     });
+
+    tampilApp(profil);
   }
 
   function tampilBelumLogin() {
     profilAktif = null;
+    if (appView) appView.hidden = true;
+    kunciScroll();
     if (panelAkun) panelAkun.hidden = true;
     if (authTabs) authTabs.style.display = 'flex';
     if (panel) panel.hidden = false;
@@ -1296,6 +1415,7 @@ window.SUPABASE_ANON_KEY = 'sb_publishable_K3ldJIP4_W0nAnpvkO1q4g_-t359KPI';   /
       pesan('msgMasuk', 'ok', '');
       tampilLogin(p);
       fMasuk.reset();
+      tutupAuth();
     }).catch(function (err) {
       track('akun_masuk_error', { event_category: 'akun' });
       pesan('msgMasuk', 'err', 'Gagal masuk: ' + (err.message || 'cek email & sandi'));
@@ -1327,6 +1447,7 @@ window.SUPABASE_ANON_KEY = 'sb_publishable_K3ldJIP4_W0nAnpvkO1q4g_-t359KPI';   /
           pesan('msgBuatAkun', 'ok', '');
           fDaftar.reset();
           tampilLogin(p);
+          tutupAuth();
         });
       }
     }).catch(function (err) {
@@ -1345,6 +1466,167 @@ window.SUPABASE_ANON_KEY = 'sb_publishable_K3ldJIP4_W0nAnpvkO1q4g_-t359KPI';   /
   if (btnKeluar) btnKeluar.addEventListener('click', keluarAkun);
   var btnKeluarLanding = document.getElementById('btnKeluarLanding');
   if (btnKeluarLanding) btnKeluarLanding.addEventListener('click', keluarAkun);
+
+  /* ---------------- app view: Siap cari lomba ---------------- */
+  var appView = document.getElementById('appView');
+  var appNama = document.getElementById('appNama');
+  var appCari = document.getElementById('appCari');
+  var appCariBtn = document.getElementById('appCariBtn');
+  var appChips = document.getElementById('appChips');
+  var appStatus = document.getElementById('appStatus');
+  var appGrid = document.getElementById('appGrid');
+  var appLogo = document.getElementById('appLogo');
+  var appAkunBtn = document.getElementById('appAkunBtn');
+  var appKeluarBtn = document.getElementById('appKeluarBtn');
+  var appData = [];
+  var appKategori = 'Semua';
+  var appDimuat = false;
+  var appMemuat = false;
+
+  function kunciScroll() {
+    var perlu = (authView && !authView.hidden) || (appView && !appView.hidden);
+    document.body.style.overflow = perlu ? 'hidden' : '';
+  }
+
+  function el(tag, cls, teks) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (teks !== undefined && teks !== null) n.textContent = String(teks);
+    return n;
+  }
+
+  function formatTanggal(iso) {
+    if (!iso) return '—';
+    var d = new Date(iso + 'T00:00:00');
+    if (isNaN(d.getTime())) return iso;
+    return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+  }
+
+  function tanggalLewat(iso) {
+    if (!iso) return false;
+    var d = new Date(iso + 'T23:59:59');
+    return !isNaN(d.getTime()) && d.getTime() < Date.now();
+  }
+
+  function gagalMuatLomba(err) {
+    if (!appStatus) return;
+    appStatus.hidden = false;
+    appStatus.className = 'app-status err';
+    appStatus.textContent = 'Data lomba belum bisa dimuat. Pastikan tabel "lomba" sudah dibuat di Supabase (jalankan supabase/schema-tahap-2-app.sql).' +
+      ((err && err.message) ? ' (' + err.message + ')' : '');
+    if (appGrid) appGrid.hidden = true;
+  }
+
+  function renderChipsLomba() {
+    if (!appChips) return;
+    var kategori = ['Semua'];
+    appData.forEach(function (r) {
+      if (r.kategori && kategori.indexOf(r.kategori) === -1) kategori.push(r.kategori);
+    });
+    appChips.innerHTML = '';
+    kategori.forEach(function (k) {
+      var b = el('button', 'app-chip' + (k === appKategori ? ' active' : ''), k);
+      b.type = 'button';
+      b.addEventListener('click', function () {
+        appKategori = k;
+        renderChipsLomba();
+        renderLomba();
+      });
+      appChips.appendChild(b);
+    });
+  }
+
+  function renderLomba() {
+    if (!appGrid) return;
+    var q = (appCari && appCari.value ? appCari.value : '').trim().toLowerCase();
+    var hasil = appData.filter(function (r) {
+      if (appKategori !== 'Semua' && r.kategori !== appKategori) return false;
+      if (!q) return true;
+      return [r.judul, r.penyelenggara, r.lokasi, r.kategori, r.deskripsi]
+        .join(' ').toLowerCase().indexOf(q) !== -1;
+    });
+    appGrid.innerHTML = '';
+    if (!hasil.length) {
+      if (appStatus) {
+        appStatus.hidden = false;
+        appStatus.className = 'app-status';
+        appStatus.textContent = appData.length
+          ? 'Tidak ada lomba yang cocok dengan pencarianmu.'
+          : 'Belum ada data lomba. Tambahkan lewat Supabase Table Editor.';
+      }
+      appGrid.hidden = true;
+      return;
+    }
+    if (appStatus) appStatus.hidden = true;
+    appGrid.hidden = false;
+    hasil.forEach(function (r) {
+      var lewat = tanggalLewat(r.deadline);
+      var card = el('article', 'app-card' + (lewat ? ' expired' : ''));
+      var top = el('div', 'app-card-top');
+      top.appendChild(el('span', 'app-badge', r.kategori || 'Umum'));
+      top.appendChild(el('span', 'app-deadline' + (lewat ? ' expired' : ''),
+        (lewat ? 'Lewat ' : 'Tutup ') + formatTanggal(r.deadline)));
+      card.appendChild(top);
+      card.appendChild(el('h3', '', r.judul || 'Tanpa judul'));
+      card.appendChild(el('div', 'app-penyelenggara', r.penyelenggara || '—'));
+      card.appendChild(el('p', 'app-deskripsi', r.deskripsi || ''));
+      card.appendChild(el('div', 'app-lokasi', 'Lokasi: ' + (r.lokasi || 'Online')));
+      var foot = el('div', 'app-card-foot');
+      var link = el('a', 'btn btn-primary', lewat ? 'Lihat info' : 'Lihat detail');
+      link.target = '_blank';
+      link.rel = 'noopener';
+      var url = /^https?:\/\//i.test(r.link || '') ? r.link : '';
+      if (url) {
+        link.href = url;
+      } else {
+        link.href = '#';
+        link.style.pointerEvents = 'none';
+        link.style.opacity = '.55';
+      }
+      foot.appendChild(link);
+      card.appendChild(foot);
+      appGrid.appendChild(card);
+    });
+  }
+
+  function muatLomba(force) {
+    if (appMemuat) return;
+    if (appDimuat && !force) { renderLomba(); return; }
+    appMemuat = true;
+    if (appStatus) {
+      appStatus.hidden = false;
+      appStatus.className = 'app-status';
+      appStatus.textContent = 'Memuat data lomba...';
+    }
+    HekaDB.daftarLomba().then(function (rows) {
+      appData = rows || [];
+      appDimuat = true;
+      appMemuat = false;
+      renderChipsLomba();
+      renderLomba();
+    }).catch(function (err) {
+      appMemuat = false;
+      gagalMuatLomba(err);
+    });
+  }
+
+  function tampilApp(profil) {
+    if (!appView) return;
+    if (appNama) appNama.textContent = (profil && profil.nama) || 'Pengguna';
+    appView.hidden = false;
+    kunciScroll();
+    track('app_buka', { event_category: 'app', aplikasi: 'lombalink' });
+    muatLomba(false);
+  }
+
+  if (appCari) appCari.addEventListener('input', renderLomba);
+  if (appCariBtn) appCariBtn.addEventListener('click', renderLomba);
+  if (appLogo) appLogo.addEventListener('click', function (e) {
+    e.preventDefault();
+    if (appView) appView.scrollTop = 0;
+  });
+  if (appAkunBtn) appAkunBtn.addEventListener('click', function () { bukaAuth('masuk'); });
+  if (appKeluarBtn) appKeluarBtn.addEventListener('click', keluarAkun);
 })();
 </script>
 </body>

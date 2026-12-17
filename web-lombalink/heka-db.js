@@ -158,6 +158,51 @@
     });
   }
 
+  /* ---------------- app view: lomba / menu / pesanan ---------------- */
+  function daftarLomba() {
+    return siap().then(function (sb) {
+      return sb.from('lomba')
+        .select('id, judul, penyelenggara, kategori, deadline, lokasi, deskripsi, link')
+        .order('deadline', { ascending: true });
+    }).then(function (res) {
+      if (res.error) throw new Error(res.error.message || 'gagal_memuat_lomba');
+      return res.data || [];
+    });
+  }
+
+  function daftarMenu() {
+    return siap().then(function (sb) {
+      return sb.from('menu_kantin')
+        .select('id, nama, kantin, kategori, harga, deskripsi, tersedia')
+        .order('kategori', { ascending: true })
+        .order('nama', { ascending: true });
+    }).then(function (res) {
+      if (res.error) throw new Error(res.error.message || 'gagal_memuat_menu');
+      return res.data || [];
+    });
+  }
+
+  function buatPesanan(data) {
+    return siap().then(function (sb) {
+      return sb.auth.getUser().then(function (res) {
+        var user = res.data && res.data.user;
+        if (!user) throw new Error('belum_masuk');
+        return sb.from('pesanan').insert({
+          user_id: user.id,
+          nama: (data && data.nama) || '',
+          email: (data && data.email) || '',
+          items: (data && data.items) || [],
+          total: (data && Number(data.total)) || 0,
+          catatan: (data && data.catatan) || '',
+          status: 'baru'
+        });
+      });
+    }).then(function (res) {
+      if (res && res.error) throw new Error(res.error.message || 'gagal_pesan');
+      return null;
+    });
+  }
+
   function statistik() {
     return siap().then(function (sb) {
       return sb.rpc('statistik_pendaftar');
@@ -178,6 +223,9 @@
     sesiSekarang: sesiSekarang,
     profilSekarang: profilSekarang,
     pendaftaranSaya: pendaftaranSaya,
+    daftarLomba: daftarLomba,
+    daftarMenu: daftarMenu,
+    buatPesanan: buatPesanan,
     statistik: statistik,
     get konfigurasi() { return { aplikasi: cfg.aplikasi, terisi: !!cfg.url }; }
   };
