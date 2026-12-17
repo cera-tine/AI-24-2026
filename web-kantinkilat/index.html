@@ -726,13 +726,30 @@
 <section id="akun">
   <div class="container" style="max-width:620px;text-align:center">
     <div class="section-label">Akun</div>
-    <h2>Sudah punya akun?</h2>
-    <p class="section-sub" style="margin:0 auto 28px;">
-      Masuk untuk menyimpan status pendaftaranmu dan menerima kabar lebih dulu.
-    </p>
-    <div class="cta-actions">
-      <button type="button" class="btn btn-primary" id="btnAkunMasuk" data-ga="akun_buka_masuk">Masuk</button>
-      <button type="button" class="btn btn-ghost" id="btnAkunDaftar" data-ga="akun_buka_daftar">Buat akun</button>
+
+    <div id="akunTamu">
+      <h2>Sudah punya akun?</h2>
+      <p class="section-sub" style="margin:0 auto 28px;">
+        Masuk untuk menyimpan status pendaftaranmu dan menerima kabar lebih dulu.
+      </p>
+      <div class="cta-actions">
+        <button type="button" class="btn btn-primary" id="btnAkunMasuk" data-ga="akun_buka_masuk">Masuk</button>
+        <button type="button" class="btn btn-ghost" id="btnAkunDaftar" data-ga="akun_buka_daftar">Buat akun</button>
+      </div>
+    </div>
+
+    <div id="akunMasukInfo" hidden>
+      <h2>Halo, <span id="akunSectionNama">—</span>.</h2>
+      <p class="section-sub" style="margin:0 auto 8px;">
+        Kamu sudah masuk sebagai <strong id="akunSectionEmail"></strong>.
+      </p>
+      <p style="font-size:14.5px;color:var(--abu);margin:0 0 28px;">
+        Status pendaftaran: <strong id="akunSectionStatus" style="color:var(--teks)">—</strong>
+      </p>
+      <div class="cta-actions">
+        <button type="button" class="btn btn-primary" id="btnBukaAkunSaya" data-ga="akun_buka_profil">Buka akun saya</button>
+        <button type="button" class="btn btn-ghost" id="btnKeluarLanding" data-ga="akun_keluar_landing">Keluar</button>
+      </div>
     </div>
   </div>
 </section>
@@ -1152,6 +1169,11 @@ window.SUPABASE_ANON_KEY = 'sb_publishable_K3ldJIP4_W0nAnpvkO1q4g_-t359KPI';   /
   var tabDaftar = document.getElementById('tabDaftarAkun');
   var navLink = document.getElementById('navAkunLink');
   var navMobile = document.getElementById('navAkunMobile');
+  var akunTamu = document.getElementById('akunTamu');
+  var akunMasukInfo = document.getElementById('akunMasukInfo');
+  var akunSectionNama = document.getElementById('akunSectionNama');
+  var akunSectionEmail = document.getElementById('akunSectionEmail');
+  var akunSectionStatus = document.getElementById('akunSectionStatus');
   var profilAktif = null;
 
   function pesan(id, tipe, teks) {
@@ -1207,6 +1229,8 @@ window.SUPABASE_ANON_KEY = 'sb_publishable_K3ldJIP4_W0nAnpvkO1q4g_-t359KPI';   /
   var btnDaftarCta = document.getElementById('btnAkunDaftar');
   if (btnMasukCta) btnMasukCta.addEventListener('click', function () { bukaAuth('masuk'); });
   if (btnDaftarCta) btnDaftarCta.addEventListener('click', function () { bukaAuth('daftar'); });
+  var btnBukaAkunSaya = document.getElementById('btnBukaAkunSaya');
+  if (btnBukaAkunSaya) btnBukaAkunSaya.addEventListener('click', function () { bukaAuth('masuk'); });
   if (tabMasuk) tabMasuk.addEventListener('click', function () { tampilTab('masuk'); });
   if (tabDaftar) tabDaftar.addEventListener('click', function () { tampilTab('daftar'); });
   document.querySelectorAll('[data-auth-to]').forEach(function (b) {
@@ -1222,25 +1246,35 @@ window.SUPABASE_ANON_KEY = 'sb_publishable_K3ldJIP4_W0nAnpvkO1q4g_-t359KPI';   /
     if (authTabs) authTabs.style.display = 'none';
     var n = document.getElementById('akunNamaTampil');
     var e = document.getElementById('akunEmailTampil');
-    if (n) n.textContent = (profil && profil.nama) || 'Pengguna';
-    if (e) e.textContent = (profil && profil.email) || '';
-    var status = document.getElementById('akunStatusDaftar');
-    if (status) status.textContent = 'memuat...';
+    var namaTampil = (profil && profil.nama) || 'Pengguna';
+    var emailTampil = (profil && profil.email) || '';
+    if (n) n.textContent = namaTampil;
+    if (e) e.textContent = emailTampil;
+    if (akunTamu) akunTamu.hidden = true;
+    if (akunMasukInfo) akunMasukInfo.hidden = false;
+    if (akunSectionNama) akunSectionNama.textContent = namaTampil;
+    if (akunSectionEmail) akunSectionEmail.textContent = emailTampil;
     if (navLink) { navLink.textContent = 'Akun saya'; }
     if (navMobile) { navMobile.textContent = 'Akun'; }
 
+    var status = document.getElementById('akunStatusDaftar');
+    function tulisStatus(teks) {
+      if (status) status.textContent = teks;
+      if (akunSectionStatus) akunSectionStatus.textContent = teks;
+    }
+    tulisStatus('memuat...');
+
     HekaDB.pendaftaranSaya().then(function (rows) {
-      if (!status) return;
       if (!rows.length) {
-        status.textContent = 'belum terdaftar di form mana pun';
+        tulisStatus('belum terdaftar di form mana pun');
       } else {
         var peta = { gratis: 'Gratis', prioritas: 'Kartu Langganan', dukung: 'Pendukung' };
-        status.textContent = rows.map(function (r) {
+        tulisStatus(rows.map(function (r) {
           return (peta[r.paket] || r.paket) + ' (' + (r.status || 'baru') + ')';
-        }).join(', ');
+        }).join(', '));
       }
     }).catch(function () {
-      if (status) status.textContent = 'tidak bisa dimuat';
+      tulisStatus('tidak bisa dimuat');
     });
   }
 
@@ -1249,6 +1283,8 @@ window.SUPABASE_ANON_KEY = 'sb_publishable_K3ldJIP4_W0nAnpvkO1q4g_-t359KPI';   /
     if (panelAkun) panelAkun.hidden = true;
     if (authTabs) authTabs.style.display = 'flex';
     if (panel) panel.hidden = false;
+    if (akunTamu) akunTamu.hidden = false;
+    if (akunMasukInfo) akunMasukInfo.hidden = true;
     tampilTab('masuk');
     if (navLink) navLink.textContent = 'Masuk';
     if (navMobile) navMobile.textContent = 'Masuk';
@@ -1323,13 +1359,16 @@ window.SUPABASE_ANON_KEY = 'sb_publishable_K3ldJIP4_W0nAnpvkO1q4g_-t359KPI';   /
     }).then(function () { if (btn) btn.disabled = false; });
   });
 
-  var btnKeluar = document.getElementById('btnKeluar');
-  if (btnKeluar) btnKeluar.addEventListener('click', function () {
+  function keluarAkun() {
     HekaDB.keluar().then(function () {
       track('akun_keluar', { event_category: 'akun' });
       tampilBelumLogin();
     });
-  });
+  }
+  var btnKeluar = document.getElementById('btnKeluar');
+  if (btnKeluar) btnKeluar.addEventListener('click', keluarAkun);
+  var btnKeluarLanding = document.getElementById('btnKeluarLanding');
+  if (btnKeluarLanding) btnKeluarLanding.addEventListener('click', keluarAkun);
 })();
 </script>
 </body>
