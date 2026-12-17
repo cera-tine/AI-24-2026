@@ -271,6 +271,85 @@
   .form-msg.ok { display: block; background: #dcfce7; color: #15803d; font-weight: 600; }
   .form-msg.err { display: block; background: #fee2e2; color: #b91c1c; }
 
+  /* ---------- AUTH (full-page, ala Sifela) ---------- */
+  .auth-view {
+    position: fixed; inset: 0; z-index: 300;
+    background: #fff; overflow-y: auto;
+  }
+  .auth-view[hidden] { display: none; }
+  .auth-shell {
+    display: grid; grid-template-columns: 1fr 1fr; min-height: 100%;
+  }
+  .auth-aside {
+    background: linear-gradient(160deg, #1e1b4b, #312e81 45%, #0c4a6e);
+    color: #fff; padding: 28px 44px 44px;
+    display: flex; flex-direction: column;
+  }
+  .auth-aside .auth-back { color: rgba(255,255,255,.8); align-self: flex-start; }
+  .auth-aside .auth-back:hover { background: rgba(255,255,255,.1); color: #fff; }
+  .auth-aside-inner { margin: auto 0; max-width: 460px; }
+  .auth-aside h2 {
+    font-size: clamp(26px, 3vw, 38px); font-weight: 800;
+    line-height: 1.15; letter-spacing: -.03em; margin-bottom: 24px;
+  }
+  .auth-aside .hl {
+    background: linear-gradient(105deg, #a5b4fc, #7dd3fc);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .auth-points { list-style: none; padding: 0; margin: 0 0 32px; display: grid; gap: 12px; }
+  .auth-points li { font-size: 15px; color: rgba(255,255,255,.85); }
+  .auth-quote { border-left: 3px solid rgba(255,255,255,.3); padding-left: 16px; }
+  .auth-quote p { font-size: 14px; color: rgba(255,255,255,.85); font-style: italic; }
+  .auth-quote span { font-size: 12px; color: rgba(255,255,255,.55); }
+  .auth-main { display: grid; place-items: center; padding: 40px 24px; background: var(--abu-muda); }
+  .auth-box { width: 100%; max-width: 440px; }
+  .auth-back {
+    display: inline-flex; align-items: center; gap: 6px;
+    border: 0; background: transparent; padding: 8px 12px;
+    border-radius: 8px; font-size: 13.5px; font-weight: 600;
+    color: var(--abu); cursor: pointer; font-family: inherit; margin-bottom: 18px;
+  }
+  .auth-back:hover { background: var(--abu-muda); color: var(--teks); }
+  .auth-back-mobile { display: none; padding-left: 0; }
+  .auth-tabs {
+    display: flex; gap: 4px; background: rgba(100,116,139,.14);
+    padding: 4px; border-radius: 999px; margin-bottom: 26px;
+  }
+  .auth-tab {
+    flex: 1; border: 0; background: transparent; padding: 9px;
+    border-radius: 999px; font-weight: 700; font-size: 14px;
+    color: var(--abu); cursor: pointer; font-family: inherit;
+    transition: background .15s ease, color .15s ease, box-shadow .15s ease;
+  }
+  .auth-tab.active { background: #fff; color: var(--teks); box-shadow: 0 1px 4px rgba(15,23,42,.12); }
+  .auth-form h3, #akunBelumSiap h3 { font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+  .auth-sub { font-size: 14px; color: var(--abu); margin: 6px 0 22px; }
+  .btn-block { width: 100%; margin-top: 4px; }
+  .auth-alt { font-size: 13.5px; color: var(--abu); margin-top: 18px; text-align: center; }
+  .link-btn {
+    background: none; border: 0; padding: 0; font: inherit;
+    font-weight: 700; color: var(--biru); cursor: pointer;
+  }
+  .link-btn:hover { text-decoration: underline; }
+  .akun-status-box {
+    background: #fff; border: 1px solid var(--garis);
+    border-radius: 12px; padding: 16px; margin-bottom: 20px;
+  }
+  .akun-status-box p { font-size: 13.5px; color: var(--abu); margin: 0 0 4px; }
+  #akunStatusDaftar { color: var(--teks); }
+  .akun-logout {
+    width: 100%; justify-content: center; background: #fff;
+    border: 1px solid var(--garis); border-radius: 10px;
+    padding: 13px; font-weight: 600; cursor: pointer; font-family: inherit;
+  }
+  .akun-logout:hover { border-color: var(--biru); color: var(--biru); }
+  @media (max-width: 900px) {
+    .auth-shell { grid-template-columns: 1fr; }
+    .auth-aside { display: none; }
+    .auth-main { padding: 28px 20px; place-items: start center; }
+    .auth-back-mobile { display: inline-flex; }
+  }
+
   /* ---------- FOOTER ---------- */
   footer {
     border-top: 1px solid var(--garis); padding: 40px 0;
@@ -303,7 +382,7 @@
       <a href="#akun" id="navAkunLink">Masuk</a>
       <a href="#daftar" class="btn btn-primary btn-sm" data-ga="nav_daftar">Daftar Gratis</a>
     </div>
-    <a href="#akun" class="btn btn-outline btn-sm nav-cta" id="navAkunMobile" style="margin-right:8px">Masuk</a>
+    <a href="#akun" class="btn btn-ghost btn-sm nav-cta" id="navAkunMobile" style="margin-right:8px">Masuk</a>
     <a href="#daftar" class="btn btn-primary btn-sm nav-cta" data-ga="nav_daftar_mobile">Daftar</a>
   </div>
 </nav>
@@ -621,80 +700,18 @@
   </div>
 </section>
 
-<!-- ======================= AKUN (Tahap 1) ======================= -->
+<!-- ======================= AKUN (CTA) ======================= -->
 <section id="akun">
-  <div class="container" style="max-width:520px">
-    <div class="section-label" style="text-align:center">Akun</div>
-    <h2 style="text-align:center">Masuk atau buat akun.</h2>
-    <p class="section-sub" style="text-align:center; margin:0 auto 32px;">
-      Akun dipakai untuk menyimpan profil skill-mu dan menerima kabar lebih dulu.
+  <div class="container" style="max-width:620px;text-align:center">
+    <div class="section-label">Akun</div>
+    <h2>Sudah punya akun?</h2>
+    <p class="section-sub" style="margin:0 auto 28px;">
+      Masuk untuk menyimpan profil skill-mu, memantau status pendaftaran,
+      dan menerima kabar lebih dulu.
     </p>
-
-    <div class="form-box reveal" id="akunBelumSiap">
-      <p style="font-size:14px;color:var(--abu);margin:0">
-        Akun belum dibuka. Sementara ini cukup isi form
-        <a href="#daftar">Daftar</a> di atas — data kamu tetap kami simpan.
-      </p>
-    </div>
-
-    <div class="form-box reveal" id="akunPanel" hidden>
-      <div style="display:flex;gap:8px;margin-bottom:20px">
-        <button type="button" class="btn btn-sm" id="tabMasuk" data-ga="akun_tab_masuk">Masuk</button>
-        <button type="button" class="btn btn-outline btn-sm" id="tabDaftarAkun" data-ga="akun_tab_daftar">Buat akun</button>
-      </div>
-
-      <form id="formMasuk" hidden>
-        <div class="field">
-          <label for="masukEmail">Email</label>
-          <input type="email" id="masukEmail" required autocomplete="email" placeholder="nama@email.com">
-        </div>
-        <div class="field">
-          <label for="masukSandi">Kata sandi</label>
-          <input type="password" id="masukSandi" required autocomplete="current-password" minlength="6" placeholder="Minimal 6 karakter">
-        </div>
-        <button type="submit" class="btn btn-primary" style="width:100%" data-ga="akun_masuk">Masuk</button>
-        <div class="form-msg" id="msgMasuk"></div>
-      </form>
-
-      <form id="formBuatAkun" hidden>
-        <div class="field">
-          <label for="akunNama">Nama lengkap</label>
-          <input type="text" id="akunNama" required placeholder="Nama kamu">
-        </div>
-        <div class="field">
-          <label for="akunEmail">Email</label>
-          <input type="email" id="akunEmail" required autocomplete="email" placeholder="nama@email.com">
-        </div>
-        <div class="field">
-          <label for="akunSandi">Kata sandi</label>
-          <input type="password" id="akunSandi" required autocomplete="new-password" minlength="6" placeholder="Minimal 6 karakter">
-        </div>
-        <div class="field">
-          <label for="akunPeran">Skill utama</label>
-          <select id="akunPeran">
-            <option value="programmer">Programmer / Developer</option>
-            <option value="desainer">Desainer UI/UX</option>
-            <option value="analis">Analis / Peneliti</option>
-            <option value="penulis">Penulis / Presenter</option>
-            <option value="belum_tahu">Belum tahu, mau cari bareng</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="akunKampus">Kampus</label>
-          <input type="text" id="akunKampus" placeholder="Universitas kamu">
-        </div>
-        <button type="submit" class="btn btn-primary" style="width:100%" data-ga="akun_daftar">Buat akun</button>
-        <div class="form-msg" id="msgBuatAkun"></div>
-      </form>
-
-      <div id="panelAkun" hidden>
-        <p style="font-size:15px;margin:0 0 6px">Masuk sebagai <strong id="akunNamaTampil">—</strong></p>
-        <p style="font-size:13.5px;color:var(--abu);margin:0 0 18px" id="akunEmailTampil"></p>
-        <p style="font-size:13.5px;margin:0 0 18px">
-          Status pendaftaran: <strong id="akunStatusDaftar">—</strong>
-        </p>
-        <button type="button" class="btn btn-outline" id="btnKeluar" data-ga="akun_keluar">Keluar</button>
-      </div>
+    <div class="cta-actions">
+      <button type="button" class="btn btn-primary" id="btnAkunMasuk" data-ga="akun_buka_masuk">Masuk</button>
+      <button type="button" class="btn btn-ghost" id="btnAkunDaftar" data-ga="akun_buka_daftar">Buat akun</button>
     </div>
   </div>
 </section>
@@ -712,6 +729,109 @@
     </div>
   </div>
 </footer>
+
+<!-- ======================= AUTH OVERLAY (full-page) ======================= -->
+<div class="auth-view" id="authView" role="dialog" aria-modal="true" aria-label="Masuk atau daftar akun" hidden>
+  <div class="auth-shell">
+    <aside class="auth-aside">
+      <button type="button" class="auth-back" id="authBackAside" data-ga="akun_tutup">← Kembali</button>
+      <div class="auth-aside-inner">
+        <h2>Info lomba ada di mana-mana. <span class="hl">Timnya belum tentu.</span></h2>
+        <ul class="auth-points">
+          <li>✓ Info lomba, magang, dan beasiswa terpusat</li>
+          <li>✓ Partner tim sesuai skill yang melengkapi</li>
+          <li>✓ Profil skill tersimpan di akunmu</li>
+          <li>✓ Kabar akses awal lebih dulu</li>
+        </ul>
+        <blockquote class="auth-quote">
+          <p>“Dulu cari tim harus menebak dari grup. Sekarang cukup lihat skill yang saling melengkapi.”</p>
+          <span>— ilustrasi testimoni untuk prototipe</span>
+        </blockquote>
+      </div>
+    </aside>
+
+    <main class="auth-main">
+      <div class="auth-box">
+        <button type="button" class="auth-back auth-back-mobile" id="authBackMobile">← Kembali</button>
+
+        <div class="auth-tabs" id="authTabs">
+          <button type="button" class="auth-tab active" id="tabMasuk" data-ga="akun_tab_masuk">Masuk</button>
+          <button type="button" class="auth-tab" id="tabDaftarAkun" data-ga="akun_tab_daftar">Daftar</button>
+        </div>
+
+        <div id="akunBelumSiap" hidden>
+          <h3>Akun belum dibuka.</h3>
+          <p class="auth-sub">
+            Sementara ini cukup isi <a href="#daftar">form Daftar</a> —
+            data kamu tetap kami simpan.
+          </p>
+        </div>
+
+        <div id="akunPanel" hidden>
+          <form id="formMasuk" class="auth-form" hidden>
+            <h3>Selamat datang kembali</h3>
+            <p class="auth-sub">Masuk untuk membuka profil dan status pendaftaranmu.</p>
+            <div class="field">
+              <label for="masukEmail">Email</label>
+              <input type="email" id="masukEmail" required autocomplete="email" placeholder="nama@email.com">
+            </div>
+            <div class="field">
+              <label for="masukSandi">Kata sandi</label>
+              <input type="password" id="masukSandi" required autocomplete="current-password" minlength="6" placeholder="Minimal 6 karakter">
+            </div>
+            <button type="submit" class="btn btn-primary btn-block" data-ga="akun_masuk">Masuk</button>
+            <div class="form-msg" id="msgMasuk"></div>
+            <p class="auth-alt">Belum punya akun? <button type="button" class="link-btn" data-auth-to="daftar">Daftar gratis</button></p>
+          </form>
+
+          <form id="formBuatAkun" class="auth-form" hidden>
+            <h3>Buat akun gratis</h3>
+            <p class="auth-sub">Tidak perlu kartu kredit.</p>
+            <div class="field">
+              <label for="akunNama">Nama lengkap</label>
+              <input type="text" id="akunNama" required autocomplete="name" placeholder="Nama kamu">
+            </div>
+            <div class="field">
+              <label for="akunEmail">Email</label>
+              <input type="email" id="akunEmail" required autocomplete="email" placeholder="nama@email.com">
+            </div>
+            <div class="field">
+              <label for="akunSandi">Kata sandi</label>
+              <input type="password" id="akunSandi" required autocomplete="new-password" minlength="6" placeholder="Minimal 6 karakter">
+            </div>
+            <div class="field">
+              <label for="akunPeran">Skill utama</label>
+              <select id="akunPeran">
+                <option value="programmer">Programmer / Developer</option>
+                <option value="desainer">Desainer UI/UX</option>
+                <option value="analis">Analis / Peneliti</option>
+                <option value="penulis">Penulis / Presenter</option>
+                <option value="belum_tahu">Belum tahu, mau cari bareng</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="akunKampus">Kampus</label>
+              <input type="text" id="akunKampus" placeholder="Universitas kamu">
+            </div>
+            <button type="submit" class="btn btn-primary btn-block" data-ga="akun_daftar">Buat akun</button>
+            <div class="form-msg" id="msgBuatAkun"></div>
+            <p class="auth-alt">Sudah punya akun? <button type="button" class="link-btn" data-auth-to="masuk">Masuk</button></p>
+          </form>
+
+          <div id="panelAkun" hidden>
+            <h3>Akun saya</h3>
+            <p class="auth-sub">Masuk sebagai <strong id="akunNamaTampil">—</strong><br><span id="akunEmailTampil"></span></p>
+            <div class="akun-status-box">
+              <p>Status pendaftaran</p>
+              <strong id="akunStatusDaftar">—</strong>
+            </div>
+            <button type="button" class="akun-logout" id="btnKeluar" data-ga="akun_keluar">Keluar</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
 
 <script>
 /* ============================================================
@@ -997,15 +1117,10 @@ window.SUPABASE_ANON_KEY = 'sb_publishable_K3ldJIP4_W0nAnpvkO1q4g_-t359KPI';   /
     });
   }
 
+  var authView = document.getElementById('authView');
+  var authTabs = document.getElementById('authTabs');
   var belumSiap = document.getElementById('akunBelumSiap');
   var panel = document.getElementById('akunPanel');
-  if (!siap) {
-    if (belumSiap) belumSiap.hidden = false;
-    return;
-  }
-  if (belumSiap) belumSiap.hidden = true;
-  if (panel) panel.hidden = false;
-
   var fMasuk = document.getElementById('formMasuk');
   var fDaftar = document.getElementById('formBuatAkun');
   var panelAkun = document.getElementById('panelAkun');
@@ -1013,6 +1128,7 @@ window.SUPABASE_ANON_KEY = 'sb_publishable_K3ldJIP4_W0nAnpvkO1q4g_-t359KPI';   /
   var tabDaftar = document.getElementById('tabDaftarAkun');
   var navLink = document.getElementById('navAkunLink');
   var navMobile = document.getElementById('navAkunMobile');
+  var profilAktif = null;
 
   function pesan(id, tipe, teks) {
     var el = document.getElementById(id);
@@ -1024,18 +1140,62 @@ window.SUPABASE_ANON_KEY = 'sb_publishable_K3ldJIP4_W0nAnpvkO1q4g_-t359KPI';   /
   function tampilTab(mana) {
     if (fMasuk) fMasuk.hidden = mana !== 'masuk';
     if (fDaftar) fDaftar.hidden = mana !== 'daftar';
-    if (tabMasuk) tabMasuk.className = 'btn btn-sm' + (mana === 'masuk' ? '' : ' btn-outline');
-    if (tabDaftar) tabDaftar.className = 'btn btn-sm' + (mana === 'daftar' ? '' : ' btn-outline');
+    if (tabMasuk) tabMasuk.className = 'auth-tab' + (mana === 'masuk' ? ' active' : '');
+    if (tabDaftar) tabDaftar.className = 'auth-tab' + (mana === 'daftar' ? ' active' : '');
   }
+
+  function bukaAuth(mana) {
+    if (!authView) return;
+    authView.hidden = false;
+    document.body.style.overflow = 'hidden';
+    if (siap && !profilAktif && panel) {
+      panel.hidden = false;
+      tampilTab(mana || 'masuk');
+    }
+    track('akun_buka', {
+      event_category: 'akun',
+      tab: profilAktif ? 'akun' : (mana || 'masuk')
+    });
+  }
+
+  function tutupAuth() {
+    if (!authView) return;
+    authView.hidden = true;
+    document.body.style.overflow = '';
+    track('akun_tutup', { event_category: 'akun' });
+  }
+
+  if (authView) {
+    var backAside = document.getElementById('authBackAside');
+    var backMobile = document.getElementById('authBackMobile');
+    if (backAside) backAside.addEventListener('click', tutupAuth);
+    if (backMobile) backMobile.addEventListener('click', tutupAuth);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !authView.hidden) tutupAuth();
+    });
+    authView.querySelectorAll('a[href^="#"]').forEach(function (a) {
+      a.addEventListener('click', function () { tutupAuth(); });
+    });
+  }
+  if (navLink) navLink.addEventListener('click', function (e) { e.preventDefault(); bukaAuth('masuk'); });
+  if (navMobile) navMobile.addEventListener('click', function (e) { e.preventDefault(); bukaAuth('masuk'); });
+  var btnMasukCta = document.getElementById('btnAkunMasuk');
+  var btnDaftarCta = document.getElementById('btnAkunDaftar');
+  if (btnMasukCta) btnMasukCta.addEventListener('click', function () { bukaAuth('masuk'); });
+  if (btnDaftarCta) btnDaftarCta.addEventListener('click', function () { bukaAuth('daftar'); });
   if (tabMasuk) tabMasuk.addEventListener('click', function () { tampilTab('masuk'); });
   if (tabDaftar) tabDaftar.addEventListener('click', function () { tampilTab('daftar'); });
+  document.querySelectorAll('[data-auth-to]').forEach(function (b) {
+    b.addEventListener('click', function () { tampilTab(b.getAttribute('data-auth-to')); });
+  });
 
   function tampilLogin(profil) {
+    profilAktif = profil;
+    if (panel) panel.hidden = false;
     if (panelAkun) panelAkun.hidden = false;
     if (fMasuk) fMasuk.hidden = true;
     if (fDaftar) fDaftar.hidden = true;
-    var bTabs = panel ? panel.querySelector('div[style*="gap:8px"]') : null;
-    if (bTabs) bTabs.style.display = 'none';
+    if (authTabs) authTabs.style.display = 'none';
     var n = document.getElementById('akunNamaTampil');
     var e = document.getElementById('akunEmailTampil');
     if (n) n.textContent = (profil && profil.nama) || 'Pengguna';
@@ -1050,7 +1210,7 @@ window.SUPABASE_ANON_KEY = 'sb_publishable_K3ldJIP4_W0nAnpvkO1q4g_-t359KPI';   /
       if (!rows.length) {
         status.textContent = 'belum terdaftar di form mana pun';
       } else {
-        var peta = { gratis: 'Gratis', minat_prioritas: 'Tertarik Akses Prioritas', dukung: 'Pendukung' };
+        var peta = { gratis: 'Gratis', prioritas: 'Akses Prioritas', dukung: 'Pendukung' };
         status.textContent = rows.map(function (r) {
           return (peta[r.paket] || r.paket) + ' (' + (r.status || 'baru') + ')';
         }).join(', ');
@@ -1061,13 +1221,22 @@ window.SUPABASE_ANON_KEY = 'sb_publishable_K3ldJIP4_W0nAnpvkO1q4g_-t359KPI';   /
   }
 
   function tampilBelumLogin() {
+    profilAktif = null;
     if (panelAkun) panelAkun.hidden = true;
-    var bTabs = panel ? panel.querySelector('div[style*="gap:8px"]') : null;
-    if (bTabs) bTabs.style.display = 'flex';
+    if (authTabs) authTabs.style.display = 'flex';
+    if (panel) panel.hidden = false;
     tampilTab('masuk');
     if (navLink) navLink.textContent = 'Masuk';
     if (navMobile) navMobile.textContent = 'Masuk';
   }
+
+  if (!siap) {
+    if (belumSiap) belumSiap.hidden = false;
+    if (authTabs) authTabs.style.display = 'none';
+    if (panel) panel.hidden = true;
+    return;
+  }
+  if (belumSiap) belumSiap.hidden = true;
 
   HekaDB.sesiSekarang().then(function (sesi) {
     if (!sesi) { tampilBelumLogin(); return; }
