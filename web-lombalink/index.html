@@ -24,13 +24,13 @@
 
 <style>
   :root {
-    --biru: #2563eb;
-    --biru-gelap: #1e40af;
-    --biru-muda: #eff6ff;
+    --biru: #059669;
+    --biru-gelap: #047857;
+    --biru-muda: #ecfdf5;
     --teks: #0f172a;
     --abu: #64748b;
-    --abu-muda: #f8fafc;
-    --garis: #e2e8f0;
+    --abu-muda: #f0fdf4;
+    --garis: #dcfce7;
     --hijau: #10b981;
     --kuning: #f59e0b;
   }
@@ -62,7 +62,7 @@
   }
   .logo-mark {
     width: 30px; height: 30px; border-radius: 9px;
-    background: linear-gradient(135deg, var(--biru), #7c3aed);
+    background: linear-gradient(135deg, var(--biru), var(--hijau));
     display: grid; place-items: center; color: #fff; font-size: 15px;
   }
   .nav-links { display: flex; gap: 28px; align-items: center; }
@@ -87,9 +87,9 @@
   }
   .btn-primary {
     background: var(--biru); color: #fff;
-    box-shadow: 0 4px 14px rgba(37,99,235,.28);
+    box-shadow: 0 4px 14px rgba(5,150,105,.28);
   }
-  .btn-primary:hover { background: var(--biru-gelap); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(37,99,235,.36); }
+  .btn-primary:hover { background: var(--biru-gelap); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(5,150,105,.36); }
   .btn-ghost {
     background: #fff; color: var(--teks); border: 1px solid var(--garis);
   }
@@ -101,7 +101,7 @@
   header#top {
     padding: 76px 0 88px;
     background:
-      radial-gradient(900px 400px at 50% -10%, #dbeafe 0%, transparent 70%),
+      radial-gradient(900px 400px at 50% -10%, #d1fae5 0%, transparent 70%),
       linear-gradient(180deg, #fff 0%, var(--abu-muda) 100%);
     position: relative; overflow: hidden;
   }
@@ -313,7 +313,7 @@
   .app-avatar {
     width: 28px; height: 28px; border-radius: 50%; flex: none;
     display: grid; place-items: center;
-    background: linear-gradient(135deg, var(--biru), #7c3aed);
+    background: linear-gradient(135deg, var(--biru), var(--hijau));
     color: #fff; font-size: 10.5px; font-weight: 800; letter-spacing: .02em;
   }
   .app-nav-keluar { color: #b91c1c; }
@@ -321,7 +321,7 @@
   .app-nav-keluar:focus-visible { box-shadow: 0 0 0 3px rgba(185,28,28,.2); }
   .app-main { max-width: 1080px; margin: 0 auto; padding: 32px 24px 72px; }
   .app-hero {
-    background: linear-gradient(135deg, #eff6ff 0%, #ffffff 60%, #f5f3ff 100%);
+    background: linear-gradient(135deg, #ecfdf5 0%, #ffffff 60%, #f0fdf4 100%);
     border: 1px solid var(--garis); border-radius: 20px;
     padding: 32px; margin-bottom: 28px;
   }
